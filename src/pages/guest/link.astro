@@ -1,0 +1,31 @@
+---
+import Guest from '../../layouts/Guest.astro';
+---
+<Guest title="Make a guest link" tab="none">
+  <section class="ghero topo">
+    <p class="label">For the host</p>
+    <h1>Make a guest link</h1>
+    <p class="sub">Adds the guest’s name and dates so the Camp tab counts down to their stay.</p>
+  </section>
+  <section class="gsec">
+    <form id="lf" class="card" style="display:grid;gap:0.8rem">
+      <label>Name on the trip<br /><input name="name" placeholder="The Harper family" style="width:100%;padding:0.6rem;font:inherit" /></label>
+      <label>Arrive<br /><input name="in" type="date" required style="width:100%;padding:0.6rem;font:inherit" /></label>
+      <label>Depart<br /><input name="out" type="date" required style="width:100%;padding:0.6rem;font:inherit" /></label>
+      <button class="btn wide" type="submit">Make link</button>
+    </form>
+    <p id="out" class="card" hidden style="word-break:break-all"></p>
+    <p class="small">The guest still needs the guide code to open it.</p>
+  </section>
+  <script is:inline>
+    document.getElementById('lf').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const u = new URL(location.origin + (location.pathname.startsWith('/guest') ? '/guest/' : '/'));
+      for (const k of ['name', 'in', 'out']) if (f.get(k)) u.searchParams.set(k, f.get(k));
+      const o = document.getElementById('out');
+      o.textContent = u.toString(); o.hidden = false;
+      navigator.clipboard?.writeText(u.toString()).catch(() => {});
+    });
+  </script>
+</Guest>

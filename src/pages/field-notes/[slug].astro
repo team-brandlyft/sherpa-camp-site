@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { notes } from '../../data/notes';
+import { site } from '../../data/site';
+export function getStaticPaths() {
+  return notes.map((n) => ({ params: { slug: n.slug }, props: { note: n } }));
+}
+const { note } = Astro.props;
+const others = notes.filter((n) => n.slug !== note.slug).slice(0, 2);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Article', headline: note.title, description: note.description,
+  ...(note.date ? { datePublished: note.date } : {}),
+  publisher: { '@type': 'Organization', name: site.fullName },
+};
+const dateLabel = note.date ? new Date(note.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : null;
+---
+<Base title={`${note.title} | Sherpa Camp Field Notes`} description={note.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <article class="wrap">
+    <a class="back" href="/field-notes/">← All field notes</a>
+    <header>
+      <span class="sign green">Field note · {note.kicker}</span>
+      <h1>{note.title}</h1>
+      <p class="lede">{note.description}</p>
+      <p class="small">{dateLabel && <>{dateLabel} · </>}{note.minutes} min read</p>
+    </header>
+    <Photo name={note.photo} ratio="16 / 9" eager />
+    <div class="body">
+      {note.body.map((p) => <p set:html={p} />)}
+    </div>
+    <aside class="plan">
+      <p class="label">Planning a weekend at Sherpa Camp?</p>
+      <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
+    </aside>
+  </article>
+  <section class="wrap more">
+    <p class="label">Keep reading</p>
+    <div class="grid">
+      {others.map((n) => (
+        <a href={`/field-notes/${n.slug}/`}><h3>{n.title}</h3><p>{n.description}</p></a>
+      ))}
+    </div>
+  </section>
+</Base>
+<style>
+  article { max-width: 46rem; padding-top: 2.5rem; }
+  .back { font-family: var(--label); letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem; text-decoration: none; }
+  header { margin: 2rem 0; }
+  header h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); margin-top: 1rem; }
+  .body { margin-top: 2.5rem; font-size: 1.2rem; line-height: 1.7; }
+  .body :global(p:first-child::first-letter) { font-family: var(--display); font-weight: 800; float: left; font-size: 3.6em; line-height: 0.85; padding: 0.08em 0.1em 0 0; color: var(--oxblood); }
+  .body :global(b) { font-family: var(--display); color: var(--forest); }
+  .plan { margin-top: 3rem; padding: 1.5rem; background: var(--paper-2); border-radius: var(--radius); display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+  .plan .label { margin: 0; }
+  .more { margin-top: 5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; margin-top: 1rem; }
+  .grid a { text-decoration: none; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 1rem; }
+  .grid a:hover h3 { color: var(--oxblood); }
+</style>

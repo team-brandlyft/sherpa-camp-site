@@ -1,0 +1,37 @@
+---
+import Guest from '../../layouts/Guest.astro';
+import { site } from '../../data/site';
+---
+<Guest title="Holler" tab="help">
+  <section class="ghero topo">
+    <p class="label">Holler</p>
+    <h1>We’re a text away</h1>
+    <p class="sub">Real people, not a call center. We know the creek and the roads.</p>
+  </section>
+  <section class="gsec">
+    <div class="plate">
+      <p class="label" style="margin:0 0 0.3rem">Text the Sherpa Camp Family</p>
+      <div class="val"><span data-secret="concierge-phone">[text line]</span></div>
+    </div>
+    <a class="btn wide" data-sms href="#">Send a text</a>
+    <p class="small" style="margin-top:0.8rem">Or message us through Airbnb. Either way, tell us who is in your group and how far they like to walk, and we’ll point you to a waterfall, a swimming hole or trout water that suits them.</p>
+  </section>
+  <section class="gsec">
+    <div class="card warn">
+      <h3>Emergencies</h3>
+      <p>Call 911. Cell service does not reach the cabin, so use Wi-Fi calling, or drive down the valley until you have signal.</p>
+      <p>The cabin address for responders: <b>{site.address.street}</b>.</p>
+      <p>Nearest emergency room: <span class="tbd">[hospital name, town, drive time]</span>.</p>
+    </div>
+  </section>
+  <section class="gsec">
+    <div class="card">
+      <h3>Before you text</h3>
+      <ul class="checks">
+        <li>Water or power out: text us first. Don’t go looking for breakers.</li>
+        <li>Fireplace or kitchen questions: the House tab covers them.</li>
+        <li>Trail or road conditions: ask. We usually know.</li>
+      </ul>
+    </div>
+  </section>
+</Guest>

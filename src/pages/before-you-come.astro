@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const list = [
+  'Save the directions while you still have signal',
+  'Buy groceries before the final stretch',
+  'Pick up firewood if you want a fire',
+  'Bring shoes you do not mind getting wet',
+  'Check the weather and the road',
+  'Arrive in daylight when you can',
+  'Read the house notes before you leave home',
+];
+---
+<Base title="Before You Come | Directions and Arrival | Sherpa Camp" description="Arrival notes for Sherpa Camp on Old CCC Camp Road: the gravel approach, where cell service drops, the last grocery stops, and what to pack.">
+  <section class="wrap head">
+    <p class="label">Arrival notes · Old CCC Camp Road</p>
+    <h1>Before You Come</h1>
+    <p class="lede measure">The final approach follows a gravel forest road, and cell service drops about ten minutes before the cabin. Save the directions before you leave town. Weather can change the road, so ask us before you come if conditions look uncertain.</p>
+  </section>
+  <section class="wrap grid">
+    <div>
+      <h2>The drive in</h2>
+      <dl class="ledger">
+        <div><dt>The road</dt><dd>The last stretch is gravel forest road. No four-wheel drive needed, though low cars should take it slow.</dd></div>
+        <div><dt>Signal</dt><dd>Gone about ten minutes out. Starlink Wi-Fi at the cabin.</dd></div>
+        <div><dt>Last stops</dt><dd>Ellijay if you come from the south. Chatsworth if you come from Nashville, the north or the west.</dd></div>
+        <div><dt>Daylight</dt><dd>The road is easier to read before dark.</dd></div>
+        <div><dt>Stay</dt><dd>Two-night minimum. Sleeps five, strictly. Checkout at {site.checkOut}.</dd></div>
+        <div><dt>Address</dt><dd>Sent the day before you arrive, with Wi-Fi details. Parking and key instructions come on arrival day.</dd></div>
+      </dl>
+      <blockquote class="pull">There is no unscenic way to get here.</blockquote>
+    </div>
+    <aside class="clip">
+      <p class="label">Clip and carry</p>
+      <ul>
+        {list.map((l) => <li>{l}</li>)}
+      </ul>
+    </aside>
+  </section>
+</Base>
+<style>
+  .head { padding: 3.5rem 1.25rem 1rem; }
+  .grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 3.5rem; margin-top: 3rem; align-items: start; }
+  .clip { border: 2px dashed var(--tobacco); padding: 1.5rem 1.6rem; border-radius: var(--radius); background: #f7f1e6; position: sticky; top: 6rem; }
+  .clip ul { list-style: none; padding: 0; margin: 0; }
+  .clip li { padding: 0.55rem 0 0.55rem 2rem; position: relative; border-bottom: 1px solid var(--rule); }
+  .clip li::before { content: ''; position: absolute; left: 0; top: 0.8rem; width: 1rem; height: 1rem; border: 2px solid var(--forest); border-radius: 3px; }
+  .pull { font-family: var(--display); font-size: 1.6rem; color: var(--oxblood); margin: 2.5rem 0 0; border-left: 3px solid var(--mustard); padding-left: 1.2rem; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .clip { position: static; } }
+</style>

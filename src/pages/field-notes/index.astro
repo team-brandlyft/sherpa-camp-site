@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import Photo from '../../components/Photo.astro';
+import { notes } from '../../data/notes';
+---
+<Base title="Field Notes | Sherpa Camp" description="Field notes from the western Cohuttas: trout water on Holly Creek, Lake Conasauga, Bear Creek and the Pinhoti, and autumn in the mountains above Ellijay.">
+  <section class="wrap head">
+    <p class="label">Field notes · The western Cohuttas</p>
+    <h1>Read the road, the creek, the trail and the weather.</h1>
+    <p class="lede measure">Notes for guests who would rather understand the country before setting out into it.</p>
+  </section>
+  <section class="wrap list">
+    {notes.map((n, i) => (
+      <a class="row" href={`/field-notes/${n.slug}/`}>
+        <Photo name={n.photo} ratio="3 / 2" eager={i === 0} />
+        <div>
+          <span class="sign green">{n.kicker}</span>
+          <h2>{n.title}</h2>
+          <p>{n.description}</p>
+          <span class="small">{n.minutes} min read</span>
+        </div>
+      </a>
+    ))}
+  </section>
+</Base>
+<style>
+  .head { padding: 3.5rem 1.25rem 1rem; }
+  .list { display: grid; gap: 3rem; margin-top: 2rem; }
+  .row { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2.5rem; align-items: center; text-decoration: none; color: var(--ink); padding-bottom: 3rem; border-bottom: 1px solid var(--rule); }
+  .row h2 { margin-top: 0.8rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
+  .row:hover h2 { color: var(--oxblood); }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr; gap: 1.2rem; } }
+</style>

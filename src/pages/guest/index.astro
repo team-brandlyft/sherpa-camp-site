@@ -1,0 +1,129 @@
+---
+import Guest from '../../layouts/Guest.astro';
+import { site } from '../../data/site';
+---
+<Guest title="Camp" tab="camp">
+  <section class="ghero topo">
+    <p class="label" id="party">Holly Creek · Cohutta Mountains</p>
+    <h1 id="headline">Welcome to Holly Creek.</h1>
+    <p class="sub" id="subline">Checkout is {site.checkOut}. The creek runs all night.</p>
+    <p class="sub small" id="sky" hidden></p>
+  </section>
+
+  <section class="gsec">
+    <div class="card dark">
+      <p>We hope the creek, the quiet and the trails give you a good stay. Everything you need is in here, and anything that isn’t, just holler.</p>
+      <p class="small" style="color:#cfc4ae;margin:0">The Sherpa Camp Family</p>
+    </div>
+  </section>
+
+  <section class="gsec">
+    <span class="sign green">First things</span>
+    <h2>On the way in</h2>
+    <div class="plate">
+      <p class="label" style="margin:0 0 0.3rem">Wi-Fi · Starlink</p>
+      <div class="val"><span data-secret="wifi-name">[wifi name]</span></div>
+      <div class="val"><span id="pw" data-secret="wifi-password">[wifi password]</span><button type="button" data-copy="pw">Copy</button></div>
+    </div>
+    <div class="card list-card">
+      <a class="row" href="/guest/arrival/#road">
+        <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <span><b>Directions</b><p>{site.address.street}. Save it before the signal goes.</p></span>
+        <span class="go">›</span>
+      </a>
+      <a class="row" href="/guest/arrival/#parking">
+        <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 16V9l2-4h10l2 4v7M5 16h14M7 16v2M17 16v2M5 11h14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <span><b>Parking</b><p>Room for three cars by the Sherpa Camp sign.</p></span>
+        <span class="go">›</span>
+      </a>
+      <a class="row" href="/guest/arrival/#key">
+        <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12h9M18 12v3M21 12v2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <span><b>Getting in</b><p>Where the key lives.</p></span>
+        <span class="go">›</span>
+      </a>
+      <a class="row" href="/guest/house/#bears">
+        <span class="ico"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 3 2 20h20z M12 10v4M12 17v.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span>
+        <span><b>Bear country</b><p>Food and trash stay inside. Always.</p></span>
+        <span class="go">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="gsec">
+    <span class="sign navy" id="season-sign">This week</span>
+    <h2 id="season-title">What the country is doing</h2>
+    <p id="season-body"></p>
+    <a class="btn ghost wide" href="/guest/afield/">See what’s close</a>
+  </section>
+
+  <section class="gsec">
+    <div class="card">
+      <h3>The library</h3>
+      <p>The shelf to your left holds the printed guest guide, the field guides and the maps. Take a book to the porch. Bring it back inside before the dew does.</p>
+    </div>
+  </section>
+
+  <p class="gfoot"><a href="/guest/lock">Lock this guide on this phone</a></p>
+
+  <script is:inline define:vars={{ coords: site.coords }}>
+    const q = new URLSearchParams(location.search);
+    const saved = JSON.parse(localStorage.getItem('sc-stay') || '{}');
+    const stay = {
+      name: q.get('name') || saved.name || '',
+      arrive: q.get('in') || saved.arrive || '',
+      depart: q.get('out') || saved.depart || '',
+    };
+    if (q.get('name') || q.get('in')) localStorage.setItem('sc-stay', JSON.stringify(stay));
+
+    const day = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const $ = (id) => document.getElementById(id);
+    const fmt = (d) => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
+    if (stay.name || stay.arrive) {
+      const parts = [];
+      if (stay.name) parts.push(stay.name);
+      if (stay.arrive && stay.depart) parts.push(`${fmt(day(stay.arrive))}–${fmt(day(stay.depart))}`);
+      $('party').textContent = parts.join(' · ');
+    }
+    if (stay.arrive && stay.depart) {
+      const a = day(stay.arrive), d = day(stay.depart);
+      const until = Math.round((a - today) / 864e5);
+      const night = Math.round((today - a) / 864e5) + 1;
+      if (until > 1) { $('headline').textContent = `${until} days until Holly Creek`; $('subline').textContent = 'Save the address and the Wi-Fi while you still have signal.'; }
+      else if (until === 1) { $('headline').textContent = 'Tomorrow, Holly Creek'; $('subline').textContent = 'Groceries in Ellijay or Chatsworth. Signal drops ten minutes out.'; }
+      else if (until === 0) { $('headline').textContent = 'Today, Holly Creek'; $('subline').textContent = 'Join the Wi-Fi as soon as you pull in.'; }
+      else if (today < d) { $('headline').textContent = `Night ${night} on Holly Creek`; }
+      else if (+today === +d) { $('headline').textContent = 'Checkout day'; $('subline').textContent = 'Out by 11. The list is on the Checkout tab.'; }
+      else { $('headline').textContent = 'Come back in another season'; $('subline').textContent = 'Winter opens up the ridgelines. Spring fills the creek.'; }
+    }
+
+    const m = today.getMonth();
+    const seasons = [
+      [[11, 0, 1], 'Winter', 'The leaves are down and the ridgelines are back. The long views are the best of the year, the trails are empty, and fires get lit early. The Lake Conasauga road is closed until March 1.'],
+      [[2, 3, 4], 'Spring', 'The creek is at its loudest and the falls are running full. Trillium and ferns are coming up through the leaf litter. Bring a rain shell and expect wet feet.'],
+      [[5, 6, 7], 'Summer', 'The creek is the main event. Barnes Creek Falls and the Holly Creek swimming hole are close, and the valley runs cooler than the lowlands. Do the hard hikes early.'],
+      [[8, 9, 10], 'Autumn', 'Color comes down the ridges from early October. Apple houses on Highway 52 are open. Deer season runs in the WMA, so wear blaze orange on the forest roads during firearms days.'],
+    ];
+    const s = seasons.find(([ms]) => ms.includes(m));
+    $('season-sign').textContent = s[1];
+    $('season-body').textContent = s[2];
+
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText($(b.dataset.copy).textContent.trim()); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1600); } catch {}
+    }));
+
+    // Sunset and weather, once a pin is set in src/data/site.ts.
+    if (coords) {
+      fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords.lat}&longitude=${coords.lon}&current=temperature_2m,weather_code&daily=sunset&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=1`)
+        .then((r) => r.json())
+        .then((w) => {
+          const t = Math.round(w.current.temperature_2m);
+          const sunset = new Date(w.daily.sunset[0]).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+          $('sky').textContent = `${t}° at the cabin · Sunset ${sunset}`;
+          $('sky').hidden = false;
+        })
+        .catch(() => {});
+    }
+  </script>
+</Guest>

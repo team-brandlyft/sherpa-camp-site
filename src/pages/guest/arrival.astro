@@ -1,0 +1,58 @@
+---
+import Guest from '../../layouts/Guest.astro';
+import { site, mapsUrl } from '../../data/site';
+---
+<Guest title="Arrival" tab="arrival">
+  <section class="ghero topo">
+    <p class="label">Arrival</p>
+    <h1>Getting to the creek</h1>
+    <p class="sub">Check-in after {site.checkIn}. Checkout by {site.checkOut}.</p>
+  </section>
+
+  <section class="gsec" id="road">
+    <span class="sign green">The road</span>
+    <h2>Directions</h2>
+    <div class="card">
+      <p style="font-family:var(--display);font-weight:700;color:var(--forest);font-size:1.15rem;margin-bottom:0.2rem">{site.address.street}</p>
+      <p class="small">{site.address.city}, {site.address.state} {site.address.zip}</p>
+      <a class="btn wide" href={mapsUrl} rel="noopener">Open in Maps</a>
+    </div>
+    <div class="card">
+      <p><b>Screenshot this before you leave home.</b> Load the route into your maps app while you still have signal. Service drops about ten minutes before the cabin.</p>
+      <p>The last stretch is gravel forest road. No four-wheel drive needed, though low cars should take it slow. Arrive in daylight if you can, when the road is easier to read.</p>
+      <p>Groceries and gas: Ellijay is the last town coming from the south, Chatsworth coming from Nashville, the north or the west.</p>
+    </div>
+  </section>
+
+  <section class="gsec" id="parking">
+    <span class="sign">Parking</span>
+    <h2>Where to pull in</h2>
+    <div class="card">
+      <p>Use the driveway by the Sherpa Camp sign, directly in front of the cabin. There is room for three cars.</p>
+      <p>The entrance nearer the bridge belongs to the neighbor.</p>
+    </div>
+  </section>
+
+  <section class="gsec" id="key">
+    <span class="sign navy">Getting in</span>
+    <h2>The key</h2>
+    <div class="plate">
+      <p class="label" style="margin:0 0 0.3rem">Where it lives</p>
+      <p style="margin:0;font-size:1.05rem" data-secret="key-location">[key location]</p>
+    </div>
+    <div class="card">
+      <p>The door is on a real key while we upgrade the hardware. Keep it with you during your stay and leave it inside the cabin when you check out.</p>
+    </div>
+  </section>
+
+  <section class="gsec">
+    <span class="sign green">Wi-Fi</span>
+    <h2>Join it as you pull in</h2>
+    <div class="plate">
+      <p class="label" style="margin:0 0 0.3rem">Starlink</p>
+      <div class="val"><span data-secret="wifi-name">[wifi name]</span></div>
+      <div class="val"><span id="pw2" data-secret="wifi-password">[wifi password]</span></div>
+    </div>
+    <p class="small">Cell service does not reach the cabin. Turn on Wi-Fi calling once you are connected. <span class="tbd">[confirm it works on the major carriers]</span></p>
+  </section>
+</Guest>

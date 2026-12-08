@@ -1,0 +1,83 @@
+---
+import Guest from '../../layouts/Guest.astro';
+import Photo from '../../components/Photo.astro';
+import { picks, plans, notebook } from '../../data/guest';
+---
+<Guest title="Afield" tab="afield">
+  <section class="ghero topo">
+    <p class="label">Afield</p>
+    <h1>The places we’d send our own friends</h1>
+    <p class="sub">Ask us what the country is doing this week. Conditions change faster than the internet reports them.</p>
+  </section>
+
+  {picks.map((g) => (
+    <section class="gsec">
+      <h2>{g.title}</h2>
+      <p class="intro">{g.intro}</p>
+      <div class="shelf">
+        {g.items.map((p) => (
+          <article class="pick">
+            {p.photo && <Photo name={p.photo} ratio="16 / 10" />}
+            <div class="in">
+              <span class="label" style="font-size:0.72rem">{p.kind}</span>
+              <h3>{p.name}</h3>
+              <p>{p.blurb}</p>
+              <div class="meta">
+                <span class="chip">{p.drive}</span>
+                {p.goodFor && <span class="chip">{p.goodFor}</span>}
+                {p.maps && <a class="chip" href={p.maps} rel="noopener">Map ↗</a>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="gsec">
+    <span class="sign green">Day plans</span>
+    <h2>Four ways to spend a day</h2>
+    {plans.map((p) => (
+      <details class="plan">
+        <summary><div><h3>{p.title}</h3><p>{p.sub}</p></div></summary>
+        <div class="band" style={`background:${p.color}`}></div>
+        <ol style="padding-top:0.8rem">
+          {p.steps.map(([when, what]) => <li><b>{when}</b>{what}</li>)}
+        </ol>
+      </details>
+    ))}
+  </section>
+
+  <section class="gsec">
+    <span class="sign navy">Field notebook</span>
+    <h2>What did you find?</h2>
+    <p class="intro">Check them off as you go. This phone remembers.</p>
+    <div class="meter"><i id="meter"></i></div>
+    <p class="small" id="count">0 of {notebook.length}</p>
+    <div class="notebook">
+      {notebook.map((n, i) => (
+        <label><input type="checkbox" data-i={i} /><span>{n}</span></label>
+      ))}
+    </div>
+    <p class="small" style="margin-top:0.8rem">Find eight, then tell us which one surprised you.</p>
+  </section>
+
+  <script is:inline>
+    const KEY = 'sc-notebook';
+    const boxes = [...document.querySelectorAll('.notebook input')];
+    const state = JSON.parse(localStorage.getItem(KEY) || '[]');
+    const paint = () => {
+      const n = boxes.filter((b) => b.checked).length;
+      document.getElementById('count').textContent = `${n} of ${boxes.length}`;
+      document.getElementById('meter').style.width = `${(n / boxes.length) * 100}%`;
+    };
+    boxes.forEach((b) => {
+      b.checked = state.includes(+b.dataset.i);
+      b.addEventListener('change', () => {
+        localStorage.setItem(KEY, JSON.stringify(boxes.filter((x) => x.checked).map((x) => +x.dataset.i)));
+        paint();
+      });
+    });
+    paint();
+  </script>
+</Guest>

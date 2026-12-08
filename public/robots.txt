@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /guest/
+Disallow: /guest-unlock/
+Allow: /
+
+Sitemap: https://sherpacampellijay.com/sitemap.xml

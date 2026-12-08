@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local testing with `npm run preview`. Never commit .dev.vars.
+GUEST_CODE=holly
+WIFI_NAME=[wifi name]
+WIFI_PASSWORD=[wifi password]
+KEY_LOCATION=[where the key is]
+CONCIERGE_PHONE=[text line]

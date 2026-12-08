@@ -1,0 +1,94 @@
+// Field notes, ported from the Lovable site (Dec 2026) with the facts
+// corrected: no hot tub, no soapstone stove, sleeps five, Grassy Mountain
+// tower closed to visitors. Paragraph strings may contain <b> and <i>.
+
+export interface Note {
+  slug: string;
+  title: string;
+  kicker: string;
+  description: string;
+  date?: string;
+  minutes: number;
+  photo: string;
+  body: string[];
+}
+
+export const notes: Note[] = [
+  {
+    slug: 'when-the-cohuttas-turn',
+    title: 'When the Cohuttas Turn: An Autumn Field Note',
+    kicker: 'Autumn',
+    description:
+      'How fall arrives in the Cohutta Mountains: color moving down the ridges, apple season in Ellijay, cold-night fires, and the best weeks to be on Holly Creek.',
+    date: '2025-03-14',
+    minutes: 6,
+    photo: 'bearCreekOverlook',
+    body: [
+      'Fall comes to these mountains from the top down. The high ridges turn first, usually in early October, and the color slides downhill week by week until it reaches the valley floors near the end of the month and hangs on, some years, into the first days of November. The sourwoods go early and go crimson. The maples follow in orange. The oaks take their time and close out the season in bronze and rust, still holding leaves after everything else has quit. From the porch you can watch the whole procession move down the far ridge like a slow tide running in reverse.',
+      '<b>What it means at camp.</b> Cold mornings, and fog on Holly Creek that burns off by nine. Frost on the boards of the bridge. The propane fireplace earns its keep, and fire pit evenings stretch longer under a sky that has finally gone clear. As the leaves come down, the ridgelines reappear and the view from the porch grows a little longer every week, which is the consolation autumn offers for ending.',
+      '<b>Apple season.</b> Ellijay is Georgia’s apple capital and takes the title seriously. The orchards and apple houses along Highway 52 hit their stride in September and October, selling apples by the half-peck alongside fried pies that justify the drive on their own merits. The Georgia Apple Festival lands in mid-October and fills the town to the curbs. Our advice is to hit the apple houses on a weekday morning, load the car, and be back at the creek by lunch, while the rest of Georgia is still circling for parking.',
+      '<b>On the water.</b> Fall is a quietly excellent season on the creek. The summer crowds thin out of the forest, the water cools, the trout feed hard ahead of winter, and the browns put on their spawning colors, copper and gold like the hillsides above them. If you fish, bring the rod. If you do not, bring the camera and stand on the bridge at eight in the morning, when the fog and the color are doing their best work at the same time.',
+      '<b>On the trails.</b> October is the year’s best argument for walking. The air finally cooperates, the long views return as the canopy opens, and places like Bear Creek Overlook, about eight minutes from the cabin, and the old stone wall on Fort Mountain are at their finest in sweater weather. Even the gravel road to camp gets in on it, running the last few miles through a tunnel of yellow that makes the drive in feel like part of the stay, which, around here, it always was.',
+      '<b>A word about the calendar.</b> We will be honest with you, because honesty is the house policy. October weekends at camp go first every year, and they go early, mostly to people who stood on the bridge the previous October and made themselves a promise. If fall in the mountains is the trip you have been meaning to take, mean it a little sooner. The leaves keep their own schedule, and so, it turns out, does everyone else.',
+      'The rest of the year we will tell you the Cohuttas are a four-season range, and we will mean it. Spring has the wildflowers and the loud water, summer has the creek and the cool nights, winter has the bare long views and the fire. But October has the whole valley burning gold over trout water, and there is no use pretending that is an ordinary thing.',
+    ],
+  },
+  {
+    slug: 'riding-from-camp',
+    title: 'Riding from Camp: Bear Creek, the Pinhoti, and the Case for a Real Basecamp',
+    kicker: 'Mountain biking',
+    description:
+      'A mountain biker’s weekend from Sherpa Camp: the Bear Creek loop, the Gennett Poplar, Pinhoti singletrack near Mulberry Gap, and a warm cabin waiting at the end of it.',
+    date: '2025-04-01',
+    minutes: 4,
+    photo: 'country',
+    body: [
+      'Ask a mountain biker in Atlanta where the real riding is, and once you get past the local parks the answer points north. The Cohutta corridor around Ellijay and Chatsworth holds some of the best backcountry singletrack in the Southeast, and Sherpa Camp sits inside it, up a gravel road on Holly Creek with the trailheads scattered around you like dropped pins. This is the weekend I would build if the bikes are coming.',
+      '<b>Saturday: Bear Creek.</b> The classic, about 15 minutes from the cabin door. The loop climbs on old roadbed and pays you early, because a short spur leads to the Gennett Poplar, a tulip poplar roughly twenty feet around that was already old when the loggers took everything around it a century ago and left it standing. Trees like this used to be ordinary in these mountains. Now there is this one, and you should touch it. The rest of the loop is honest Cohutta riding, rooty in the trees, fast where it wants to be, with creek crossings that will settle any lingering debate about whether your shoes are waterproof.',
+      '<b>Sunday: the Pinhoti.</b> The long trail of these mountains runs practically through the neighborhood, and the sections near Mulberry Gap are the famous ones, the singletrack that shows up on every regional list for good reason. If your legs are ambitious, ask about the Mountaintown descent, a long backcountry plunge that has earned every word of its reputation. Ask us about current conditions first, though. Backcountry means backcountry out here, and the Cohuttas do not grade on a curve.',
+      'Mulberry Gap itself deserves its flowers. The bike camp over the ridge feeds hungry riders and runs shuttles, and it has done more for trail culture in these mountains than any brochure ever will. Stop in. The riding here is better because that place exists.',
+      '<b>Now the basecamp argument.</b> Anyone can point you at trails. The question that decides a weekend is what happens after the ride, when you are filthy and hollowed out and the drive back to town sounds like a punishment. At camp the answer goes like this. Wash the dust off rider and machine. Walk down to Holly Creek, which runs cold enough to double as an ice bath and is exactly as effective and exactly as unpleasant as the expensive kind. Sit on the porch in a dry shirt while somebody lights the grill. Let Starlink confirm that your job survived the day without you, then put the phone down, because the fire pit does not take calls.',
+      'The cabin sleeps five, with a king loft for whoever claimed it first and a bunk room for the rest of the crew, and the whole place sits on the creek with national forest on every side. Nobody in the next unit over, because there is no next unit over. You lose cell service ten minutes before you arrive, which sounds like a flaw until Sunday morning, when it reveals itself as the amenity nobody lists.',
+      '<b>The practical bits.</b> Bear Creek and the Pinhoti trailheads are 10 to 15 minutes away by gravel and pavement. Mulberry Gap is about 10 minutes. Bring more layers than the forecast suggests, because the valley runs cooler than town, and bring your own spares, because the nearest bike shop is not near. We keep notes on trail conditions and are glad to share them, along with strong opinions about which direction to ride Bear Creek.',
+      'Your legs will file a complaint on Sunday morning. The creek hears the appeal, and it rules quickly.',
+    ],
+  },
+  {
+    slug: 'fishing-holly-creek',
+    title: 'Trout Water: Fishing Holly Creek',
+    kicker: 'Trout',
+    description:
+      'Wild trout live in Holly Creek at Sherpa Camp’s doorstep. Where to cast, what to bring, and how to fish the headwaters of a Cohutta mountain stream.',
+    minutes: 5,
+    photo: 'trout',
+    body: [
+      'The creek introduces itself before the cabin does. You hear it from the porch and hear it again from the loft, and if you stand on the little sandy beach long enough you will eventually see the reason this field note exists. A small shadow holding in the current, nose upstream, waiting for the water to bring it dinner.',
+      'Holly Creek is trout water, and has been for as long as anyone bothered to write these things down. The lower creek, down toward Chatsworth where the road turns back to pavement, gets stocked through the warm months and fishes the way stocked water fishes. Up here at the headwaters the fish are mostly wild rainbows, quick little things colored like the creek bottom they came from, plus the occasional brown that has been making better decisions than its neighbors. Wild fish in small water are a different sport entirely. They spook at a heavy footfall on the bank. They refuse a fly that drags even slightly against the current. A nine-inch wild rainbow is nine inches of pure judgment, and being judged by one is half the fun.',
+      '<b>What to bring.</b> A short, light rod is the right tool for water this size, something like a seven-and-a-half-foot three-weight. Longer rods spend the day arguing with rhododendron. A small box of dry flies covers most of the year, and a dry with a little nymph hung beneath it covers the rest. Nothing about this creek requires expensive taste. It requires a quiet approach and a short cast, and a certain peace about losing a few flies to the laurel, which should be understood as rent.',
+      'If you are fishing with kids, a spinning rod and a small inline spinner work, and work well. There is no purity test on Holly Creek. A seven-year-old who catches her first trout twenty steps from the porch does not care what it was caught on, and neither does the trout.',
+      '<b>The paperwork.</b> Georgia asks for a fishing license and a trout license, both available online through Georgia DNR in about five minutes. The regulations shift now and then, so check the current rules before you rig up. On the property itself we ask that every fish goes back in the creek. Catch and release keeps the wild fish here doing what wild fish do, which is mostly ignoring us. Downstream and in the stocked sections, the state’s rules are the rules.',
+      '<b>Where to look.</b> Trout in small creeks hold where fast water meets slow. The seam beside the main run. The pocket behind a boulder. The shaded slot where the current digs under the far bank. The tail of a pool at dusk. Skip the flat, shallow stretches, fish anything with depth and shade, and start closer to your feet than pride suggests, because the first cast to a pool is the one the fish believes.',
+      'The honest truth about fishing at camp, though, is that the fish are only part of it. Fishing here is a tradition more than a technical pursuit. It is a reason to stand in moving water at seven in the morning with fog still on the creek and coffee going cold on a rock behind you. It is the excuse a father needs to teach a knot. It is a kid turning over stones to find out what trout eat, and coming up with a hellgrammite and a full half hour of entertainment. The creek was running ten thousand years before anyone thought to rate it online, and it will take your measure kindly.',
+      'If you come to fish, tell us. We keep current notes on the water and are glad to point you at it. And if the trout refuse you all weekend, the porch has never refused anyone.',
+    ],
+  },
+  {
+    slug: 'lake-conasauga',
+    title: 'Lake Conasauga: The Highest Water in Georgia',
+    kicker: 'Up the road',
+    description:
+      'A spring-fed lake at 3,150 feet, dug by hand and finished in 1940. Lake Conasauga, Grassy Mountain, and the road that keeps climbing past Sherpa Camp.',
+    minutes: 5,
+    photo: 'conasauga',
+    body: [
+      'The road that brings you to camp does not end at camp. It gives up its pavement, takes the name CCC Camp Road, and keeps climbing into the national forest, and if you follow it far enough up the mountain you arrive at something that should not exist. A lake near the top of Grassy Mountain. The highest lake in Georgia, sitting at about 3,150 feet.',
+      'Mountains in Georgia do not come with lakes on top. This one is here because in the late 1930s the Civilian Conservation Corps put a camp in this valley, the camp that gave our road its name, and sent crews up the mountain to dam a cold spring-fed creek near the summit. They finished the work by hand in 1940. Depression-era men with shovels and wheelbarrows built a lake on a mountaintop so that, eighty-six years later, your kids could swim in it. It is worth sitting with that on the drive up. Somebody made this for people he would never meet.',
+      '<b>What you find at the top.</b> Cold, clear water ringed in hemlock and rhododendron, a small swimming beach, picnic tables under old trees, and a Forest Service campground that fills up on summer weekends. The lake is spring-fed and stays bracing straight through August, which is either a warning or the main attraction, depending on the child. The Songbird Trail makes an easy, nearly flat loop from the lake through a beaver-pond bottom that is one of the better birding walks in the Cohuttas, and it is exactly the right length for legs that gave their best effort in the water an hour earlier.',
+      '<b>Grassy Mountain.</b> From the lake area a trail climbs toward the old fire tower on the summit of Grassy Mountain. The tower itself is closed to visitors, but the trail is open and worth the climb. In late July and August, wild blueberries ripen along the upper stretch, and progress slows accordingly. Budget for it.',
+      '<b>Practical notes.</b> The drive from camp is forest road the whole way, gravel, fine for most vehicles in dry weather, and slower than the mileage suggests, which is the correct speed for that road anyway. Call it <span class="tbd">[X minutes]</span>. Bring a picnic and water shoes. The road to the lake closes December 29 and reopens March 1. In winter you can park at the gate when it is clear and continue by bike. If you stay past dusk, drive down slowly. Deer own the road after dark, and owls run the toll booths.',
+      'Or skip the night drive and be back at camp by supper, which is what we would do. The stars over the fire pit are nearly as good as the stars over the lake, and the hot chocolate is considerably closer.',
+      'The larger point of Lake Conasauga, for a guest at camp, is what it says about where you are staying. This is the country the cabin sits in. The same waters, the same CCC ghosts, the same forest running unbroken from your porch to that summit. An afternoon up there costs a tank of nothing and a cooler of sandwiches, and it ends with everyone asleep by nine, which seasoned parents will recognize as the actual amenity.',
+      'Ask us before you go. We will tell you the current state of the road, where to park when the campground lot fills, and whether the blueberries are in.',
+    ],
+  },
+];

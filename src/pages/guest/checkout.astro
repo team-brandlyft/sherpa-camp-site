@@ -1,0 +1,35 @@
+---
+import Guest from '../../layouts/Guest.astro';
+import { checkout } from '../../data/guest';
+import { site } from '../../data/site';
+---
+<Guest title="Checkout" tab="checkout">
+  <section class="ghero topo">
+    <p class="label">Checkout</p>
+    <h1>Out by {site.checkOut}</h1>
+    <p class="sub">A few things before you go, and a safe drive down the mountain.</p>
+  </section>
+  <section class="gsec">
+    <div class="notebook" id="co">
+      {checkout.map((c, i) => <label><input type="checkbox" data-i={i} /><span>{c}</span></label>)}
+    </div>
+  </section>
+  <section class="gsec">
+    <div class="card">
+      <h3>Something broke, ran out, or felt off?</h3>
+      <p>Tell us. Small details are how this place gets better.</p>
+      <a class="btn ghost wide" href="/guest/help/">Holler</a>
+    </div>
+    <div class="card dark">
+      <h3>Took a photo you’re proud of?</h3>
+      <p>Send it along or tag us at <a href={site.instagram} rel="noopener">{site.instagramHandle}</a>.</p>
+    </div>
+    <p class="small">If the stay was good to you, a review on Airbnb helps more than you’d think. It’s how the next family finds the creek.</p>
+  </section>
+  <script is:inline>
+    const boxes = [...document.querySelectorAll('#co input')];
+    const KEY = 'sc-checkout-' + new Date().toDateString();
+    const st = JSON.parse(localStorage.getItem(KEY) || '[]');
+    boxes.forEach((b) => { b.checked = st.includes(+b.dataset.i); b.addEventListener('change', () => localStorage.setItem(KEY, JSON.stringify(boxes.filter((x) => x.checked).map((x) => +x.dataset.i)))); });
+  </script>
+</Guest>

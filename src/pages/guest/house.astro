@@ -1,0 +1,82 @@
+---
+import Guest from '../../layouts/Guest.astro';
+import { site } from '../../data/site';
+---
+<Guest title="House" tab="house">
+  <section class="ghero topo">
+    <p class="label">How the cabin works</p>
+    <h1>House notes</h1>
+    <p class="sub">Sleeps {site.sleeps}, strictly. King loft up top, bunk room for three below.</p>
+  </section>
+
+  <section class="gsec" id="bears">
+    <div class="card warn">
+      <h3>This is real bear country</h3>
+      <p>Food and trash stay inside the cabin, always. Never on the porch, never in the car overnight. Our bears read a trash bag as a dinner invitation.</p>
+    </div>
+  </section>
+
+  <section class="gsec">
+    <span class="sign green">Warmth</span>
+    <h2>Heat and cooling</h2>
+    <div class="card">
+      <h3>Propane fireplace</h3>
+      <p>The cabin heats with a propane fireplace. <span class="tbd">[how to turn it on and off]</span></p>
+    </div>
+    <div class="card">
+      <h3>A/C</h3>
+      <p>A portable A/C unit comes in for the warm months. Turn it off when you leave for the day and at checkout.</p>
+    </div>
+    <div class="card">
+      <h3>No hot tub</h3>
+      <p>The creek handles the cold plunge. Towels for the creek are <span class="tbd">[where]</span>.</p>
+    </div>
+  </section>
+
+  <section class="gsec">
+    <span class="sign">Kitchen</span>
+    <h2>Supper and coffee</h2>
+    <div class="card">
+      <p>Full kitchen with a full-size stove. Coffee, tea and cocoa are on the house. <span class="tbd">[coffee maker type and where the filters live]</span></p>
+      <p>The grill is on the deck. <span class="tbd">[gas or charcoal, and what to bring]</span></p>
+    </div>
+  </section>
+
+  <section class="gsec">
+    <span class="sign navy">Fire</span>
+    <h2>The fire pit</h2>
+    <div class="card">
+      <p>A s’mores kit is waiting for the first night. Firewood is not supplied. Mulberry Gap sells bundles at their little store until about 5 PM.</p>
+      <p>Check burn restrictions, keep the fire small, and make sure it is fully out before bed.</p>
+    </div>
+  </section>
+
+  <section class="gsec">
+    <span class="sign green">The creek</span>
+    <h2>Holly Creek</h2>
+    <div class="card">
+      <p>The creek is shallow enough for small children to wade by the cabin, and it rises fast after hard rain. Grown-ups watch the little ones. Creek shoes beat bare feet.</p>
+      <p>Every fish on the property goes back in the water. A Georgia fishing license and trout license are required.</p>
+    </div>
+  </section>
+
+  <section class="gsec">
+    <span class="sign">Water and power</span>
+    <h2>If something stops</h2>
+    <div class="card">
+      <p>The cabin runs on well water. If the water or the power goes out, text us before you do anything else and we will sort it.</p>
+      <a class="btn ghost wide" href="/guest/help/">Holler</a>
+    </div>
+  </section>
+
+  <section class="gsec">
+    <span class="sign navy">House rules</span>
+    <h2>The short list</h2>
+    <ul class="checks">
+      <li>No more than {site.sleeps} guests overnight. Our insurance means it.</li>
+      <li>Quiet hours <span class="tbd">[times]</span>. The creek is loud enough.</li>
+      <li>Pets <span class="tbd">[policy]</span>.</li>
+      <li>Smoking <span class="tbd">[policy]</span>.</li>
+    </ul>
+  </section>
+</Guest>
