@@ -15,6 +15,25 @@ export interface Note {
 
 export const notes: Note[] = [
   {
+    slug: 'a-creek-day-with-small-kids',
+    title: 'A Creek Day with Small Kids',
+    kicker: 'Families',
+    description:
+      'How to spend a whole day on Holly Creek with children under ten: what to pack, where the easy water is, what lives under the stones, and when to call it.',
+    minutes: 4,
+    photo: 'kidsCreek',
+    body: [
+      'Most families who come to Sherpa Camp spend the first hour of their stay in the same place, which is the creek in front of the porch. Nobody plans it. The car door opens, somebody hears the water, and the unpacking waits. This note is for the parents who want to make a whole day of it without driving anywhere.',
+      '<b>Start with shoes.</b> Creek shoes for everyone, including the grown-ups who swear they will only watch. Holly Creek runs over smooth stones that turn slick where the moss grows, and the water is cold even in July. Bare feet do not last long. Pack a full change of clothes per child, and assume it will be needed before lunch.',
+      '<b>The easy water.</b> By the cabin the creek is shallow enough for small children to wade, with a little sandy beach beside the bridge. It rises fast after a hard rain, so check it in the morning and keep the little ones close when it runs loud and brown. A grown-up in a rocking chair on the porch can see almost all of it, which is the whole idea.',
+      '<b>What lives under the stones.</b> Lift a flat stone slowly, downstream side first, and wait for the silt to clear. Salamanders hide at the edges. Crawdads shoot backward out of the slower pools. Mayfly nymphs cling to the undersides of rocks in the riffles, and they only live in clean, cold water, so every one you find is a small report card for the creek. Look, then put the stone back the way you found it. Somebody lives there.',
+      '<b>A fish, maybe.</b> Wild rainbows hold in the moving water, noses upstream. A child with a small spinning rod and a little patience has a fair chance, and a fish caught twenty steps from the porch tends to become the story of the whole trip. Every trout on the property goes back in the creek. Check Georgia’s current license rules for anyone old enough to need one.',
+      '<b>When to leave the creek.</b> Around midday, when the cold has won. Barnes Creek Falls is five minutes down the road and easy on short legs. In summer the swimming hole at the Holly Creek picnic area is bigger and sunnier, and it fills with families on weekends. Either one makes a good hour before naps.',
+      '<b>When to call it.</b> When the first child sits down on the bank without being asked. Then it is supper on the deck, the s’mores kit, and the fire. In early summer the fireflies come out over the water after dark, and the day ends where it started, at the creek, only now everyone is watching it from the porch.',
+      'Print the <a href="/field-guide/">Creek Kids’ Field Guide</a> before you come. It has twelve things to find and room to draw them.',
+    ],
+  },
+  {
     slug: 'when-the-cohuttas-turn',
     title: 'When the Cohuttas Turn: An Autumn Field Note',
     kicker: 'Autumn',

@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../data/site';
+
+const rooms = [
+  {
+    n: '01', name: 'The porch and the bridge', photo: 'bridge',
+    body: 'Rocking chairs face the creek, a few steps away. Below the porch a roofed bridge crosses Holly Creek, with seats that straddle the water. A small sandy beach sits beside it. This is where most of the stay happens.',
+  },
+  {
+    n: '02', name: 'The main room', photo: 'record',
+    body: 'Old Forest Service signs, topo maps, and a relief map under glass. A propane fireplace for cold nights. A record player with a stack of records, and a shelf of field guides and regional books. A television hides in the cabinetry for rainy afternoons and is easy to forget.',
+  },
+  {
+    n: '03', name: 'The kitchen', photo: null,
+    body: 'A full kitchen with a gas stove, pots, pans, utensils, oil and the basics. Coffee, tea and cocoa are on the house. The dining table seats the whole party for supper before the fire.',
+  },
+  {
+    n: '04', name: 'The bunk room', photo: 'bunks',
+    body: 'Three bunks: one full and two twins. The children will claim it in the first ten seconds and defend it for the rest of the stay.',
+  },
+  {
+    n: '05', name: 'The loft', photo: 'loft',
+    body: 'A king bed under the peak of the A-frame and the metal roof. When it rains, you hear it here first.',
+  },
+  {
+    n: '06', name: 'Outside', photo: 'smores',
+    body: 'A deck with a grill, the fire pit, and the creek running past all of it. A s’mores kit is waiting for the first night. Firewood is not supplied, so pick up a bundle on the way in.',
+  },
+];
+
+const provided = ['Coffee, tea and cocoa', 'A s’mores kit for the first night', 'Linens and towels', 'Kitchen basics and cookware', 'Starlink Wi-Fi', 'Fishing poles <span class="tbd">[confirm]</span>', 'Books, maps and records'];
+const bring = ['Groceries, from Ellijay or Chatsworth', 'Firewood, from Mulberry Gap', 'Creek shoes for everyone', 'A good flashlight', 'Georgia fishing and trout licenses for anyone who needs them', 'Layers. The valley runs cooler than town'];
+---
+<Base title="The Cabin | Sherpa Camp on Holly Creek" description="A room-by-room walk through Sherpa Camp: the porch and bridge over Holly Creek, the bunk room, the king loft, the kitchen and the fire pit. Sleeps five.">
+  <section class="wrap head">
+    <p class="label">The cabin · Sleeps {site.sleeps}</p>
+    <h1>Small enough to hear the creek from every bed.</h1>
+    <p class="lede measure">A 1980s cabin, rebuilt by a family who wanted the camp they remembered. It keeps the old bones and adds comfort where it counts.</p>
+  </section>
+
+  <section class="wrap sleep">
+    <div>
+      <span class="sign green">Who sleeps where</span>
+      <h2>Two up, three down.</h2>
+      <p>The loft holds a king bed under the peak. The bunk room below holds one full and two twin bunks. There is one bathroom, and it has the only interior door in the cabin. The loft opens over the main room, so bedtime here is a group decision.</p>
+      <p class="small">Five guests, no more. Our insurance means it.</p>
+    </div>
+    <svg viewBox="0 0 520 360" class="sketch" role="img" aria-label="Sleeping arrangement sketch: a king bed in the loft, a bunk room with one full and two twin bunks, one bathroom">
+      <path d="M40 150 L260 30 L480 150" fill="none" stroke="#1d1a16" stroke-width="4" stroke-linejoin="round" />
+      <rect x="70" y="150" width="380" height="190" fill="none" stroke="#1d1a16" stroke-width="4" />
+      <line x1="150" y1="150" x2="370" y2="150" stroke="#1d1a16" stroke-width="3" stroke-dasharray="8 6" />
+      <rect x="205" y="100" width="110" height="40" rx="6" fill="#c4952c" />
+      <text x="260" y="126" class="sk">KING · 2</text>
+      <text x="260" y="86" class="sk-l">THE LOFT</text>
+      <rect x="90" y="190" width="150" height="130" fill="#ebe0cc" stroke="#1d1a16" stroke-width="2" />
+      <text x="165" y="214" class="sk-l">BUNK ROOM</text>
+      <rect x="105" y="228" width="120" height="22" rx="4" fill="#6b2a26" /><text x="165" y="244" class="sk w">FULL · 1</text>
+      <rect x="105" y="258" width="120" height="22" rx="4" fill="#2c3e55" /><text x="165" y="274" class="sk w">TWIN · 1</text>
+      <rect x="105" y="288" width="120" height="22" rx="4" fill="#2c3e55" /><text x="165" y="304" class="sk w">TWIN · 1</text>
+      <rect x="330" y="250" width="100" height="70" fill="#ebe0cc" stroke="#1d1a16" stroke-width="2" />
+      <text x="380" y="282" class="sk-l">BATH</text>
+      <text x="380" y="302" class="sk-s">the one door</text>
+      <path d="M60 352 c 20 -10 40 10 60 0 s 40 10 60 0 s 40 10 60 0 s 40 10 60 0 s 40 10 60 0 s 40 10 60 0 s 40 10 60 0" fill="none" stroke="#5f8aa6" stroke-width="4" stroke-linecap="round" />
+    </svg>
+  </section>
+
+  <section class="wrap rooms">
+    {rooms.map((r, i) => (
+      <article class={`room ${i % 2 ? 'flip' : ''}`}>
+        {r.photo ? <Photo name={r.photo} ratio="4 / 3" /> : <div class="photo placeholder" style="aspect-ratio:4/3"><span>Photo to come<br /><small>The kitchen</small></span></div>}
+        <div>
+          <span class="num">{r.n}</span>
+          <h2>{r.name}</h2>
+          <p>{r.body}</p>
+        </div>
+      </article>
+    ))}
+  </section>
+
+  <section class="wrap lists">
+    <div class="card-list">
+      <p class="label">Waiting for you</p>
+      <ul>{provided.map((p) => <li set:html={p} />)}</ul>
+    </div>
+    <div class="card-list dashed">
+      <p class="label">Bring with you</p>
+      <ul>{bring.map((p) => <li>{p}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="wrap" style="text-align:center">
+    <p class="lede">There is no hot tub. The creek handles the cold plunge.</p>
+    <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
+  </section>
+</Base>
+<style>
+  .head { padding: 3.5rem 1.25rem 1rem; }
+  section.wrap { margin-top: 5rem; }
+  .sleep { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .sleep h2 { margin-top: 0.8rem; }
+  .sketch { width: 100%; height: auto; background: #f7f1e6; border: 2px solid var(--ink); border-radius: var(--radius); padding: 1rem; }
+  .sk { font-family: var(--label); font-weight: 600; font-size: 15px; letter-spacing: 0.1em; text-anchor: middle; fill: #1d1a16; }
+  .sk.w { fill: #f3ebdc; }
+  .sk-l { font-family: var(--label); font-weight: 600; font-size: 14px; letter-spacing: 0.18em; text-anchor: middle; fill: #7a5232; }
+  .sk-s { font-family: var(--body); font-style: italic; font-size: 13px; text-anchor: middle; fill: #4a4238; }
+  .rooms { display: grid; gap: 4rem; }
+  .room { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  .room.flip > div:last-child { order: -1; }
+  .num { font-family: var(--display); font-weight: 800; font-size: 2.6rem; color: var(--mustard); line-height: 1; }
+  .room h2 { margin: 0.4rem 0 0.6rem; }
+  .room p { font-size: 1.15rem; }
+  .lists { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .card-list { background: #f7f1e6; border: 2px solid var(--ink); border-radius: var(--radius); padding: 1.5rem 1.75rem; }
+  .card-list.dashed { border-style: dashed; border-color: var(--tobacco); }
+  .card-list ul { list-style: none; padding: 0; margin: 0; }
+  .card-list li { padding: 0.55rem 0 0.55rem 1.8rem; border-bottom: 1px solid var(--rule); position: relative; }
+  .card-list li::before { content: '✓'; position: absolute; left: 0; color: var(--forest); font-weight: 700; }
+  .card-list.dashed li::before { content: '□'; color: var(--tobacco); }
+  @media (max-width: 860px) {
+    .sleep, .room, .lists { grid-template-columns: 1fr; gap: 1.5rem; }
+    .room.flip > div:last-child { order: 0; }
+  }
+</style>

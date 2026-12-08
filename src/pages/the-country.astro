@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { notes } from '../data/notes';
+import CountryMap from '../components/CountryMap.astro';
 
 const places = [
   { name: 'The Cohutta Wilderness', body: 'Roughly 37,000 acres and one of the largest roadless tracts left in the East. No roads, no motors, and long stretches of solitude on a weekday.' },
@@ -23,6 +24,9 @@ const places = [
       <p class="lede measure" style="color:#e4dac6">Sherpa Camp sits on the headwaters of Holly Creek at the western edge of the Cohutta Wilderness, at about 1,800 feet with 4,000-foot ridges above it. The cabin is the smallest part of the proposition. What follows is what surrounds it.</p>
     </div>
   </section>
+  <section class="wrap" style="margin-top:-3rem;position:relative">
+    <CountryMap />
+  </section>
   <section class="wrap" style="margin-top:4rem">
     <div class="split">
       <figure>
@@ -37,8 +41,8 @@ const places = [
           <div><dt>Bear Creek</dt><dd>About 15 minutes</dd></div>
           <div><dt>Barnes Creek Falls</dt><dd>About 5 minutes</dd></div>
           <div><dt>Blue Ridge</dt><dd><span class="tbd">[about 50 minutes, confirm]</span></dd></div>
-          <div><dt>Chattanooga</dt><dd><span class="tbd">[about 1 hr 15 min, confirm]</span></dd></div>
-          <div><dt>Atlanta</dt><dd><span class="tbd">[about 1 hr 45 min, confirm]</span></dd></div>
+          <div><dt>Chattanooga</dt><dd>About 1 hr 15 min</dd></div>
+          <div><dt>Atlanta</dt><dd>About 2 hr</dd></div>
         </dl>
       </div>
     </div>
@@ -60,7 +64,7 @@ const places = [
   </section>
 </Base>
 <style>
-  .intro { padding: 5rem 0 4rem; }
+  .intro { padding: 5rem 0 6rem; }
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
   .places { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0 3rem; }
   .places li { display: grid; grid-template-columns: 3rem 1fr; padding: 1.4rem 0; border-top: 1px solid var(--rule); }

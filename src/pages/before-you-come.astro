@@ -1,50 +1,114 @@
 ---
 import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
 import { site } from '../data/site';
-const list = [
-  'Save the directions while you still have signal',
-  'Buy groceries before the final stretch',
-  'Pick up firewood if you want a fire',
-  'Bring shoes you do not mind getting wet',
-  'Check the weather and the road',
-  'Arrive in daylight when you can',
-  'Read the house notes before you leave home',
+
+// Mapbox routing estimates (typical traffic, Dec 2026) to the Holly Creek
+// picnic area on Old CCC Camp Road, a short drive below the cabin.
+const drives = [
+  { from: 'Chattanooga', time: 'about 1 hr 15 min' },
+  { from: 'Atlanta', time: 'about 2 hr' },
+  { from: 'Nashville', time: 'about 3 hr 30 min' },
+  { from: 'Birmingham', time: 'about 3 hr 30 min' },
+  { from: 'Jacksonville', time: 'about 7 hr 15 min' },
+  { from: 'Orlando', time: 'about 8 hr 45 min' },
+  { from: 'Tampa', time: 'about 9 hr' },
+];
+
+const approach = [
+  ['Leave home', 'Screenshot the address and load the route while you have signal. The address comes in our message the day before you arrive.'],
+  ['Last town', 'Ellijay if you come from the south. Chatsworth if you come from Nashville, Chattanooga or the west. Groceries, gas and ice here.'],
+  ['The pavement ends', 'The last few miles are gravel forest road, narrow and rocky in places. Go slow. Most cars make it fine in daylight.'],
+  ['The signal goes', 'About ten minutes out. Your maps app will still route you if the route loaded before you lost service.'],
+  ['The Sherpa Camp sign', 'Park in the driveway by the sign, directly in front of the cabin. The entrance nearer the bridge belongs to the neighbor.'],
+  ['Join the Wi-Fi', 'Starlink picks up at the cabin. The guest guide has everything else.'],
+];
+
+const pack = [
+  'Creek shoes for every member of the party, including the ones who say they won’t go in',
+  'A change of clothes per kid per day, for the creek',
+  'A good flashlight or headlamp',
+  'Layers. The valley runs cooler than town, and it’s colder still at night',
+  'A rain shell',
+  'Bug spray for summer evenings',
+  'Firewood, from Mulberry Gap on the way in',
+  'Groceries for the whole stay',
+  'A jar with holes in the lid, for looking only',
+  'Fishing licenses for the grown-ups who fish',
 ];
 ---
-<Base title="Before You Book | The Drive In and What to Know | Sherpa Camp" description="Arrival notes for Sherpa Camp on Old CCC Camp Road: the gravel approach, where cell service drops, the last grocery stops, and what to pack.">
+<Base title="Before You Book | The Drive In and What to Know | Sherpa Camp" description="How to get to Sherpa Camp on Holly Creek: drive times from Atlanta, Nashville, Chattanooga and Florida, the gravel road in, where cell service drops, and what to pack for kids.">
   <section class="wrap head">
     <p class="label">Arrival notes · Old CCC Camp Road</p>
     <h1>Before You Book</h1>
-    <p class="lede measure">The final approach follows a gravel forest road, and cell service drops about ten minutes before the cabin. Save the directions before you leave town. Weather can change the road, so ask us before you come if conditions look uncertain.</p>
+    <p class="lede measure">The last stretch is gravel, the signal drops before you arrive, and the store is half an hour behind you. Everyone who reads this first has a good arrival. Everyone who skips it arrives anyway, just later.</p>
   </section>
+
   <section class="wrap grid">
     <div>
-      <h2>The drive in</h2>
-      <dl class="ledger">
-        <div><dt>The road</dt><dd>The last stretch is gravel forest road. No four-wheel drive needed, though low cars should take it slow.</dd></div>
-        <div><dt>Signal</dt><dd>Gone about ten minutes out. Starlink Wi-Fi at the cabin.</dd></div>
-        <div><dt>Last stops</dt><dd>Ellijay if you come from the south. Chatsworth if you come from Nashville, the north or the west.</dd></div>
-        <div><dt>Daylight</dt><dd>The road is easier to read before dark.</dd></div>
-        <div><dt>Stay</dt><dd>Two-night minimum. Sleeps five, strictly. Checkout at {site.checkOut}.</dd></div>
-        <div><dt>Address</dt><dd>Sent the day before you arrive, with Wi-Fi details. Parking and key instructions come on arrival day.</dd></div>
-      </dl>
-      <blockquote class="pull">There is no unscenic way to get here.</blockquote>
+      <span class="sign green">The approach</span>
+      <h2>Six things happen on the way in.</h2>
+      <ol class="road">
+        {approach.map(([t, b], i) => (
+          <li><span class="mile">{i + 1}</span><div><h3>{t}</h3><p>{b}</p></div></li>
+        ))}
+      </ol>
     </div>
-    <aside class="clip">
-      <p class="label">Clip and carry</p>
-      <ul>
-        {list.map((l) => <li>{l}</li>)}
-      </ul>
+    <aside>
+      <Photo name="road" ratio="3 / 4" />
+      <p class="small" style="margin-top:0.6rem">The road in. Low cars go slow, and no one should drive it for the first time after dark.</p>
     </aside>
+  </section>
+
+  <section class="wrap drives">
+    <div>
+      <span class="sign navy">The drive</span>
+      <h2>How far it is.</h2>
+      <p>These are routing estimates to the Holly Creek picnic area, a short drive below the cabin. Add a little for the gravel and more for the stops you’ll want to make.</p>
+    </div>
+    <dl class="ledger">
+      {drives.map((d) => <div><dt>{d.from}</dt><dd>{d.time}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="wrap grid2">
+    <div class="clip">
+      <p class="label">Clip and carry · Packing for kids</p>
+      <ul>{pack.map((p) => <li>{p}</li>)}</ul>
+    </div>
+    <div>
+      <span class="sign">The fine print</span>
+      <h2>The rest of it.</h2>
+      <dl class="ledger">
+        <div><dt>Check-in</dt><dd>After {site.checkIn}. Self check-in.</dd></div>
+        <div><dt>Checkout</dt><dd>{site.checkOut}</dd></div>
+        <div><dt>Minimum</dt><dd>Two nights</dd></div>
+        <div><dt>Guests</dt><dd>Five, strictly</dd></div>
+        <div><dt>Neighbors</dt><dd>A few summer cabins share the cove</dd></div>
+        <div><dt>Doors</dt><dd>Only the bathroom has one</dd></div>
+        <div><dt>Bears</dt><dd>Real ones. Food and trash stay inside, always</dd></div>
+      </dl>
+      <p style="margin-top:1.5rem"><a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a></p>
+    </div>
   </section>
 </Base>
 <style>
   .head { padding: 3.5rem 1.25rem 1rem; }
-  .grid { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 3.5rem; margin-top: 3rem; align-items: start; }
-  .clip { border: 2px dashed var(--tobacco); padding: 1.5rem 1.6rem; border-radius: var(--radius); background: #f7f1e6; position: sticky; top: 6rem; }
+  section.wrap { margin-top: 5rem; }
+  .grid { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 3rem; align-items: start; }
+  .grid h2, .drives h2, .grid2 h2 { margin-top: 0.8rem; }
+  .road { list-style: none; padding: 0; margin: 2rem 0 0; position: relative; }
+  .road::before { content: ''; position: absolute; left: 1.15rem; top: 0.5rem; bottom: 0.5rem; border-left: 4px dotted var(--tobacco); }
+  .road li { display: grid; grid-template-columns: 2.3rem 1fr; gap: 1.2rem; padding: 0 0 1.6rem; position: relative; }
+  .mile { width: 2.3rem; height: 2.3rem; border-radius: 4px; background: var(--forest); color: var(--paper); display: grid; place-items: center; font-family: var(--display); font-weight: 800; position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--paper); }
+  .road h3 { margin: 0.2rem 0 0.25rem; }
+  .road p { margin: 0; color: var(--ink-soft); }
+  aside { position: sticky; top: 6rem; }
+  .drives { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .grid2 { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: start; }
+  .clip { border: 2px dashed var(--tobacco); padding: 1.5rem 1.6rem; border-radius: var(--radius); background: #f7f1e6; }
   .clip ul { list-style: none; padding: 0; margin: 0; }
   .clip li { padding: 0.55rem 0 0.55rem 2rem; position: relative; border-bottom: 1px solid var(--rule); }
   .clip li::before { content: ''; position: absolute; left: 0; top: 0.8rem; width: 1rem; height: 1rem; border: 2px solid var(--forest); border-radius: 3px; }
-  .pull { font-family: var(--display); font-size: 1.6rem; color: var(--oxblood); margin: 2.5rem 0 0; border-left: 3px solid var(--mustard); padding-left: 1.2rem; }
-  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .clip { position: static; } }
+  @media (max-width: 860px) { .grid, .drives, .grid2 { grid-template-columns: 1fr; } aside { position: static; } }
 </style>

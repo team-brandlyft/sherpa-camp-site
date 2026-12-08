@@ -6,7 +6,7 @@ const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const path = Astro.url.pathname;
 const nav = [
-  { href: '/#cabin', label: 'The Cabin' },
+  { href: '/the-cabin/', label: 'The Cabin' },
   { href: '/the-country/', label: 'The Country' },
   { href: '/field-notes/', label: 'Field Notes' },
   { href: '/before-you-come/', label: 'Before You Book' },
@@ -51,7 +51,7 @@ const ld = {
         <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="Menu" />
         <label for="navtoggle" class="navbtn" aria-hidden="true"><span></span><span></span></label>
         <nav aria-label="Main">
-          {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) && n.href !== '/#cabin' ? 'page' : undefined}>{n.label}</a>)}
+          {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
           <a class="btn" href={site.airbnb} rel="noopener">Check dates</a>
         </nav>
       </div>
@@ -73,7 +73,9 @@ const ld = {
           </div>
           <div>
             <a href="/the-country/">The Country</a><br />
+            <a href="/the-cabin/">The Cabin</a><br />
             <a href="/field-notes/">Field Notes</a><br />
+            <a href="/field-guide/">Creek Kids’ Field Guide</a><br />
             <a href="/before-you-come/">Before You Book</a>
           </div>
           <div>
