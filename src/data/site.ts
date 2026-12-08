@@ -22,7 +22,7 @@ export const site = {
   checkIn: '[check-in time]',
   checkOut: '11 AM',
   minNights: 2,
-  rating: { score: '4.84', count: 44, label: 'Guest favorite' }, // from Airbnb, Dec 2026
+  rating: { score: '4.83', count: 54, label: 'Guest favorite' }, // from Airbnb, 8 Dec 2026
 };
 
 export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
@@ -43,4 +43,11 @@ export const photos: Record<string, { src: string | null; alt: string }> = {
   bearCreekOverlook: { src: null, alt: 'Bear Creek Overlook in October' },
   conasauga: { src: null, alt: 'Lake Conasauga' },
   trout: { src: null, alt: 'A wild rainbow from Holly Creek' },
+  kidsCreek: { src: null, alt: 'Kids in the creek, seen from the rocking chair' },
+  morning: { src: null, alt: 'Fog on Holly Creek in the morning' },
+  falls: { src: null, alt: 'Barnes Creek Falls' },
+  stones: { src: null, alt: 'A salamander under a creek stone' },
+  record: { src: null, alt: 'The record player and the cabin library' },
+  night: { src: null, alt: 'The cabin lit up at night from the bridge' },
+  road: { src: null, alt: 'The gravel forest road on the way in' },
 };

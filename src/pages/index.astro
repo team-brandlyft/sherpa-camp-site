@@ -5,84 +5,84 @@ import { site } from '../data/site';
 import { notes } from '../data/notes';
 
 const reviews = [
-  { q: 'We got some of the best sleep of our lives.', who: 'Adam' },
-  { q: 'We left with muddy shoes, happy kids, and memories we’ll be talking about for years.', who: 'Jesi, Marshfield, MO' },
   { q: 'I enjoyed sipping my coffee in the rocking chair while being able to watch my kids play in the creek.', who: 'Hayley, Altamonte Springs, FL' },
-  { q: 'We had our 3 and 6 year old who loved catching fish and salamanders in the creek.', who: 'Alexis, Melbourne, FL' },
+  { q: 'We had our 3 and 6 year old who loved catching fish and salamanders in the creek. We also caught fire flies at night.', who: 'Alexis, Melbourne, FL' },
+  { q: 'My boys loved finding crawfish and minnows in it.', who: 'Chelsea, a mom of two' },
+  { q: 'We left with muddy shoes, happy kids, and memories we’ll be talking about for years.', who: 'Jesi, Marshfield, MO' },
+];
+
+const day = [
+  {
+    when: 'Morning',
+    photo: 'morning',
+    body: 'Fog sits on the water until about nine. Make the coffee, take a rocking chair, and let the children find the creek on their own schedule. By the cabin it is shallow enough to wade and cold enough to keep them shrieking.',
+  },
+  {
+    when: 'Midday',
+    photo: 'falls',
+    body: 'Barnes Creek Falls is five minutes down the road and easy on small legs. In summer the swimming hole at the Holly Creek picnic area is bigger, and it fills with families on weekends. Mulberry Gap cooks breakfast and dinner if you call ahead.',
+  },
+  {
+    when: 'Afternoon',
+    photo: 'stones',
+    body: 'Back at camp, turn over stones. Salamanders and crawdads live under them. The fishing poles are <span class="tbd">[where]</span>, and every trout on the property goes back in the water. A seven-year-old who catches one twenty steps from the porch will not care about anything else for the rest of the day.',
+  },
+  {
+    when: 'Evening',
+    photo: 'record',
+    body: 'Supper on the deck. The s’mores kit is waiting on the first night. Pick up a bundle of wood at Mulberry Gap before they close around five. Somebody always finds the record player.',
+  },
+  {
+    when: 'Night',
+    photo: 'night',
+    body: 'Three bunks for the kids and a king in the loft under the peak. In early summer the fireflies come out over the creek. Most nights the only sound is the water, and when it rains, the metal roof joins in. Adam wrote that it was some of the best sleep of their lives, and he was not the only one.',
+  },
+];
+
+const honest = [
+  ['The road', 'The last few miles are gravel forest road, rough in places. Most cars manage it fine in daylight. Low cars go slow, and nobody should drive it for the first time after dark.'],
+  ['Neighbors', 'A few summer cabins share the cove. You will see their roofs and rarely their owners.'],
+  ['Doors', 'The bathroom is the only room with a door. The loft opens over the main room, so bedtime is a whole-cabin event.'],
+  ['Groceries', 'The nearest store is 20 to 30 minutes away. Shop in Ellijay or Chatsworth on the way in.'],
+  ['Signal', 'Cell service drops ten minutes out. Starlink works at the cabin, well enough that guests have worked from here.'],
+  ['Water', 'The cabin runs on well water. If anything stops, text us and we will answer within <span class="tbd">[response time]</span>.'],
+  ['Hot tub', 'There is none. The creek does that job, at about the temperature of a cold plunge.'],
 ];
 
 const seasons = [
-  {
-    name: 'Spring',
-    body: `The water is loudest now. Spring rain pushes the creek up, the falls run full, and the forest floor does its best work before the canopy closes over it. Trillium, violets and ferns come up through the leaf litter, and the rhododendron follows. The Lake Conasauga road reopens March 1. Ask us about the other high forest roads before planning anything above 3,000 feet. Bring a rain shell and expect wet feet.`,
-  },
-  {
-    name: 'Summer',
-    body: `The creek becomes the main event. It stays cold all season and the children will not be persuaded to leave it. Barnes Creek Falls is five minutes down the road, and the Holly Creek picnic area has a bigger swimming hole that fills with families on summer weekends. The valley runs several degrees cooler than the lowlands, and the canopy keeps the trail country shaded through the afternoon. Wild blueberries ripen on the upper slopes of Grassy Mountain in late summer. Plan the hard hikes for early morning and let the afternoons go.`,
-  },
-  {
-    name: 'Autumn',
-    body: `The color starts on the high ridges in early October and works its way down week by week, reaching the valley near the end of the month. Sourwoods turn first and turn crimson, then the maples, then the oaks in bronze. Apple season is on in Ellijay through September and October. The trout feed hard before winter and the browns put on their spawning colors. Deer season runs in the Cohutta WMA around the cabin, so wear blaze orange on the forest roads and trails during the October and December firearms days. This is the busiest season here, and it earns it.`,
-  },
-  {
-    name: 'Winter',
-    body: `The leaves come down and the ridgelines reappear, so the long views are better now than at any other time of year. The woods are quiet, the creek runs clear, and the trails are empty. Snow arrives occasionally and does not last. Fires get lit early. The Lake Conasauga road closes December 29. Check road conditions before you drive up, bring more layers than you think you need, and plan to spend more of the day inside than you would in June.`,
-  },
+  { name: 'Summer', body: 'The creek becomes the main event, and the valley runs well cooler than the lowlands. Amber drove up from Williston, Florida in late June and wrote home about a high of 74. Barnes Creek Falls, the Holly Creek swimming hole and Lake Conasauga’s beach are all within reach. Fireflies come out in June.' },
+  { name: 'Autumn', body: 'Color comes down the ridges from early October. Apple houses on Highway 52 sell by the half-peck, fried pies included. The fire pit earns its keep, and the trout feed hard before winter. October weekends book first.' },
+  { name: 'Spring', body: 'The water is loudest now and the falls run full. Trillium and ferns come up through the leaf litter. The Lake Conasauga road reopens March 1. Bring rain shells and expect wet feet.' },
 ];
 ---
 <Base
-  title="Sherpa Camp | Creek Cabin near Ellijay in the Cohuttas"
-  description="A small cabin on Holly Creek at the western edge of the Cohutta Wilderness, near Ellijay, Georgia. Sleeps five. Gravel road in, Starlink at the cabin, trout water at the porch."
+  title="Sherpa Camp | Family Creek Cabin near Ellijay in the Cohuttas"
+  description="A small cabin on Holly Creek at the edge of the Cohutta Wilderness, about 25 minutes past Ellijay. Kids in the creek, coffee on the porch, bunk beds and a fire pit. Sleeps five."
 >
   <section class="hero">
     <div class="wrap hero-grid">
       <div>
-        <p class="label">Holly Creek headwaters · Cohutta Wilderness · {site.elevation}</p>
-        <h1>A small cabin with a creek at the porch.</h1>
+        <p class="label">Holly Creek · Cohutta Wilderness · near Ellijay, Georgia</p>
+        <h1>Creek shoes by the door, coffee on the porch, a fire after supper, and water you can hear from the bunk room.</h1>
         <p class="lede measure">
-          Sherpa Camp sits beneath Potato Patch Mountain on Holly Creek, near the western edge of the Cohutta Wilderness. The creek runs past the porch, shallow enough for small children to wade, and the rocking chairs face it. The road in is gravel and cell service disappears before you arrive. Starlink picks up at the cabin.
+          Sherpa Camp is a small cabin on Holly Creek at the edge of the Cohutta Wilderness, about 25 minutes past Ellijay. Families come for the creek at the porch. The parents mostly stay on the porch.
         </p>
         <div class="actions">
           <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
-          <a class="btn ghost" href="#cabin">Look around the cabin</a>
+          <a class="btn ghost" href="#day">See a day here</a>
         </div>
       </div>
       <figure>
-        <Photo name="hero" ratio="4 / 5" eager />
-        <figcaption><b>Fig. 01</b>Holly Creek runs a few feet from the cabin, all year.</figcaption>
+        <Photo name="kidsCreek" ratio="4 / 5" eager />
+        <figcaption><b>Fig. 01</b>The view from the rocking chair.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="wrap specs">
-    <dl class="ledger">
-      <div><dt>Elevation</dt><dd>{site.elevation}</dd></div>
-      <div><dt>Water</dt><dd>Holly Creek headwaters</dd></div>
-      <div><dt>County</dt><dd>Murray County, Georgia</dd></div>
-      <div><dt>Nearest town</dt><dd>Ellijay, about 25 minutes</dd></div>
-      <div><dt>Cell service</dt><dd>None on approach</dd></div>
-      <div><dt>Internet</dt><dd>Starlink at the cabin</dd></div>
-      <div><dt>Neighbors</dt><dd>A few summer cabins, rarely seen</dd></div>
-    </dl>
-  </section>
-
-  <section id="cabin" class="wrap split">
-    <div>
-      <span class="sign">No. 1 · The road ends here</span>
-      <h2>A place to settle in before heading back outside.</h2>
-      <p>Sherpa Camp is a forest cabin at 1,800 feet in the shadow of 4,000-foot peaks. It was made for quiet mornings, long creek roads, muddy shoes and evenings around the fire. It is comfortable without pretending the woods are a resort. Starlink keeps the cabin connected. The surrounding country takes care of the rest.</p>
-      <p>Families are welcome. Bring shoes you do not mind muddying. The creek will find them either way.</p>
-    </div>
-    <figure>
-      <Photo name="porch" ratio="3 / 2" />
-      <figcaption><b>Fig. 02</b>The porch faces the creek, which handles the evening’s entertainment.</figcaption>
-    </figure>
-  </section>
-
   <section class="reviews topo">
     <div class="wrap">
-      <p class="label">Guest reviews</p>
-      <a class="score" href={site.airbnb} rel="noopener">{site.rating.score} · {site.rating.label} · {site.rating.count} reviews on Airbnb</a>
+      <p class="label">Families who came before</p>
+      <a class="score" href={site.airbnb} rel="noopener">{site.rating.score} from {site.rating.count} stays, and half of them brought kids.</a>
       <div class="quotes">
         {reviews.map((r) => (
           <blockquote>
@@ -94,111 +94,125 @@ const seasons = [
     </div>
   </section>
 
-  <section class="wrap split reverse">
+  <section id="day" class="wrap">
+    <span class="sign">No. 1 · A day on Holly Creek</span>
+    <h2>Morning to night, mostly outside.</h2>
+    <ol class="day">
+      {day.map((d, i) => (
+        <li class={i % 2 ? 'flip' : ''}>
+          <div class="when"><span>{d.when}</span></div>
+          <Photo name={d.photo} ratio="3 / 2" />
+          <p set:html={d.body} />
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="cabin" class="wrap split reverse">
     <div>
-      <span class="sign green">No. 2 · The manifest</span>
-      <h2>What the cabin holds.</h2>
-      <p>Sherpa Camp sleeps up to five. The loft has a king bed under the peak of the A-frame, and the bunk room sleeps three, one full and two twins. There is one bathroom, a full kitchen, and enough room to gather for supper before the fire is lit.</p>
+      <span class="sign green">No. 2 · The cabin</span>
+      <h2>What the kids will remember.</h2>
+      <p>The bunk room, first of all: three bunks, one full and two twins. Then the loft with the king bed under the peak of the A-frame, the shelf of books, the record player, the old maps on the walls, and the roofed bridge over the creek with seats that straddle the water.</p>
       <dl class="ledger">
-        <div><dt>Sleeping</dt><dd>Up to five guests. King bed in the loft. Bunk room for three.</dd></div>
-        <div><dt>Kitchen</dt><dd>Full kitchen, full-size stove, dining room. Coffee, tea and cocoa on the shelf.</dd></div>
-        <div><dt>Inside</dt><dd>One full bathroom. Propane fireplace. A small library.</dd></div>
-        <div><dt>Outside</dt><dd>Deck, park-style grill, fire pit, roofed bridge over the creek.</dd></div>
+        <div><dt>Sleeps</dt><dd>Five, strictly. King loft, bunk room for three.</dd></div>
+        <div><dt>Bath</dt><dd>One full bathroom.</dd></div>
+        <div><dt>Kitchen</dt><dd>Full kitchen, gas stove, pots and pans. Coffee, tea and cocoa on the house.</dd></div>
+        <div><dt>Warmth</dt><dd>Propane fireplace. Portable A/C in summer.</dd></div>
+        <div><dt>Outside</dt><dd>Porch with rocking chairs, deck, grill, fire pit, the bridge.</dd></div>
+        <div><dt>Internet</dt><dd>Starlink.</dd></div>
       </dl>
-      <p class="small" style="margin-top:1rem">There is no hot tub. The creek handles the cold plunge.</p>
     </div>
     <div class="stack">
-      <Photo name="loft" ratio="4 / 3" />
       <Photo name="bunks" ratio="4 / 3" />
+      <Photo name="loft" ratio="4 / 3" />
     </div>
   </section>
 
-  <section class="wrap">
-    <span class="sign navy">No. 3 · Beyond the bridge</span>
-    <h2>Enough country for a long weekend.</h2>
-    <div class="split tight">
-      <div>
-        <p>The Cohuttas begin beyond the cabin in a confusion of creeks, ridges, footpaths and old Forest Service roads. Some days require an early start and a full pack. Others require only a chair beside the creek.</p>
-        <p>Jacks River, Lake Conasauga, Bear Creek, Emery Creek, Fort Mountain and the Pinhoti Trail are all within reach. Confirm drive times and access conditions before you set out.</p>
-        <a class="btn ghost" href="/the-country/">See the country around the cabin</a>
-      </div>
-      <ol class="ways">
-        <li><b>Stay close.</b> Walk the road, read on the porch, make coffee, and start a fire before dark.</li>
-        <li><b>Take the family out.</b> Barnes Creek Falls is five minutes down the road, and the Holly Creek picnic area has a swimming hole kids can manage.</li>
-        <li><b>Go farther.</b> The backcountry rewards an early departure, dry socks, and some respect for the weather.</li>
-      </ol>
+  <section class="wrap honest-wrap">
+    <div class="honest">
+      <span class="sign navy">No. 3 · Before you book</span>
+      <h2>We would rather you hear these from us.</h2>
+      <dl class="ledger">
+        {honest.map(([k, v]) => <div><dt>{k}</dt><dd set:html={v} /></div>)}
+      </dl>
+      <p class="small" style="margin-top:1rem"><a href="/before-you-come/">More on the drive in →</a></p>
     </div>
+    <figure>
+      <Photo name="road" ratio="3 / 4" />
+      <figcaption><b>Fig. 03</b>The road in. Daylight is the right time for it.</figcaption>
+    </figure>
   </section>
 
   <section class="wrap seasons">
     <span class="sign">No. 4 · The year</span>
-    <h2>Four seasons, four different places.</h2>
-    <p class="lede measure">The cabin does not change much. The country around it changes completely. What you come for depends on when you arrive.</p>
+    <h2>When families come.</h2>
     <div class="season-grid">
-      {seasons.map((s) => (
-        <details>
+      {seasons.map((s, i) => (
+        <details open={i === 0}>
           <summary><span>{s.name}</span></summary>
           <p>{s.body}</p>
         </details>
       ))}
     </div>
-    <p class="small">Availability tends to move in the opposite order of the crowds. Ask us what the country is doing that week.</p>
   </section>
 
-  <section class="wrap split">
-    <figure>
-      <Photo name="smores" ratio="4 / 3" />
-      <figcaption><b>Fig. 04</b>Rations for the first fire.</figcaption>
-    </figure>
+  <section class="wrap couples topo">
     <div>
-      <span class="sign green">No. 5 · Something for the fire</span>
-      <h2>A small s’mores kit is left for arriving guests.</h2>
-      <p>Chocolate, marshmallows and graham crackers are set out for the first night. The fire pit is outside. Firewood is not supplied, so pick up a bundle of local wood on the way in. Mulberry Gap, just down the road, sells it until about 5 PM.</p>
-      <p class="small">Check local burn restrictions and light the fire only when it is safe to.</p>
+      <p class="label">Without the kids</p>
+      <h2>Winter belongs to the grown-ups.</h2>
+      <p>In January the leaves are down, the cove empties and the creek runs clear. The ridgelines come back into view. Couples come up for the sleep. Bring a book, or take one from the shelf and leave it better read.</p>
     </div>
+    <a class="btn ghost" href={site.airbnb} rel="noopener">Check winter dates</a>
   </section>
 
   <section class="wrap">
-    <span class="sign navy">No. 6 · Reading</span>
-    <h2>Field notes from the western Cohuttas.</h2>
-    <p class="lede measure">Written for guests who would rather understand the road, the creek, the trail and the weather before setting out.</p>
+    <span class="sign navy">No. 5 · Field notes</span>
+    <h2>For the planner in the family.</h2>
     <div class="notes">
       {notes.map((n) => (
         <a class="note" href={`/field-notes/${n.slug}/`}>
-          <Photo name={n.photo} ratio="3 / 2" />
           <span class="label">{n.kicker}</span>
           <h3>{n.title}</h3>
           <p>{n.description}</p>
         </a>
       ))}
     </div>
-    <p><a href="/field-notes/">See all field notes →</a></p>
   </section>
 </Base>
 
 <style>
-  .hero { padding: 3.5rem 0 2rem; }
-  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: end; }
+  .hero { padding: 3.5rem 0 3rem; }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
+  .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); }
   .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
-  .specs { margin-top: 2rem; }
-  .specs .ledger { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: 2rem; border-top: 2px solid var(--ink); }
-  .specs .ledger div { grid-template-columns: 1fr; gap: 0.1rem; }
   section.wrap { margin-top: 6rem; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
-  .split.reverse > :first-child { order: 2; }
-  .split.tight { align-items: start; margin-top: 1rem; }
-  .split h2 { margin-top: 0.8rem; }
-  .stack { display: grid; gap: 1rem; }
-  .reviews { margin-top: 6rem; padding: 4.5rem 0; }
-  .score { font-family: var(--display); font-size: 1.6rem; text-decoration: none; }
+  .reviews { padding: 4.5rem 0; }
+  .score { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 1.9rem); text-decoration: none; }
   .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; margin-top: 2.5rem; }
   blockquote { margin: 0; border-left: 3px solid var(--mustard); padding-left: 1.1rem; }
   blockquote p { font-size: 1.15rem; font-style: italic; }
   cite { font-family: var(--label); letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; font-size: 0.85rem; color: #cfc4ae; }
-  .ways { list-style: none; counter-reset: w; padding: 0; margin: 0; }
-  .ways li { counter-increment: w; padding: 1rem 0 1rem 3.2rem; border-bottom: 1px solid var(--rule); position: relative; }
-  .ways li::before { content: '0' counter(w); position: absolute; left: 0; top: 0.95rem; font-family: var(--display); font-weight: 800; color: var(--mustard); font-size: 1.3rem; }
-  .season-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 2rem 0 1.5rem; }
+
+  .day { list-style: none; padding: 0; margin: 2.5rem 0 0; position: relative; }
+  .day::before { content: ''; position: absolute; left: 4.5rem; top: 0; bottom: 0; border-left: 2px dashed var(--rule); }
+  .day li { display: grid; grid-template-columns: 9rem 1fr 1.1fr; gap: 2rem; align-items: center; padding: 1.75rem 0; position: relative; }
+  .day li.flip { grid-template-columns: 9rem 1.1fr 1fr; }
+  .day li.flip p { order: 2; }
+  .day li.flip :global(.photo) { order: 3; }
+  .when span { display: inline-block; background: var(--paper); position: relative; z-index: 1; padding: 0.4rem 0; font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--oxblood); }
+  .day p { margin: 0; font-size: 1.15rem; }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
+  .split.reverse > :first-child { order: 2; }
+  .split h2 { margin-top: 0.8rem; }
+  .stack { display: grid; gap: 1rem; }
+
+  .honest-wrap { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 3rem; align-items: start; }
+  .honest { background: #f7f1e6; border: 2px solid var(--ink); border-radius: var(--radius); padding: 2rem 2rem 1.5rem; }
+  .honest h2 { margin-top: 0.8rem; }
+  .honest .ledger div { grid-template-columns: 7.5rem 1fr; }
+
+  .season-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 0; align-items: start; }
   details { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.1rem 1.3rem; }
   details[open] { background: #f7f1e6; }
   summary { cursor: pointer; list-style: none; font-family: var(--display); font-weight: 700; font-size: 1.4rem; color: var(--forest); display: flex; justify-content: space-between; }
@@ -206,15 +220,24 @@ const seasons = [
   details[open] summary::after { content: '–'; }
   summary::-webkit-details-marker { display: none; }
   details p { margin: 0.8rem 0 0; }
+
+  .couples { border-radius: var(--radius); padding: 3rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; }
+  .couples h2 { margin-top: 0.3rem; }
+  .couples p { color: #e4dac6; max-width: 40rem; margin: 0; }
+
   .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; margin: 2rem 0; }
-  .note { text-decoration: none; color: var(--ink); }
-  .note .label { display: block; margin-top: 1rem; }
+  .note { text-decoration: none; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 1rem; }
   .note h3 { margin: 0.3rem 0; }
   .note p { font-size: 1rem; color: var(--ink-soft); }
   .note:hover h3 { color: var(--oxblood); }
+
   @media (max-width: 860px) {
-    .hero-grid, .split { grid-template-columns: 1fr; gap: 2rem; }
+    .hero-grid, .split, .honest-wrap, .couples { grid-template-columns: 1fr; gap: 2rem; }
     .split.reverse > :first-child { order: 0; }
     .season-grid { grid-template-columns: 1fr; }
+    .day::before { display: none; }
+    .day li, .day li.flip { grid-template-columns: 1fr; gap: 0.8rem; }
+    .day li.flip p, .day li.flip :global(.photo) { order: 0; }
+    .couples { padding: 2rem 1.5rem; }
   }
 </style>
