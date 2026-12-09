@@ -35,35 +35,36 @@ const ld = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#23392d" />
+    <meta name="theme-color" content="#263a5c" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Bitter:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Ultra&family=Libre+Franklin:ital,wght@0,400;0,500;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body>
     <header class="masthead">
       <div class="wrap bar">
         <a class="brand" href="/" aria-label="Sherpa Camp home">
-          <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M32 10 54 46H10z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M26 46V35h12v11" fill="none" stroke="#c4952c" stroke-width="4"/><path d="M8 54c5-3 9 3 14 0s9 3 14 0 9 3 14 0" fill="none" stroke="#5f8aa6" stroke-width="3.5" stroke-linecap="round"/></svg>
+          <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M32 10 54 46H10z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M26 46V35h12v11" fill="none" stroke="#d4a338" stroke-width="4"/><path d="M8 54c5-3 9 3 14 0s9 3 14 0 9 3 14 0" fill="none" stroke="#8fb3c9" stroke-width="3.5" stroke-linecap="round"/></svg>
           <span><b>Sherpa Camp</b><small>Holly Creek · Cohutta Mountains</small></span>
         </a>
         <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="Menu" />
         <label for="navtoggle" class="navbtn" aria-hidden="true"><span></span><span></span></label>
         <nav aria-label="Main">
           {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-          <a class="btn" href={site.airbnb} rel="noopener">Check dates</a>
+          <a class="btn gold" href={site.airbnb} rel="noopener">Check dates</a>
         </nav>
       </div>
     </header>
     <main><slot /></main>
+    <span class="stripe" aria-hidden="true" style="margin-top:6rem"></span>
     <footer class="topo footer">
       <div class="wrap">
         <div class="cta">
           <p class="label">Come along</p>
           <h2>Stay a few days, learn the road, and leave enough daylight to cross the bridge before dark.</h2>
-          <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
-          <p class="small" style="color:#cfc4ae;margin-top:1rem">Availability, pricing, reviews and reservations are handled through Airbnb for now.</p>
+          <a class="btn gold" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
+          <p class="small" style="color:#c8d0de;margin-top:1rem">Availability, pricing, reviews and reservations are handled through Airbnb for now.</p>
         </div>
         <div class="foot">
           <div>
@@ -89,26 +90,29 @@ const ld = {
 </html>
 
 <style>
-  .masthead { position: sticky; top: 0; z-index: 20; background: rgba(243,235,220,0.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
-  .brand { display: flex; align-items: center; gap: 0.7rem; color: var(--forest); text-decoration: none; }
-  .brand span { display: flex; flex-direction: column; line-height: 1.05; }
-  .brand b { font-family: var(--display); font-size: 1.3rem; }
-  .brand small { font-family: var(--label); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; color: var(--tobacco); }
-  nav { display: flex; align-items: center; gap: 1.6rem; }
-  nav a:not(.btn) { font-family: var(--label); font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.95rem; color: var(--ink); text-decoration: none; }
-  nav a[aria-current='page'] { color: var(--oxblood); }
-  nav .btn { padding: 0.6em 1.1em 0.55em; }
+  .masthead { position: sticky; top: 0; z-index: 20; background: var(--forest); color: var(--paper); border-bottom: 4px solid var(--oxblood); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
+  .brand { display: flex; align-items: center; gap: 0.75rem; color: var(--paper); text-decoration: none; }
+  .brand span { display: flex; flex-direction: column; line-height: 1.1; gap: 0.15rem; }
+  .brand b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .brand small { font-family: var(--label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.7rem; color: var(--mustard); }
+  nav { display: flex; align-items: center; gap: 1.7rem; }
+  nav a:not(.btn) { font-family: var(--label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.88rem; color: var(--paper); text-decoration: none; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
+  nav a:not(.btn):hover { color: #fff; border-bottom-color: var(--mustard); }
+  nav a[aria-current='page'] { border-bottom-color: var(--mustard); }
+  nav .btn { padding: 0.6em 1.1em; }
   .navtoggle, .navbtn { display: none; }
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .navbtn { display: flex; flex-direction: column; gap: 6px; cursor: pointer; padding: 0.6rem; }
-    .navbtn span { width: 24px; height: 2px; background: var(--ink); }
-    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.25rem; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    .navbtn span { width: 24px; height: 2px; background: var(--paper); }
+    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.25rem; background: var(--forest); border-bottom: 4px solid var(--oxblood); }
     .navtoggle:checked ~ nav { display: flex; }
   }
-  .footer { padding: 5rem 0 2.5rem; margin-top: 6rem; }
-  .cta { max-width: 44rem; }
-  .cta h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); }
-  .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 2rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(243,235,220,0.2); font-size: 0.95rem; color: #d9cfbb; }
-  .foot a { color: #f3ebdc; text-decoration: none; }
+  .footer { padding: 5rem 0 2.5rem; }
+  .cta { max-width: 46rem; }
+  .cta h2 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); line-height: 1.2; }
+  .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 2rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(239,230,212,0.2); font-size: 0.95rem; color: #c8d0de; }
+  .foot b { font-family: var(--display); font-weight: 400; letter-spacing: 0.04em; text-transform: uppercase; color: var(--paper); }
+  .foot a { color: #efe6d4; text-decoration: none; }
+  .foot a:hover { color: var(--mustard); }
 </style>

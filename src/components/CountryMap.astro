@@ -41,16 +41,16 @@ const creek = 'M500 120 C 470 170, 455 200, 445 225 S 430 270, 418 300 S 380 350
     {places.map((p) => (
       <g transform={`translate(${p.at[0]} ${p.at[1]})`} class={`pl ${p.kind}`}>
         {p.kind === 'town'
-          ? <rect x="-7" y="-7" width="14" height="14" fill="#1d1a16" />
-          : <circle r="7" fill={p.kind === 'water' ? '#5f8aa6' : p.kind === 'stop' ? '#c4952c' : '#23392d'} stroke="#efe5d2" stroke-width="2.5" />}
+          ? <rect x="-7" y="-7" width="14" height="14" fill="#2a2622" />
+          : <circle r="7" fill={p.kind === 'water' ? '#5f8aa6' : p.kind === 'stop' ? '#d4a338' : '#263a5c'} stroke="#efe5d2" stroke-width="2.5" />}
         <text x={p.left ? 10 : -10} y={(p.dy ?? 0) - 2} text-anchor={p.left ? 'end' : 'start'} class="nm" transform={p.dy ? '' : 'translate(24 0)'}>{p.name}</text>
         <text x={p.left ? 10 : -10} y={(p.dy ?? 0) + 18} text-anchor={p.left ? 'end' : 'start'} class="nt" transform={p.dy ? '' : 'translate(24 0)'}>{p.note}</text>
       </g>
     ))}
 
     <g transform={`translate(${CAMP[0]} ${CAMP[1]})`}>
-      <circle r="26" fill="none" stroke="#6b2a26" stroke-width="2" stroke-dasharray="4 5" />
-      <path d="M0 -15 L14 9 H-14 Z" fill="#6b2a26" />
+      <circle r="26" fill="none" stroke="#a8352a" stroke-width="2" stroke-dasharray="4 5" />
+      <path d="M0 -15 L14 9 H-14 Z" fill="#a8352a" />
       <text x="-34" y="5" text-anchor="end" class="camp">SHERPA CAMP</text>
     </g>
 
@@ -60,9 +60,9 @@ const creek = 'M500 120 C 470 170, 455 200, 445 225 S 430 270, 418 300 S 380 350
       <text x="985" y="300" text-anchor="end">Blue Ridge →</text>
     </g>
     <g transform="translate(70 640)" class="compass">
-      <path d="M0 -38 L9 0 L0 -8 L-9 0 Z" fill="#1d1a16" />
+      <path d="M0 -38 L9 0 L0 -8 L-9 0 Z" fill="#2a2622" />
       <text y="-46" text-anchor="middle">N</text>
-      <line x1="0" y1="20" x2="251" y2="20" stroke="#1d1a16" stroke-width="3" />
+      <line x1="0" y1="20" x2="251" y2="20" stroke="#2a2622" stroke-width="3" />
       <text x="0" y="44">0</text>
       <text x="251" y="44" text-anchor="middle">{'5 mi'}</text>
     </g>
@@ -72,13 +72,13 @@ const creek = 'M500 120 C 470 170, 455 200, 445 225 S 430 270, 418 300 S 380 350
 
 <style>
   .cmap svg { width: 100%; height: auto; display: block; border-radius: var(--radius); border: 2px solid var(--ink); }
-  .area { font-family: var(--label); font-weight: 600; font-size: 26px; letter-spacing: 0.24em; fill: #23392d; text-anchor: middle; }
-  .area-s { font-family: var(--body); font-style: italic; font-size: 17px; fill: #4a4238; text-anchor: middle; }
+  .area { font-family: var(--label); font-weight: 600; font-size: 26px; letter-spacing: 0.24em; fill: #263a5c; text-anchor: middle; }
+  .area-s { font-family: var(--body); font-style: italic; font-size: 17px; fill: #5c544a; text-anchor: middle; }
   .creek { font-family: var(--body); font-style: italic; font-size: 22px; fill: #3f6c8a; }
-  .nm { font-family: var(--display); font-weight: 700; font-size: 20px; fill: #1d1a16; paint-order: stroke; stroke: #efe5d2; stroke-width: 5px; }
-  .nt { font-family: var(--body); font-style: italic; font-size: 15px; fill: #4a4238; paint-order: stroke; stroke: #efe5d2; stroke-width: 4px; }
+  .nm { font-family: var(--body); font-weight: 700; font-size: 20px; fill: #2a2622; paint-order: stroke; stroke: #efe5d2; stroke-width: 5px; }
+  .nt { font-family: var(--body); font-style: italic; font-size: 15px; fill: #5c544a; paint-order: stroke; stroke: #efe5d2; stroke-width: 4px; }
   .town .nm { font-family: var(--label); letter-spacing: 0.14em; text-transform: uppercase; font-size: 22px; }
-  .camp { font-family: var(--label); font-weight: 600; letter-spacing: 0.16em; font-size: 22px; fill: #6b2a26; paint-order: stroke; stroke: #efe5d2; stroke-width: 6px; }
-  .edge text { font-family: var(--label); letter-spacing: 0.1em; text-transform: uppercase; font-size: 15px; fill: #7a5232; }
-  .compass text { font-family: var(--label); font-size: 16px; fill: #1d1a16; }
+  .camp { font-family: var(--label); font-weight: 600; letter-spacing: 0.16em; font-size: 22px; fill: #a8352a; paint-order: stroke; stroke: #efe5d2; stroke-width: 6px; }
+  .edge text { font-family: var(--label); letter-spacing: 0.1em; text-transform: uppercase; font-size: 15px; fill: #8e2d23; }
+  .compass text { font-family: var(--label); font-size: 16px; fill: #2a2622; }
 </style>

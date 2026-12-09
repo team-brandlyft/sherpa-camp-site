@@ -29,6 +29,15 @@ export const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encode
   `${site.address.street}, ${site.address.city}, ${site.address.state}`,
 )}`;
 
+// Reels live in /public/reels. Short, muted, looping clips (8 to 15 s, H.264 MP4,
+// 1920 wide, under ~4 MB) with a still poster from the same clip. Until a clip
+// is set, the matching photo below (or its placeholder) fills the frame.
+export const reels: Record<string, { src: string | null; poster: string | null; label: string }> = {
+  home: { src: null, poster: null, label: 'Holly Creek from the bridge, early morning' },
+  cabin: { src: null, poster: null, label: 'Walking in the front door to the loft ladder' },
+  country: { src: null, poster: null, label: 'The gravel road in, windows down' },
+};
+
 // Photos live in /public/photos. Drop a file in with this name and it
 // replaces the placeholder. Until then the page shows a labeled frame.
 export const photos: Record<string, { src: string | null; alt: string }> = {

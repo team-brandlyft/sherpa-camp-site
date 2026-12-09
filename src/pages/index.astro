@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
+import Reel from '../components/Reel.astro';
 import { site } from '../data/site';
 import { notes } from '../data/notes';
 
@@ -59,25 +60,18 @@ const seasons = [
   title="Sherpa Camp | Family Creek Cabin near Ellijay in the Cohuttas"
   description="A small cabin on Holly Creek at the edge of the Cohutta Wilderness, about 25 minutes past Ellijay. Kids in the creek, coffee on the porch, bunk beds and a fire pit. Sleeps five."
 >
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="label">Holly Creek · Cohutta Wilderness · near Ellijay, Georgia</p>
-        <h1>Creek shoes by the door, coffee on the porch, a fire after supper, and water you can hear from the bunk room.</h1>
-        <p class="lede measure">
-          Sherpa Camp is a small cabin on Holly Creek at the edge of the Cohutta Wilderness, about 25 minutes past Ellijay. Families come for the creek at the porch. The parents mostly stay on the porch.
-        </p>
-        <div class="actions">
-          <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
-          <a class="btn ghost" href="#day">See a day here</a>
-        </div>
-      </div>
-      <figure>
-        <Photo name="kidsCreek" ratio="4 / 5" eager />
-        <figcaption><b>Fig. 01</b>The view from the rocking chair.</figcaption>
-      </figure>
+  <Reel name="home" photo="kidsCreek" tall>
+    <p class="label">Holly Creek · Cohutta Wilderness · near Ellijay, Georgia</p>
+    <h1 class="hero-h">Creek shoes by the door, coffee on the porch, a fire after supper, and water you can hear from the bunk room.</h1>
+    <p class="hero-lede">
+      A small cabin on Holly Creek at the edge of the Cohutta Wilderness, about 25 minutes past Ellijay. Families come for the creek at the porch. The parents mostly stay on the porch.
+    </p>
+    <div class="actions">
+      <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
+      <a class="btn ghost light" href="#day">See a day here</a>
+      <span class="hero-meta">{site.rating.score} from {site.rating.count} stays · Sleeps five</span>
     </div>
-  </section>
+  </Reel>
 
   <section class="reviews topo">
     <div class="wrap">
@@ -181,17 +175,20 @@ const seasons = [
 </Base>
 
 <style>
-  .hero { padding: 3.5rem 0 3rem; }
-  .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 3rem; align-items: center; }
-  .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); }
-  .actions { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+  .hero-h { max-width: 60rem; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; }
+  .hero-lede { max-width: 40rem; font-size: 1.15rem; color: #efe6d4; text-shadow: 0 1px 10px rgba(0,0,0,0.4); }
+  .actions { display: flex; gap: 0.8rem 1rem; flex-wrap: wrap; align-items: center; margin-top: 1.5rem; }
+  .btn.ghost.light { color: var(--paper); border-color: rgba(239,230,212,0.7); }
+  .btn.ghost.light:hover { background: var(--paper); color: var(--ink); }
+  .hero-meta { font-family: var(--label); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--paper); }
   section.wrap { margin-top: 6rem; }
+  .reviews { margin-top: 0; }
   .reviews { padding: 4.5rem 0; }
   .score { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 1.9rem); text-decoration: none; }
   .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; margin-top: 2.5rem; }
   blockquote { margin: 0; border-left: 3px solid var(--mustard); padding-left: 1.1rem; }
   blockquote p { font-size: 1.15rem; font-style: italic; }
-  cite { font-family: var(--label); letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; font-size: 0.85rem; color: #cfc4ae; }
+  cite { font-family: var(--label); letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; font-size: 0.85rem; color: #c8d0de; }
 
   .day { list-style: none; padding: 0; margin: 2.5rem 0 0; position: relative; }
   .day::before { content: ''; position: absolute; left: 4.5rem; top: 0; bottom: 0; border-left: 2px dashed var(--rule); }
@@ -223,7 +220,7 @@ const seasons = [
 
   .couples { border-radius: var(--radius); padding: 3rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; }
   .couples h2 { margin-top: 0.3rem; }
-  .couples p { color: #e4dac6; max-width: 40rem; margin: 0; }
+  .couples p { color: #dde3ec; max-width: 40rem; margin: 0; }
 
   .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; margin: 2rem 0; }
   .note { text-decoration: none; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 1rem; }
@@ -232,7 +229,7 @@ const seasons = [
   .note:hover h3 { color: var(--oxblood); }
 
   @media (max-width: 860px) {
-    .hero-grid, .split, .honest-wrap, .couples { grid-template-columns: 1fr; gap: 2rem; }
+    .split, .honest-wrap, .couples { grid-template-columns: 1fr; gap: 2rem; }
     .split.reverse > :first-child { order: 0; }
     .season-grid { grid-template-columns: 1fr; }
     .day::before { display: none; }

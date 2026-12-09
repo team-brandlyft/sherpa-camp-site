@@ -1,0 +1,25 @@
+---
+import Photo from './Photo.astro';
+import { reels } from '../data/site';
+interface Props { name: string; photo: string; class?: string; tall?: boolean }
+const { name, photo, class: cls = '', tall = false } = Astro.props;
+const r = reels[name] ?? { src: null, poster: null, label: name };
+---
+<section class={`reel ${tall ? 'tall' : ''} ${cls}`}>
+  {r.src ? (
+    <video autoplay muted loop playsinline preload="metadata" poster={r.poster ?? undefined} aria-label={r.label}>
+      <source src={r.src} type="video/mp4" />
+    </video>
+  ) : (
+    <Photo name={photo} ratio="auto" eager />
+  )}
+  <div class="wrap reel-body"><slot /></div>
+</section>
+<span class="stripe" aria-hidden="true"></span>
+
+<style>
+  .reel { min-height: min(78vh, 46rem); display: flex; align-items: flex-end; }
+  .reel.tall { min-height: min(88vh, 54rem); }
+  .reel-body { width: 100%; padding-top: 7rem; padding-bottom: 3.5rem; }
+  @media (prefers-reduced-motion: reduce) { video { display: none; } }
+</style>

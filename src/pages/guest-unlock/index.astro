@@ -12,19 +12,19 @@ import '../../styles/guest.css';
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Bitter:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Ultra&family=Libre+Franklin:ital,wght@0,400;0,500;0,700;1,400&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
   </head>
   <body class="guest">
     <div class="app topo" style="display:grid;place-items:center;padding:2rem 1.5rem">
       <form id="unlock" method="post" action="/unlock" style="width:100%;max-width:22rem;text-align:center">
-        <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" style="margin:0 auto 1rem;display:block"><path d="M32 10 54 46H10z" fill="none" stroke="#f3ebdc" stroke-width="4" stroke-linejoin="round"/><path d="M26 46V35h12v11" fill="none" stroke="#c4952c" stroke-width="4"/><path d="M8 54c5-3 9 3 14 0s9 3 14 0 9 3 14 0" fill="none" stroke="#8fb3c9" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 64 64" width="56" height="56" aria-hidden="true" style="margin:0 auto 1rem;display:block"><path d="M32 10 54 46H10z" fill="none" stroke="#efe6d4" stroke-width="4" stroke-linejoin="round"/><path d="M26 46V35h12v11" fill="none" stroke="#d4a338" stroke-width="4"/><path d="M8 54c5-3 9 3 14 0s9 3 14 0 9 3 14 0" fill="none" stroke="#8fb3c9" stroke-width="3.5" stroke-linecap="round"/></svg>
         <p class="label">Sherpa Camp · Guest guide</p>
         <h1 style="font-size:2rem">The guide is for guests on Holly Creek.</h1>
-        <p style="color:#e4dac6">Your guide code is in your arrival message.</p>
-        <p data-failed style="background:#6b2a26;color:#fff;padding:0.5rem;border-radius:6px">That code didn’t match. Try again, or message us on Airbnb.</p>
+        <p style="color:#dde3ec">Your guide code is in your arrival message.</p>
+        <p data-failed style="background:#a8352a;color:#fff;padding:0.5rem;border-radius:6px">That code didn’t match. Try again, or message us on Airbnb.</p>
         <input type="hidden" name="next" value="/" />
         <input name="code" autocomplete="off" autocapitalize="none" spellcheck="false" required placeholder="Guide code" aria-label="Guide code"
-          style="width:100%;font:inherit;font-size:1.2rem;text-align:center;padding:0.85rem;border-radius:8px;border:2px solid #c4952c;background:#f8f2e7;color:#1d1a16;margin:0.5rem 0 0.8rem" />
+          style="width:100%;font:inherit;font-size:1.2rem;text-align:center;padding:0.85rem;border-radius:8px;border:2px solid #d4a338;background:#f8f2e7;color:#2a2622;margin:0.5rem 0 0.8rem" />
         <button class="btn wide" type="submit">Open the guide</button>
       </form>
     </div>

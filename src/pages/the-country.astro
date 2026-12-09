@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Reel from '../components/Reel.astro';
 import Photo from '../components/Photo.astro';
 import { notes } from '../data/notes';
 import CountryMap from '../components/CountryMap.astro';
@@ -17,14 +18,12 @@ const places = [
 ];
 ---
 <Base title="The Country Around Sherpa Camp | Cohutta Mountains, North Georgia" description="What surrounds Sherpa Camp on Holly Creek: the Cohutta Wilderness, the Pinhoti Trail, Lake Conasauga, Fort Mountain, Mulberry Gap, Ellijay and Chatsworth.">
-  <section class="topo intro">
-    <div class="wrap">
+  <Reel name="country" photo="road">
       <p class="label">The western Cohuttas</p>
       <h1>The Country</h1>
-      <p class="lede measure" style="color:#e4dac6">Sherpa Camp sits on the headwaters of Holly Creek at the western edge of the Cohutta Wilderness, at about 1,800 feet with 4,000-foot ridges above it. The cabin is the smallest part of the proposition. What follows is what surrounds it.</p>
-    </div>
-  </section>
-  <section class="wrap" style="margin-top:-3rem;position:relative">
+      <p class="reel-lede">Sherpa Camp sits on the headwaters of Holly Creek at the western edge of the Cohutta Wilderness, at about 1,800 feet with 4,000-foot ridges above it. The cabin is the smallest part of the proposition. What follows is what surrounds it.</p>
+  </Reel>
+  <section class="wrap" style="margin-top:3.5rem">
     <CountryMap />
   </section>
   <section class="wrap" style="margin-top:4rem">
