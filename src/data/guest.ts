@@ -22,14 +22,14 @@ export const picks: { title: string; intro: string; items: Pick[] }[] = [
       { name: 'Holly Creek picnic area', kind: 'Swimming hole', blurb: 'A bigger pool downstream that kids can manage. Busy with families on summer weekends, quiet the rest of the year.', drive: '[drive time]', maps: m('Holly Creek picnic area, Chatsworth, GA'), goodFor: 'Kids' },
       { name: 'Bear Creek Overlook', kind: 'Overlook', blurb: 'The long view down the valley, best in October and on clear winter mornings.', drive: 'About 8 min', maps: m('Bear Creek Overlook, Ellijay, GA') },
       { name: 'Bear Creek Trail and the Gennett Poplar', kind: 'Trail', blurb: 'A tulip poplar roughly twenty feet around, left standing when the loggers took everything else. Hike it or ride the loop.', drive: 'About 15 min', maps: m('Bear Creek Trailhead, Ellijay, GA') },
-      { name: 'Mulberry Gap', kind: 'Provisions', blurb: 'Firewood, drinks and snacks at the little store, which closes around 5 PM. Homemade breakfast and dinner if you call ahead: 770.769.5514.', drive: 'About 10 min', maps: m('Mulberry Gap, Ellijay, GA') },
+      { name: 'Mulberry Gap', kind: 'Provisions', blurb: 'Firewood, drinks and snacks at the little store, which closes around 5 PM. Homemade breakfast and dinner if you call ahead: 770.769.5514.', drive: 'About 5 min', maps: m('Mulberry Gap, Ellijay, GA') },
     ],
   },
   {
     title: 'Worth the drive',
     intro: 'A half day or a full one.',
     items: [
-      { name: 'Lake Conasauga', kind: 'Lake', blurb: 'Georgia’s highest lake, dug by the CCC in 1940, with a swimming beach and the flat Songbird Trail. The road closes December 29 and reopens March 1.', drive: '[drive time]', maps: m('Lake Conasauga Recreation Area, GA'), goodFor: 'Summer' },
+      { name: 'Lake Conasauga', kind: 'Lake', blurb: 'Georgia’s highest lake, dug by the CCC in 1940, with a swimming beach and the flat Songbird Trail. The road closes December 29 and reopens March 1.', drive: 'About 35 min', maps: m('Lake Conasauga Recreation Area, GA'), goodFor: 'Summer' },
       { name: 'Emery Creek Falls', kind: 'Waterfall', blurb: 'Up the same road as camp. Plan on creek crossings and wet feet.', drive: '[drive time]', maps: m('Emery Creek Trailhead, Chatsworth, GA') },
       { name: 'Fort Mountain State Park', kind: 'State park', blurb: 'The 855-foot stone wall nobody has explained, plus overlooks, a small lake and forgiving trails. State park parking fee applies.', drive: '[drive time]', maps: m('Fort Mountain State Park, Chatsworth, GA') },
       { name: 'Downtown Ellijay', kind: 'Town', blurb: 'Apple houses on Highway 52 in September and October, and the square the rest of the year.', drive: 'About 25 min', maps: m('Downtown Ellijay, GA') },
@@ -81,7 +81,7 @@ export const plans = [
     color: 'var(--oxblood)',
     steps: [
       ['Morning', 'Bear Creek trailhead, about 15 minutes. Take the spur to the Gennett Poplar.'],
-      ['Lunch', 'Mulberry Gap, about 10 minutes. Call ahead for meals: 770.769.5514.'],
+      ['Lunch', 'Mulberry Gap, about 5 minutes. Call ahead for meals: 770.769.5514.'],
       ['Afternoon', 'Pinhoti singletrack if the legs allow. Ask us about current conditions first.'],
       ['After', 'Wash off at the creek, which doubles as an ice bath. Grill on the deck.'],
     ],
