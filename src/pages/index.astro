@@ -5,236 +5,210 @@ import Reel from '../components/Reel.astro';
 import { site } from '../data/site';
 import { notes } from '../data/notes';
 
+// The home page is the drive in, top to bottom. Each stop is a real point on
+// the way: no invented mileages, only the order things happen in.
+
 const reviews = [
   { q: 'I enjoyed sipping my coffee in the rocking chair while being able to watch my kids play in the creek.', who: 'Hayley, Altamonte Springs, FL' },
   { q: 'We had our 3 and 6 year old who loved catching fish and salamanders in the creek. We also caught fire flies at night.', who: 'Alexis, Melbourne, FL' },
-  { q: 'My boys loved finding crawfish and minnows in it.', who: 'Chelsea, a mom of two' },
   { q: 'We left with muddy shoes, happy kids, and memories we’ll be talking about for years.', who: 'Jesi, Marshfield, MO' },
 ];
 
-const day = [
-  {
-    when: 'Morning',
-    photo: 'porch',
-    body: 'Fog sits on the water until about nine. Make the coffee, take a rocking chair, and let the children find the creek on their own schedule. By the cabin it is shallow enough to wade and cold enough to keep them shrieking.',
-  },
-  {
-    when: 'Midday',
-    photo: 'falls',
-    body: 'Barnes Creek Falls is five minutes down the road and easy on small legs. In summer the swimming hole at the Holly Creek picnic area is bigger, and it fills with families on weekends. Mulberry Gap cooks breakfast and dinner if you call ahead.',
-  },
-  {
-    when: 'Afternoon',
-    photo: 'stones',
-    body: 'Back at camp, turn over stones. Salamanders and crawdads live under them. The fishing poles are <span class="tbd">[where]</span>, and every trout on the property goes back in the water. A seven-year-old who catches one twenty steps from the porch will not care about anything else for the rest of the day.',
-  },
-  {
-    when: 'Evening',
-    photo: 'record',
-    body: 'Supper on the deck. The s’mores kit is waiting on the first night. Pick up a bundle of wood at Mulberry Gap before they close around five. Somebody always finds the record player.',
-  },
-  {
-    when: 'Night',
-    photo: 'night',
-    body: 'Three bunks for the kids and a king in the loft under the peak. In early summer the fireflies come out over the creek. Most nights the only sound is the water, and when it rains, the metal roof joins in. Adam wrote that it was some of the best sleep of their lives, and he was not the only one.',
-  },
-];
-
-const honest = [
-  ['The road', 'The last few miles are gravel forest road, rough in places. Most cars manage it fine in daylight. Low cars go slow, and nobody should drive it for the first time after dark.'],
+const roadNotes = [
   ['Neighbors', 'A few summer cabins share the cove. You will see their roofs and rarely their owners.'],
   ['Doors', 'The bathroom is the only room with a door. The loft opens over the main room, so bedtime is a whole-cabin event.'],
-  ['Groceries', 'The nearest store is 20 to 30 minutes away. Shop in Ellijay or Chatsworth on the way in.'],
-  ['Signal', 'Cell service drops ten minutes out. Starlink works at the cabin, well enough that guests have worked from here.'],
   ['Water', 'The cabin runs on well water. If anything stops, text us and we will answer within <span class="tbd">[response time]</span>.'],
   ['Hot tub', 'There is none. The creek does that job, at about the temperature of a cold plunge.'],
-];
-
-const seasons = [
-  { name: 'Summer', body: 'The creek becomes the main event, and the valley runs well cooler than the lowlands. Amber drove up from Williston, Florida in late June and wrote home about a high of 74. Barnes Creek Falls, the Holly Creek swimming hole and Lake Conasauga’s beach are all within reach. Fireflies come out in June.' },
-  { name: 'Autumn', body: 'Color comes down the ridges from early October. Apple houses on Highway 52 sell by the half-peck, fried pies included. The fire pit earns its keep, and the trout feed hard before winter. October weekends book first.' },
-  { name: 'Spring', body: 'The water is loudest now and the falls run full. Trillium and ferns come up through the leaf litter. The Lake Conasauga road reopens March 1. Bring rain shells and expect wet feet.' },
 ];
 ---
 <Base
   title="Sherpa Camp | Family Creek Cabin near Ellijay in the Cohuttas"
   description="A small cabin on Holly Creek at the edge of the Cohutta Wilderness, about 25 minutes past Ellijay. Kids in the creek, coffee on the porch, bunk beds and a fire pit. Sleeps five."
 >
-  <Reel name="home" photo="hero" tall>
-    <p class="label">Holly Creek · Cohutta Wilderness · near Ellijay, Georgia</p>
-    <h1 class="hero-h">Creek shoes by the door, coffee on the porch, a fire after supper, and water you can hear from the bunk room.</h1>
-    <p class="hero-lede">
-      A small cabin on Holly Creek at the edge of the Cohutta Wilderness, about 25 minutes past Ellijay. Families come for the creek at the porch. The parents mostly stay on the porch.
-    </p>
-    <div class="actions">
-      <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
-      <a class="btn ghost light" href="#day">See a day here</a>
-      <span class="hero-meta">{site.rating.score} from {site.rating.count} stays · Sleeps five</span>
-    </div>
+  <section class="wrap opening">
+    <p class="label">The road in · Holly Creek, near Ellijay, Georgia</p>
+    <h1>Creek shoes by the door, coffee on the porch, a fire after supper, and water you can hear from the bunk room.</h1>
+    <p class="lede">Sherpa Camp is a small cabin at the end of a gravel road, on Holly Creek at the edge of the Cohutta Wilderness. This is how you get there.</p>
+    <p class="meta">{site.rating.score} from {site.rating.count} stays · Sleeps five · <a href={site.airbnb} rel="noopener">Check dates on Airbnb</a></p>
+  </section>
+
+  <div class="route">
+    <section class="stop wrap">
+      <div class="post" aria-hidden="true"><span>1</span></div>
+      <div class="body">
+        <p class="label">Stop 1 · The last town</p>
+        <h2>Ellijay, or Chatsworth.</h2>
+        <div class="cols">
+          <p>Coming from Atlanta or Florida, Ellijay is the last town, about 25 minutes before the cabin. From Nashville, Chattanooga or the west it is Chatsworth. Buy the groceries, the ice and the firewood here. The store is half an hour behind you once you leave.</p>
+          <dl class="ledger">
+            <div><dt>Atlanta</dt><dd>About 2 hours</dd></div>
+            <div><dt>Chattanooga</dt><dd>About 1 hour 15</dd></div>
+            <div><dt>Nashville</dt><dd>About 3 hours 30</dd></div>
+            <div><dt>Orlando</dt><dd>About 8 hours 45</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="stop wrap">
+      <div class="post" aria-hidden="true"><span>2</span></div>
+      <div class="body">
+        <p class="label">Stop 2 · The pavement ends</p>
+        <h2>Gravel from here.</h2>
+      </div>
+    </section>
+  </div>
+
+  <Reel name="country" photo="roadFall" stripe={false}>
+    <p class="reel-lede big">The last few miles are forest road, narrow and rocky in places. Most cars make it fine in daylight. Go slow, and nobody should drive it the first time after dark.</p>
   </Reel>
 
-  <section class="reviews topo">
-    <div class="wrap">
-      <p class="label">Families who came before</p>
-      <a class="score" href={site.airbnb} rel="noopener">{site.rating.score} from {site.rating.count} stays, and half of them brought kids.</a>
-      <div class="quotes">
-        {reviews.map((r) => (
-          <blockquote>
-            <p>“{r.q}”</p>
-            <cite>{r.who}</cite>
-          </blockquote>
-        ))}
+  <div class="route">
+    <section class="stop wrap quiet">
+      <div class="post" aria-hidden="true"><span>3</span></div>
+      <div class="body">
+        <p class="label">Stop 3 · The signal goes</p>
+        <h2 class="hush">No service.</h2>
+        <p class="measure">It drops about ten minutes out. Your map will still route you if it loaded before you lost it. At the cabin, Starlink picks up again, well enough that guests have worked from here.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="day" class="wrap">
-    <span class="sign">No. 1 · A day on Holly Creek</span>
-    <h2>Morning to night, mostly outside.</h2>
-    <ol class="day">
-      {day.map((d, i) => (
-        <li class={i % 2 ? 'flip' : ''}>
-          <div class="when"><span>{d.when}</span></div>
-          <Photo name={d.photo} ratio="3 / 2" />
-          <p set:html={d.body} />
-        </li>
-      ))}
-    </ol>
-  </section>
+    <section class="stop wrap">
+      <div class="post" aria-hidden="true"><span>4</span></div>
+      <div class="body">
+        <p class="label">Stop 4 · The Sherpa Camp sign</p>
+        <h2>Park by the sign. The creek is right there.</h2>
+        <figure class="plate">
+          <Photo name="hero" ratio="16 / 10" />
+          <figcaption>The cabin from across Holly Creek. Park in the drive by the sign, in front of the cabin. The entrance nearer the bridge belongs to the neighbor.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-  <section id="cabin" class="wrap split reverse">
-    <div>
-      <span class="sign green">No. 2 · The cabin</span>
-      <h2>What the kids will remember.</h2>
-      <p>The bunk room, first of all: three bunks, one full and two twins. Then the loft with the king bed under the peak of the A-frame, the shelf of books, the record player, the old maps on the walls, and the roofed bridge over the creek with seats that straddle the water.</p>
-      <dl class="ledger">
-        <div><dt>Sleeps</dt><dd>Five, strictly. King loft, bunk room for three.</dd></div>
-        <div><dt>Bath</dt><dd>One full bathroom.</dd></div>
-        <div><dt>Kitchen</dt><dd>Full kitchen, gas stove, pots and pans. Coffee, tea and cocoa on the house.</dd></div>
-        <div><dt>Warmth</dt><dd>Propane fireplace. Portable A/C in summer.</dd></div>
-        <div><dt>Outside</dt><dd>Porch with rocking chairs, deck, grill, fire pit, the bridge.</dd></div>
-        <div><dt>Internet</dt><dd>Starlink.</dd></div>
-      </dl>
-    </div>
-    <div class="stack">
-      <Photo name="bunks" ratio="4 / 3" />
-      <Photo name="loft" ratio="4 / 3" />
-    </div>
-  </section>
+    <section class="stop wrap">
+      <div class="post" aria-hidden="true"><span>5</span></div>
+      <div class="body">
+        <p class="label">Stop 5 · The bridge</p>
+        <h2>Most of the stay happens on the water.</h2>
+        <div class="pair">
+          <figure class="plate"><Photo name="bridge" ratio="4 / 5" /><figcaption>The roofed bridge over Holly Creek.</figcaption></figure>
+          <div>
+            <p>By the cabin the creek is shallow enough to wade and cold enough to keep children shrieking. Turn over stones and you find salamanders and crawdads. Every trout on the property goes back in the water. Barnes Creek Falls is five minutes down the road and easy on small legs.</p>
+            <figure class="plate small-plate"><Photo name="stones" ratio="4 / 3" /><figcaption>A salamander by the creek. Look, then put it back.</figcaption></figure>
+          </div>
+        </div>
+        <div class="voices">
+          {reviews.map((r) => (
+            <blockquote><p>“{r.q}”</p><cite>{r.who}</cite></blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
 
-  <section class="wrap honest-wrap">
-    <div class="honest">
-      <span class="sign navy">No. 3 · Before you book</span>
-      <h2>We would rather you hear these from us.</h2>
-      <dl class="ledger">
-        {honest.map(([k, v]) => <div><dt>{k}</dt><dd set:html={v} /></div>)}
-      </dl>
-      <p class="small" style="margin-top:1rem"><a href="/before-you-come/">More on the drive in →</a></p>
-    </div>
-    <figure>
-      <Photo name="road" ratio="3 / 4" />
-      <figcaption><b>Fig. 03</b>The road in. Daylight is the right time for it.</figcaption>
-    </figure>
-  </section>
+    <section class="stop wrap">
+      <div class="post" aria-hidden="true"><span>6</span></div>
+      <div class="body">
+        <p class="label">Stop 6 · The porch</p>
+        <h2>Coffee, a rocking chair, and the kids in view.</h2>
+        <div class="pair">
+          <div>
+            <p>Coffee, tea and cocoa are on the house. The bunk room holds one full and two twins, and the king bed sits in the loft under the peak. There is a shelf of books, a record player, and old maps on every wall.</p>
+            <dl class="ledger">
+              <div><dt>Sleeps</dt><dd>Five, strictly</dd></div>
+              <div><dt>Bath</dt><dd>One full bathroom</dd></div>
+              <div><dt>Warmth</dt><dd>Propane fireplace, portable A/C in summer</dd></div>
+              <div><dt>Internet</dt><dd>Starlink</dd></div>
+            </dl>
+            <p class="small"><a href="/the-cabin/">Walk through the cabin →</a></p>
+          </div>
+          <figure class="plate"><Photo name="porch" ratio="4 / 5" /><figcaption>The porch above the creek.</figcaption></figure>
+        </div>
+      </div>
+    </section>
 
-  <section class="wrap seasons">
-    <span class="sign">No. 4 · The year</span>
-    <h2>When families come.</h2>
-    <div class="season-grid">
-      {seasons.map((s, i) => (
-        <details open={i === 0}>
-          <summary><span>{s.name}</span></summary>
-          <p>{s.body}</p>
-        </details>
-      ))}
-    </div>
-  </section>
+    <section class="stop wrap">
+      <div class="post" aria-hidden="true"><span>7</span></div>
+      <div class="body">
+        <p class="label">Stop 7 · After dark</p>
+        <h2>Then the only sound is the water.</h2>
+        <div class="pair even">
+          <figure class="plate"><Photo name="fire" ratio="4 / 3" /><figcaption>The s’mores kit waits on the first night. Bring the firewood.</figcaption></figure>
+          <figure class="plate"><Photo name="night" ratio="4 / 3" /><figcaption>The loft. When it rains, the metal roof joins in.</figcaption></figure>
+        </div>
+      </div>
+    </section>
 
-  <section class="wrap couples topo">
-    <div>
-      <p class="label">Without the kids</p>
-      <h2>Winter belongs to the grown-ups.</h2>
-      <p>In January the leaves are down, the cove empties and the creek runs clear. The ridgelines come back into view. Couples come up for the sleep. Bring a book, or take one from the shelf and leave it better read.</p>
-    </div>
-    <a class="btn ghost" href={site.airbnb} rel="noopener">Check winter dates</a>
-  </section>
+    <section class="stop wrap end">
+      <div class="post" aria-hidden="true"><span>·</span></div>
+      <div class="body">
+        <p class="label">End of the road</p>
+        <h2>A few things we would rather you hear from us.</h2>
+        <dl class="ledger notes-ledger">
+          {roadNotes.map(([k, v]) => <div><dt>{k}</dt><dd set:html={v} /></div>)}
+        </dl>
+        <p class="small"><a href="/before-you-come/">The whole drive, and what to pack →</a></p>
+        <div class="book">
+          <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
+          <p class="small">Summer is for the creek. In winter the cove empties out and couples come up for the sleep.</p>
+        </div>
+      </div>
+    </section>
+  </div>
 
-  <section class="wrap">
-    <span class="sign navy">No. 5 · Field notes</span>
-    <h2>For the planner in the family.</h2>
-    <div class="notes">
+  <section class="wrap further">
+    <p class="label">Further up the road</p>
+    <ul>
       {notes.map((n) => (
-        <a class="note" href={`/field-notes/${n.slug}/`}>
-          <span class="label">{n.kicker}</span>
-          <h3>{n.title}</h3>
-          <p>{n.description}</p>
-        </a>
+        <li><a href={`/field-notes/${n.slug}/`}>{n.title}</a><span>{n.kicker}</span></li>
       ))}
-    </div>
+    </ul>
   </section>
 </Base>
 
 <style>
-  .hero-h { max-width: 60rem; font-size: clamp(1.8rem, 4vw, 3rem); line-height: 1.1; }
-  .hero-lede { max-width: 40rem; font-size: 1.15rem; color: #f6f3ec; text-shadow: 0 1px 10px rgba(0,0,0,0.4); }
-  .actions { display: flex; gap: 0.8rem 1rem; flex-wrap: wrap; align-items: center; margin-top: 1.5rem; }
-  .btn.ghost.light { color: var(--paper); border-color: rgba(246,243,236,0.7); }
-  .btn.ghost.light:hover { background: var(--paper); color: var(--ink); }
-  .hero-meta { font-family: var(--label); font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--paper); }
-  section.wrap { margin-top: 6rem; }
-  .reviews { margin-top: 0; }
-  .reviews { padding: 4.5rem 0; }
-  .score { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 1.9rem); text-decoration: none; }
-  .quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; margin-top: 2.5rem; }
-  blockquote { margin: 0; border-left: 3px solid var(--mustard); padding-left: 1.1rem; }
-  blockquote p { font-size: 1.15rem; font-style: italic; }
-  cite { font-family: var(--label); letter-spacing: 0.1em; text-transform: uppercase; font-style: normal; font-size: 0.85rem; color: #c8d0de; }
+  .opening { padding-top: 4.5rem; padding-bottom: 3rem; }
+  .opening h1 { max-width: 58rem; margin-top: 0.8rem; }
+  .opening .lede { max-width: 40rem; }
+  .meta { font-family: var(--label); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.8rem; color: var(--ink-soft); }
 
-  .day { list-style: none; padding: 0; margin: 2.5rem 0 0; position: relative; }
-  .day::before { content: ''; position: absolute; left: 4.5rem; top: 0; bottom: 0; border-left: 2px dashed var(--rule); }
-  .day li { display: grid; grid-template-columns: 9rem 1fr 1.1fr; gap: 2rem; align-items: center; padding: 1.75rem 0; position: relative; }
-  .day li.flip { grid-template-columns: 9rem 1.1fr 1fr; }
-  .day li.flip p { order: 2; }
-  .day li.flip :global(.photo) { order: 3; }
-  .when span { display: inline-block; background: var(--paper); position: relative; z-index: 1; padding: 0.4rem 0; font-family: var(--display); font-weight: 800; font-size: 1.35rem; color: var(--oxblood); }
-  .day p { margin: 0; font-size: 1.15rem; }
+  .route { position: relative; }
+  .route::before { content: ''; position: absolute; top: 0; bottom: 0; left: max(1.25rem, calc((100% - var(--wrap)) / 2 + 1.25rem)); margin-left: 1.45rem; border-left: 2px dashed var(--rule); }
+  .stop { display: grid; grid-template-columns: 3rem 1fr; gap: 2rem; padding-top: 3.5rem; padding-bottom: 3.5rem; position: relative; }
+  .post { position: relative; z-index: 1; display: flex; justify-content: center; }
+  .post span { display: grid; place-items: center; width: 3rem; height: 3.6rem; background: var(--paper); border: 1.5px solid var(--ink); font-family: var(--display); font-size: 1.6rem; line-height: 1; }
+  .body h2 { margin-top: 0.4rem; max-width: 40rem; }
+  .body > p { max-width: var(--measure); }
+  .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3rem; align-items: start; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; margin-top: 1rem; }
+  .pair.even { gap: 1.5rem; }
+  .plate { margin: 1rem 0 0; }
+  .plate figcaption { font-style: italic; }
+  .small-plate { max-width: 22rem; }
+  .quiet { padding-top: 4.5rem; padding-bottom: 4.5rem; }
+  .hush { font-size: clamp(2.6rem, 7vw, 5rem); color: var(--ink-soft); }
+  .reel-lede.big { font-family: var(--display); font-size: clamp(1.4rem, 2.6vw, 2rem); line-height: 1.3; max-width: 44rem; }
 
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5rem; align-items: center; }
-  .split.reverse > :first-child { order: 2; }
-  .split h2 { margin-top: 0.8rem; }
-  .stack { display: grid; gap: 1rem; }
+  .voices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+  blockquote { margin: 0; }
+  blockquote p { font-style: italic; font-size: 1.05rem; }
+  cite { font-family: var(--label); letter-spacing: 0.12em; text-transform: uppercase; font-style: normal; font-size: 0.75rem; color: var(--ink-soft); }
 
-  .honest-wrap { display: grid; grid-template-columns: 1.4fr 0.6fr; gap: 3rem; align-items: start; }
-  .honest { background: #f7f1e6; border: 2px solid var(--ink); border-radius: var(--radius); padding: 2rem 2rem 1.5rem; }
-  .honest h2 { margin-top: 0.8rem; }
-  .honest .ledger div { grid-template-columns: 7.5rem 1fr; }
+  .notes-ledger { max-width: 46rem; margin-top: 1.5rem; }
+  .notes-ledger div { grid-template-columns: 7rem 1fr; }
+  .book { display: flex; gap: 1.5rem; align-items: center; flex-wrap: wrap; margin-top: 2.5rem; }
+  .book .small { margin: 0; max-width: 26rem; }
 
-  .season-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2rem 0 0; align-items: start; }
-  details { background: var(--paper-2); border: 1px solid var(--rule); border-radius: var(--radius); padding: 1.1rem 1.3rem; }
-  details[open] { background: #f7f1e6; }
-  summary { cursor: pointer; list-style: none; font-family: var(--display); font-weight: 700; font-size: 1.4rem; color: var(--forest); display: flex; justify-content: space-between; }
-  summary::after { content: '+'; color: var(--tobacco); }
-  details[open] summary::after { content: '–'; }
-  summary::-webkit-details-marker { display: none; }
-  details p { margin: 0.8rem 0 0; }
-
-  .couples { border-radius: var(--radius); padding: 3rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; }
-  .couples h2 { margin-top: 0.3rem; }
-  .couples p { color: #dde3ec; max-width: 40rem; margin: 0; }
-
-  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem; margin: 2rem 0; }
-  .note { text-decoration: none; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 1rem; }
-  .note h3 { margin: 0.3rem 0; }
-  .note p { font-size: 1rem; color: var(--ink-soft); }
-  .note:hover h3 { color: var(--oxblood); }
+  .further { margin-top: 3rem; border-top: 1px solid var(--rule); padding-top: 2rem; }
+  .further ul { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 0.4rem 2rem; }
+  .further li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+  .further li a { color: var(--ink); text-decoration: none; }
+  .further li a:hover { color: var(--oxblood); }
+  .further li span { font-family: var(--label); letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.72rem; color: var(--ink-soft); white-space: nowrap; padding-top: 0.25rem; }
 
   @media (max-width: 860px) {
-    .split, .honest-wrap, .couples { grid-template-columns: 1fr; gap: 2rem; }
-    .split.reverse > :first-child { order: 0; }
-    .season-grid { grid-template-columns: 1fr; }
-    .day::before { display: none; }
-    .day li, .day li.flip { grid-template-columns: 1fr; gap: 0.8rem; }
-    .day li.flip p, .day li.flip :global(.photo) { order: 0; }
-    .couples { padding: 2rem 1.5rem; }
+    .route::before { margin-left: 0.95rem; }
+    .stop { grid-template-columns: 2rem 1fr; gap: 1rem; padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .post span { width: 2rem; height: 2.4rem; font-size: 1.15rem; }
+    .cols, .pair, .voices { grid-template-columns: 1fr; gap: 1.5rem; }
   }
 </style>

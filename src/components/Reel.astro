@@ -1,8 +1,8 @@
 ---
 import Photo from './Photo.astro';
 import { reels } from '../data/site';
-interface Props { name: string; photo: string; class?: string; tall?: boolean }
-const { name, photo, class: cls = '', tall = false } = Astro.props;
+interface Props { name: string; photo: string; class?: string; tall?: boolean; stripe?: boolean }
+const { name, photo, class: cls = '', tall = false, stripe = true } = Astro.props;
 const r = reels[name] ?? { src: null, poster: null, label: name };
 ---
 <section class={`reel ${tall ? 'tall' : ''} ${cls}`}>
@@ -15,7 +15,7 @@ const r = reels[name] ?? { src: null, poster: null, label: name };
   )}
   <div class="wrap reel-body"><slot /></div>
 </section>
-<span class="stripe" aria-hidden="true"></span>
+{stripe && <span class="stripe" aria-hidden="true"></span>}
 
 <style>
   .reel { min-height: min(78vh, 46rem); display: flex; align-items: flex-end; }
