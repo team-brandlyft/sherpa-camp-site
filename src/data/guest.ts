@@ -29,7 +29,7 @@ export const picks: { title: string; intro: string; items: Pick[] }[] = [
     title: 'Worth the drive',
     intro: 'A half day or a full one.',
     items: [
-      { name: 'Lake Conasauga', kind: 'Lake', blurb: 'Georgia’s highest lake, dug by the CCC in 1940, with a swimming beach and the flat Songbird Trail. The road closes December 29 and reopens March 1.', drive: '[drive time]', maps: m('Lake Conasauga Recreation Area, GA'), goodFor: 'Summer' },
+      { name: 'Lake Conasauga', kind: 'Lake', blurb: 'Georgia’s highest lake, dug by the CCC in 1940, with a swimming beach and the flat Songbird Trail. The road closes December 29 and reopens March 1.', drive: '9 miles, about 35 minutes', maps: m('Lake Conasauga Recreation Area, GA'), goodFor: 'Summer' },
       { name: 'Emery Creek Falls', kind: 'Waterfall', blurb: 'Up the same road as camp. Plan on creek crossings and wet feet.', drive: '[drive time]', maps: m('Emery Creek Trailhead, Chatsworth, GA') },
       { name: 'Fort Mountain State Park', kind: 'State park', blurb: 'The 855-foot stone wall nobody has explained, plus overlooks, a small lake and forgiving trails. State park parking fee applies.', drive: '[drive time]', maps: m('Fort Mountain State Park, Chatsworth, GA') },
       { name: 'Downtown Ellijay', kind: 'Town', blurb: 'Apple houses on Highway 52 in September and October, and the square the rest of the year.', drive: 'About 25 min', maps: m('Downtown Ellijay, GA') },
@@ -81,7 +81,7 @@ export const plans = [
     color: 'var(--oxblood)',
     steps: [
       ['Morning', 'Bear Creek trailhead, about 15 minutes. Take the spur to the Gennett Poplar.'],
-      ['Lunch', 'Mulberry Gap, about 10 minutes. Call ahead for meals: 770.769.5514.'],
+      ['Lunch', 'Mulberry Gap, about 5 minutes. Call ahead for meals: 770.769.5514.'],
       ['Afternoon', 'Pinhoti singletrack if the legs allow. Ask us about current conditions first.'],
       ['After', 'Wash off at the creek, which doubles as an ice bath. Grill on the deck.'],
     ],
