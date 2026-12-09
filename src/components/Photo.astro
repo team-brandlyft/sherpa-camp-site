@@ -6,7 +6,7 @@ const p = photos[name] ?? { src: null, alt: name };
 ---
 {p.src ? (
   <div class={`photo ${cls}`} style={`aspect-ratio:${ratio}`}>
-    <img src={p.src} alt={p.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img src={p.src} alt={p.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" style={p.pos ? `object-position:${p.pos}` : undefined} />
   </div>
 ) : (
   <div class={`photo placeholder ${cls}`} style={`aspect-ratio:${ratio}`} role="img" aria-label={p.alt}>

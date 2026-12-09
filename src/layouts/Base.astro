@@ -44,9 +44,8 @@ const ld = {
   <body>
     <header class="masthead">
       <div class="wrap bar">
-        <a class="brand" href="/" aria-label="Sherpa Camp home">
-          <svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M32 10 54 46H10z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M26 46V35h12v11" fill="none" stroke="#d4a338" stroke-width="4"/><path d="M8 54c5-3 9 3 14 0s9 3 14 0 9 3 14 0" fill="none" stroke="#8fb3c9" stroke-width="3.5" stroke-linecap="round"/></svg>
-          <span><b>Sherpa Camp</b><small>Holly Creek · Cohutta Mountains</small></span>
+        <a class="brand" href="/">
+          <img src="/logo-sign.svg" alt="Sherpa Camp, Ellijay" width="122" height="66" />
         </a>
         <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="Menu" />
         <label for="navtoggle" class="navbtn" aria-hidden="true"><span></span><span></span></label>
@@ -68,7 +67,7 @@ const ld = {
         </div>
         <div class="foot">
           <div>
-            <b>Sherpa Camp</b><br />
+            <img src="/logo-sign.svg" alt="Sherpa Camp, Ellijay" width="150" height="81" style="margin-bottom:1rem" /><br />
             {site.address.street}<br />
             Holly Creek, Murray County, Georgia
           </div>
@@ -91,11 +90,10 @@ const ld = {
 
 <style>
   .masthead { position: sticky; top: 0; z-index: 20; background: var(--forest); color: var(--paper); border-bottom: 4px solid var(--oxblood); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.5rem; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.75rem; padding-top: 0.35rem; padding-bottom: 0.35rem; }
   .brand { display: flex; align-items: center; gap: 0.75rem; color: var(--paper); text-decoration: none; }
-  .brand span { display: flex; flex-direction: column; line-height: 1.1; gap: 0.15rem; }
-  .brand b { font-family: var(--display); font-weight: 400; font-size: 1.3rem; letter-spacing: 0.04em; text-transform: uppercase; }
-  .brand small { font-family: var(--label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.7rem; color: var(--mustard); }
+  .brand img { display: block; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.25)); }
+  .brand small { max-width: 9rem; line-height: 1.35; font-family: var(--label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.7rem; color: var(--mustard); }
   nav { display: flex; align-items: center; gap: 1.7rem; }
   nav a:not(.btn) { font-family: var(--label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.88rem; color: var(--paper); text-decoration: none; padding: 0.3rem 0; border-bottom: 2px solid transparent; }
   nav a:not(.btn):hover { color: #fff; border-bottom-color: var(--mustard); }
@@ -103,6 +101,7 @@ const ld = {
   nav .btn { padding: 0.6em 1.1em; }
   .navtoggle, .navbtn { display: none; }
   @media (max-width: 900px) {
+    .brand small { display: none; }
     .navbtn { display: flex; flex-direction: column; gap: 6px; cursor: pointer; padding: 0.6rem; }
     .navbtn span { width: 24px; height: 2px; background: var(--paper); }
     nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.25rem; background: var(--forest); border-bottom: 4px solid var(--oxblood); }

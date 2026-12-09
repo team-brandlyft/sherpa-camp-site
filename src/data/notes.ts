@@ -41,7 +41,7 @@ export const notes: Note[] = [
       'How fall arrives in the Cohutta Mountains: color moving down the ridges, apple season in Ellijay, cold-night fires, and the best weeks to be on Holly Creek.',
     date: '2025-03-14',
     minutes: 6,
-    photo: 'bearCreekOverlook',
+    photo: 'autumn',
     body: [
       'Fall comes to these mountains from the top down. The high ridges turn first, usually in early October, and the color slides downhill week by week until it reaches the valley floors near the end of the month and hangs on, some years, into the first days of November. The sourwoods go early and go crimson. The maples follow in orange. The oaks take their time and close out the season in bronze and rust, still holding leaves after everything else has quit. From the porch you can watch the whole procession move down the far ridge like a slow tide running in reverse.',
       '<b>What it means at camp.</b> Cold mornings, and fog on Holly Creek that burns off by nine. Frost on the boards of the bridge. The propane fireplace earns its keep, and fire pit evenings stretch longer under a sky that has finally gone clear. As the leaves come down, the ridgelines reappear and the view from the porch grows a little longer every week, which is the consolation autumn offers for ending.',
