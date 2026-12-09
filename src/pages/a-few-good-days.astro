@@ -1,0 +1,126 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../data/site';
+import { reviews } from '../data/reviews';
+
+// Itineraries built only from places in Explore the Country and the field
+// notes. No times, mileages or business hours we have not checked.
+const days = [
+  {
+    id: 'rainy', title: 'A rainy weekend at camp', for: 'Anyone, any season', photo: 'porchRain',
+    lede: 'Rain is the best thing that can happen to a weekend here, provided you came for the cabin.',
+    plan: [
+      ['Friday', 'Arrive before dark with groceries and a bundle of firewood in the car. Light the fireplace even if you don’t need it.'],
+      ['Saturday', 'Coffee on the covered porch while the creek comes up. Pick a book off the shelf and a record for the turntable. Soup on the gas range. If the rain lets up in the afternoon, drive down to Barnes Creek Falls, which runs fuller after rain, and stay well back from the edges.'],
+      ['Sunday', 'Sleep in under the tin roof. Watch the creek settle before you pack up.'],
+    ],
+    review: 'rain',
+  },
+  {
+    id: 'three-days', title: 'Three days in the Cohutta Mountains', for: 'Hikers and road-trippers', photo: 'conasauga',
+    lede: 'Enough time to see the high lake, the old forest and the long views, and still sit on the porch every evening.',
+    plan: [
+      ['Day one', 'Arrive in daylight up Old CCC Camp Road. Get your feet in Holly Creek before you unpack. Supper at the cabin and an early fire.'],
+      ['Day two', 'Drive up to Lake Conasauga (the road is open March 1 through December 28) and walk the shore. Take the trail toward Grassy Mountain for the view, knowing the tower itself is closed.'],
+      ['Day three', 'Walk the Bear Creek Trail to the Gennett Poplar. On the way home, take Georgia 52 over Fort Mountain and stop at the state park for the stone wall and the overlooks.'],
+    ],
+    review: 'mulberry',
+  },
+  {
+    id: 'naturalist', title: 'A naturalist’s weekend', for: 'People who carry a hand lens', photo: 'stones',
+    lede: 'The cabin is set up for this. The binoculars hang by the map and the field guides are already on the shelf.',
+    plan: [
+      ['Morning', 'Work the creek slowly. Lift flat stones from the downstream side and wait for the silt to clear: salamanders at the edges, crawdads in the pools, mayfly nymphs on the undersides in the riffles. Put every stone back the way it was.'],
+      ['Afternoon', 'Ferns, mosses and rhododendron along the creek path. Compare what you find against the guides on the shelf. In spring, the wildflowers on the slopes above the cabin.'],
+      ['Night', 'Take a good flashlight out after dark. The woods are a different place at night, and guests who have tried it recommend it.'],
+    ],
+    review: 'bridge',
+  },
+  {
+    id: 'two', title: 'A weekend for two', for: 'Couples', photo: 'night',
+    lede: 'Very little planning required. That is rather the point.',
+    plan: [
+      ['Morning', 'Coffee in the rocking chairs. Or drive ten minutes to Mulberry Gap for breakfast, which some guests do every single morning.'],
+      ['Afternoon', 'A slow drive on the forest roads, or an afternoon in the Ellijay valley, which has wineries and apple country to wander.'],
+      ['Evening', 'Supper on the deck, a fire in the ring, a record on the turntable. The loft is upstairs.'],
+    ],
+    review: 'record',
+  },
+  {
+    id: 'family', title: 'A few days with the family', for: 'Parents and kids', photo: 'kidsCreek',
+    lede: 'The children will decide most of this for you, starting with who gets which bunk.',
+    plan: [
+      ['Day one', 'Creek shoes on in the driveway. The creek in front of the porch is shallow and cold, with a sandy beach by the bridge. Print the Creek Kids’ Field Guide before you come and start the list.'],
+      ['Day two', 'Barnes Creek Falls in the morning, short and easy on small legs. In summer, the swimming hole at the Holly Creek picnic area after lunch. S’mores at the fire ring after supper.'],
+      ['Day three', 'One last hour in the creek. Count the salamanders. Leave the stones where you found them.'],
+    ],
+    review: 'muddy',
+  },
+];
+---
+<Base title="A Few Good Days | Itineraries from Sherpa Camp" description="Five ways to spend a few days at Sherpa Camp on Holly Creek: a rainy weekend, three days in the Cohutta Mountains, a naturalist’s weekend, a weekend for two, and a few days with the family.">
+  <section class="wrap d-head">
+    <div class="motto-big">
+      <span class="rule"></span>
+      <p>Good days<br />in the woods.</p>
+      <svg viewBox="0 0 200 14" width="180" aria-hidden="true"><path d="M4 9 C 50 3, 120 3, 196 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </div>
+    <div>
+      <p class="label">A few good days</p>
+      <h1>Five ways to spend a long weekend here.</h1>
+      <p class="lede">Not schedules. Just the way we would spend a few days at camp, depending on who came and what the weather is doing. Every place here is in <a href="/the-country/">Explore the Country</a>.</p>
+      <nav class="toc" aria-label="Itineraries">{days.map((d) => <a href={`#${d.id}`}>{d.title}</a>)}</nav>
+    </div>
+  </section>
+
+  {days.map((d, i) => (
+    <section class={`wrap day ${i % 2 ? 'flip' : ''}`} id={d.id}>
+      <Photo name={d.photo} ratio="4 / 5" sizes="(max-width: 900px) 100vw, 38vw" />
+      <div>
+        <p class="label">No. {i + 1} · {d.for}</p>
+        <h2>{d.title}</h2>
+        <p class="lede-s">{d.lede}</p>
+        <dl class="plan">
+          {d.plan.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <blockquote class="said"><p>“{reviews[d.review].quote}”</p><footer>{reviews[d.review].name}, {reviews[d.review].when}</footer></blockquote>
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap d-close">
+    <h2>Ask us for the rest.</h2>
+    <p class="lede">Guests get our guide and a way to reach us for anything it doesn’t cover: which road is open, where the water is clear this week, what you just saw in the creek.</p>
+    <div class="actions"><a class="btn" href={site.airbnb} rel="noopener">Book Your Stay</a><a class="btn ghost" href="/through-the-seasons/">Camp through the seasons</a></div>
+  </section>
+</Base>
+<style>
+  .d-head { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: clamp(2rem, 5vw, 5rem); padding-top: 3.5rem; align-items: center; }
+  .motto-big { color: var(--forest); text-align: center; border: 1.5px solid var(--forest); padding: 3rem 1.5rem 2.4rem; }
+  .motto-big p { font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(2.2rem, 3.6vw, 3.2rem); line-height: 1.02; margin: 0; }
+  .motto-big svg { color: var(--ember); display: block; margin: 0.8rem auto 0; }
+  .motto-big .rule { display: block; width: 2.5rem; height: 2px; background: var(--ember); margin: 0 auto 1.2rem; }
+  .toc { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+  .toc a { text-decoration: none; }
+  .toc a:hover { color: var(--ember-ink); }
+  .day { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; margin-top: clamp(4.5rem, 8vw, 7rem); scroll-margin-top: 8rem; }
+  .day.flip { grid-template-columns: 1.15fr 0.85fr; }
+  .day.flip > :global(.photo) { order: 2; }
+  .day h2 { margin-top: 0.3rem; }
+  .lede-s { font-size: 1.15rem; font-style: italic; font-family: var(--display); }
+  .plan { margin: 1.4rem 0 0; border-top: 1.5px solid var(--ink); }
+  .plan div { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--rule); }
+  .plan dt { font-family: var(--label); font-weight: 600; font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ember-ink); padding-top: 0.25rem; }
+  .plan dd { margin: 0; }
+  .said { margin: 1.6rem 0 0; }
+  .said p { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.35; margin: 0 0 0.4rem; }
+  .said footer { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--ink-soft); }
+  .d-close { text-align: center; margin-top: 7rem; max-width: 48rem; }
+  .actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+  @media (max-width: 900px) {
+    .d-head, .day, .day.flip { grid-template-columns: 1fr; }
+    .day.flip > :global(.photo) { order: 0; }
+    .plan div { grid-template-columns: 1fr; gap: 0.2rem; }
+  }
+</style>

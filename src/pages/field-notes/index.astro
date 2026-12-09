@@ -2,32 +2,72 @@
 import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { notes } from '../../data/notes';
+import { archive } from '../../data/archive';
+
+const order = ['Local recreation', 'Seasonal observations', 'Regional history', 'Natural history'] as const;
+const groups = order.map((sec) => ({ sec, items: notes.filter((n) => n.section === sec) })).filter((g) => g.items.length);
+const peek = archive.slice(0, 4);
 ---
-<Base title="Field Notes | Sherpa Camp" description="Field notes from the western Cohuttas: trout water on Holly Creek, Lake Conasauga, Bear Creek and the Pinhoti, and autumn in the mountains above Ellijay.">
+<Base title="Field Notes | Sherpa Camp" description="Field notes from the western Cohuttas: Holly Creek trout water, a creek day with small kids, riding from camp, autumn in the mountains, Lake Conasauga, and photographs from the archives.">
   <section class="wrap head">
     <p class="label">Field notes · The western Cohuttas</p>
     <h1>Read the road, the creek, the trail and the weather.</h1>
-    <p class="lede measure">Notes for guests who would rather understand the country before setting out into it.</p>
+    <p class="lede measure">Notes for guests who would rather understand the country before setting out into it. For longer pieces on the region’s natural and cultural history, read <em>Doghobble</em>.</p>
+    <nav class="jump" aria-label="Sections">
+      {groups.map((g) => <a href={`#${g.sec.toLowerCase().replace(/ /g, '-')}`}>{g.sec}</a>)}
+      <a href="#from-the-archives">From the Archives</a>
+      <a href="/a-few-good-days/">Suggested itineraries</a>
+    </nav>
   </section>
-  <section class="wrap list">
-    {notes.map((n, i) => (
-      <a class="row" href={`/field-notes/${n.slug}/`}>
-        <Photo name={n.photo} ratio="3 / 2" eager={i === 0} />
-        <div>
-          <span class="sign green">{n.kicker}</span>
-          <h2>{n.title}</h2>
-          <p>{n.description}</p>
-          <span class="small">{n.minutes} min read</span>
-        </div>
-      </a>
-    ))}
+
+  {groups.map((g) => (
+    <section class="wrap group" id={g.sec.toLowerCase().replace(/ /g, '-')}>
+      <h2 class="sec">{g.sec}</h2>
+      <div class="list">
+        {g.items.map((n) => (
+          <a class="row" href={`/field-notes/${n.slug}/`}>
+            <Photo name={n.photo} ratio="3 / 2" sizes="(max-width: 760px) 100vw, 40vw" />
+            <div>
+              <span class="sign">{n.kicker}</span>
+              <h3>{n.title}</h3>
+              <p>{n.description}</p>
+              <span class="small">{n.minutes} min read</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap group" id="from-the-archives">
+    <h2 class="sec">From the Archives</h2>
+    <a class="arch" href="/field-notes/from-the-archives/">
+      <div class="arch-grid">
+        {peek.map((a) => <img src={a.src} alt="" width={a.w} height={a.h} loading="lazy" />)}
+      </div>
+      <div>
+        <h3>The Cohuttas in the public record, 1911 to 1981.</h3>
+        <p>Forest Service photographs, state game and fish magazines and old survey maps of the country around Holly Creek, each with its source and original caption.</p>
+        <span class="small">{archive.length} items →</span>
+      </div>
+    </a>
   </section>
 </Base>
 <style>
-  .head { padding: 3.5rem 1.25rem 1rem; }
-  .list { display: grid; gap: 3rem; margin-top: 2rem; }
-  .row { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 2.5rem; align-items: center; text-decoration: none; color: var(--ink); padding-bottom: 3rem; border-bottom: 1px solid var(--rule); }
-  .row h2 { margin-top: 0.8rem; font-size: clamp(1.5rem, 2.6vw, 2.1rem); }
-  .row:hover h2 { color: var(--oxblood); }
-  @media (max-width: 760px) { .row { grid-template-columns: 1fr; gap: 1.2rem; } }
+  .head { padding-top: 3.5rem; }
+  .jump { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+  .jump a { font-size: 0.95rem; text-decoration: none; }
+  .jump a:hover { color: var(--ember-ink); }
+  .group { margin-top: 4.5rem; scroll-margin-top: 8rem; }
+  .sec { font-size: 0.82rem; font-family: var(--label); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ember-ink); padding-bottom: 0.8rem; border-bottom: 1.5px solid var(--ink); }
+  .list { display: grid; gap: 2.5rem; margin-top: 2rem; }
+  .row { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 2.5rem; align-items: center; text-decoration: none; color: var(--ink); padding-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }
+  .row h3 { margin-top: 0.6rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 700; }
+  .row:hover h3 { color: var(--ember-ink); }
+  .arch { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2.5rem; align-items: center; margin-top: 2rem; text-decoration: none; color: var(--ink); }
+  .arch-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+  .arch-grid img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(1); }
+  .arch h3 { font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 700; }
+  .arch:hover h3 { color: var(--ember-ink); }
+  @media (max-width: 760px) { .row, .arch { grid-template-columns: 1fr; gap: 1.2rem; } }
 </style>

@@ -12,11 +12,11 @@ export const site = {
     street: '11825 Old CCC Camp Road',
     city: 'Chatsworth',
     state: 'GA',
-    zip: '[ZIP]', // Starstruck shows 30701, which is Calhoun's ZIP. Confirm.
+    zip: '30705', // Mapbox parcel geocode, Dec 2026 (Chatsworth).
   },
   // Pin for the guest guide's sunset and weather line. Leave null until
   // Javi drops a pin at the cabin; the guide hides that line until then.
-  coords: null as null | { lat: number; lon: number },
+  coords: { lat: 34.81893, lon: -84.59922 } as null | { lat: number; lon: number }, // Mapbox parcel point
   elevation: '1,800 ft',
   sleeps: 5,
   checkIn: '[check-in time]',

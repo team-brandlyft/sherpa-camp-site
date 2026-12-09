@@ -3,12 +3,14 @@ import Stamp from '../components/marks/Stamp.astro';
 import '../styles/global.css';
 import { site } from '../data/site';
 interface Props { title: string; description: string; image?: string }
-const { title, description } = Astro.props;
+const { title, description, image = '/photos/hero.webp' } = Astro.props;
+const ogImage = new URL(image, site.url).toString();
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const path = Astro.url.pathname;
 const nav = [
   { href: '/the-cabin/', label: 'The Cabin' },
   { href: '/the-country/', label: 'Explore the Country' },
+  { href: '/a-few-good-days/', label: 'A Few Good Days' },
   { href: '/field-notes/', label: 'Field Notes' },
   { href: '/your-hosts/', label: 'Your Hosts' },
 ];
@@ -18,10 +20,15 @@ const ld = {
   name: site.fullName,
   url: site.url,
   description: 'A creek cabin on Holly Creek at the western edge of the Cohutta Wilderness, near Ellijay, Georgia.',
-  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.state, addressCountry: 'US' },
+  address: { '@type': 'PostalAddress', streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.state, postalCode: site.address.zip, addressCountry: 'US' },
+  geo: { '@type': 'GeoCoordinates', latitude: 34.81893, longitude: -84.59922 },
+  image: new URL('/photos/hero.webp', site.url).toString(),
+  checkoutTime: '11:00',
+  amenityFeature: ['Starlink Wi-Fi', 'Full kitchen', 'Propane fireplace', 'Fire pit', 'Creek frontage'].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
   sameAs: [site.airbnb, site.instagram],
-  aggregateRating: { '@type': 'AggregateRating', ratingValue: site.rating.score, reviewCount: site.rating.count, bestRating: '5' },
 };
+// No aggregateRating: the reviews live on Airbnb, and Google treats
+// third-party ratings marked up on your own site as self-serving.
 ---
 <!doctype html>
 <html lang="en">
@@ -36,6 +43,8 @@ const ld = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#F4F0E6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -43,6 +52,7 @@ const ld = {
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body>
+    <a class="skip" href="#main">Skip to content</a>
     <header class="masthead">
       <div class="wrap bar">
         <a class="brand" href="/"><img src="/brand/sherpa-camp-sign.webp" alt="Sherpa Camp, Ellijay" width="92" height="56" /></a>
@@ -54,7 +64,7 @@ const ld = {
         </nav>
       </div>
     </header>
-    <main><slot /></main>
+    <main id="main"><slot /></main>
     <footer class="footer">
       <div class="wrap">
         <div class="cover">
@@ -73,12 +83,18 @@ const ld = {
             <p class="label">The place</p>
             <a href="/the-cabin/">The Cabin</a>
             <a href="/the-country/">Explore the Country</a>
+            <a href="/through-the-seasons/">Camp Through the Seasons</a>
+            <a href="/a-few-good-days/">A Few Good Days</a>
+          </div>
+          <div>
+            <p class="label">Reading</p>
             <a href="/field-notes/">Field Notes</a>
+            <a href="/field-notes/from-the-archives/">From the Archives</a>
             <a href="/your-hosts/">Your Hosts</a>
           </div>
           <div>
             <p class="label">Before you come</p>
-            <a href="/before-you-come/">Directions, road and policies</a>
+            <a href="/before-you-come/">Before You Come</a>
             <a href="/field-guide/">Creek Kids’ Field Guide</a>
             <a href={site.airbnb} rel="noopener">Book on Airbnb</a>
           </div>

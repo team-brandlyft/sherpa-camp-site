@@ -1,77 +1,166 @@
 ---
 import Base from '../layouts/Base.astro';
-import Reel from '../components/Reel.astro';
 import Photo from '../components/Photo.astro';
-import { notes } from '../data/notes';
 import CountryMap from '../components/CountryMap.astro';
+import Stamp from '../components/marks/Stamp.astro';
+import { archive } from '../data/archive';
+import { notes } from '../data/notes';
 
-const places = [
-  { name: 'The Cohutta Wilderness', body: 'Roughly 37,000 acres and one of the largest roadless tracts left in the East. No roads, no motors, and long stretches of solitude on a weekday.' },
-  { name: 'The Pinhoti Trail', body: 'Backcountry singletrack that riders cross several states for, with Bear Creek, Mountaintown and Mulberry Gap in the same corridor.' },
-  { name: 'Lake Conasauga', body: 'Georgia’s highest lake at about 3,150 feet, dug by hand by the CCC and finished in 1940, at the top of the road the camp is named for. The road closes December 29 and reopens March 1.' },
-  { name: 'Fort Mountain State Park', body: 'An 855-foot wall of loose stone near the summit that nobody has satisfactorily explained, plus overlooks, a small lake and forgiving trails.' },
-  { name: 'Holly Creek', body: 'Wild trout, cold water, and a creek that runs a few feet from the cabin all year. Barnes Creek Falls is five minutes down the road, and the Holly Creek picnic area has a swimming hole kids can manage.' },
-  { name: 'Emery Creek', body: 'Waterfalls up the same road as camp. Expect creek crossings and wet feet.' },
-  { name: 'Mulberry Gap', body: 'The Southeast’s mountain bike basecamp, about ten minutes away. A small provisions store with firewood, drinks and snacks, open until about 5 PM.' },
-  { name: 'Ellijay', body: 'The Apple Capital of Georgia, about 25 minutes from the cabin, and the town most guests drive through on the way in.' },
-  { name: 'Chatsworth', body: 'The town below, the last stop for groceries and gas if you come from the north or west, and the gateway to this side of the mountain.' },
+// Only what Javi knows firsthand, what the field notes already say, or what
+// an archival record states. No mileages or trail directions we have not
+// checked: point guests to the ranger district and ask us instead.
+const A = (slug: string) => archive.find((a) => a.slug === slug)!;
+
+type Sec = { id: string; kicker: string; title: string; photo?: string; arch?: string; body: string[]; know: string[]; note?: string };
+const sections: Sec[] = [
+  {
+    id: 'wilderness', kicker: 'The big country', title: 'The Cohutta Wilderness', arch: 'jacks-gorge-1981',
+    body: [
+      'Roughly 37,000 acres of ridges and river gorges straddling the Georgia and Tennessee line, and one of the largest roadless areas left in the East. The Jacks and Conasauga rivers run through the middle of it. Nothing with a motor or wheels goes in, including bicycles.',
+      'It begins a short drive above camp. The trails into it are steep in places and the river trails cross the water again and again, so plan on wet feet and a full day.',
+    ],
+    know: ['No cell service. Download maps before you leave the cabin, and tell someone your route.', 'Rivers rise fast after heavy rain. A ford that was knee-deep at breakfast can be impassable by afternoon.', 'Check with the Conasauga Ranger District for current trail and road conditions.'],
+  },
+  {
+    id: 'waters', kicker: 'Cold water', title: 'The waters of the Cohuttas', arch: 'jacks-fly-1949',
+    body: [
+      'Holly Creek runs past the porch all year, cold and clear over smooth stone. Small wild rainbows hold in the moving water by the cabin, and a child with a short rod has a fair chance.',
+      'Up the mountain are the Conasauga and the Jacks, two of the best-known trout rivers in north Georgia. The Forest Service was photographing anglers on them in the 1940s, and the fishing is still worth the walk.',
+    ],
+    know: ['Georgia requires a fishing license and a trout license for anyone 16 and older. Check current rules before you cast.', 'Everything caught at Sherpa Camp goes back in the creek.', 'Moss on wet stone is slick. Creek shoes, not bare feet.'],
+    note: 'fishing-holly-creek',
+  },
+  {
+    id: 'waterfalls', kicker: 'Falling water', title: 'Waterfalls', photo: 'falls',
+    body: [
+      'Barnes Creek Falls is about five minutes down the road from camp, with an easy approach that suits small children. It is the first place we send families.',
+      'Emery Creek has a string of falls off the same road, with several creek crossings on the way in. Jacks River Falls, deep in the wilderness, is a long day on foot and worth every step for those who are ready for it.',
+    ],
+    know: ['Stay off the rocks at the top of any falls. They are wetter and slicker than they look.', 'Emery Creek means wet feet. Bring a dry pair for the car.'],
+  },
+  {
+    id: 'hiking', kicker: 'On foot', title: 'Hiking', arch: 'fort-wall-1972',
+    body: [
+      'The Pinhoti Trail passes just down the road. The Bear Creek Trail climbs through old forest to the Gennett Poplar, one of the largest trees left in the Cohuttas. Fort Mountain State Park has overlooks, a small lake, gentle trails and an 855-foot wall of loose stone near the summit that nobody has satisfactorily explained.',
+      'The trail to the Grassy Mountain fire tower is open, though the tower itself is closed to visitors.',
+    ],
+    know: ['Fort Mountain is a state park with a parking fee.', 'Hunting seasons run through fall and winter on the surrounding forest and wildlife management area. Wear orange.'],
+    note: 'riding-from-camp',
+  },
+  {
+    id: 'conasauga', kicker: 'The high lake', title: 'Lake Conasauga', photo: 'conasauga',
+    body: [
+      'At a little over 3,000 feet, Lake Conasauga is the highest lake in Georgia. It dates from the Civilian Conservation Corps era, and the Forest Service has kept a campground and picnic area on its shore for generations. In October the maples around it go red.',
+    ],
+    know: ['The road to the lake closes on December 29 and reopens March 1. In winter you can park at the gate when it is clear and walk or ride in.', 'The last stretch is gravel and climbs steadily. Take it slowly.'],
+    note: 'lake-conasauga',
+  },
+  {
+    id: 'drives', kicker: 'Windows down', title: 'Scenic drives', arch: 'overlook-52-1968',
+    body: [
+      'Georgia 52 between Chatsworth and Ellijay climbs over Fort Mountain with long views east across the Cohuttas. The forest roads above camp are slower and better: gravel, creek-side, and quiet enough that you will hear the water through an open window.',
+      'In fall, leave early and stop often. The light goes off the ridges sooner than you expect.',
+    ],
+    know: ['Gravel roads here are rough in places. Higher clearance helps, and a spare tire matters.', 'Put every address into your phone before you lose signal.'],
+  },
+  {
+    id: 'towns', kicker: 'Down the mountain', title: 'Chatsworth and nearby communities', arch: 'ccc-447',
+    body: [
+      'Chatsworth is the Murray County seat and the last stop for groceries and gas if you come from the north or west. Ellijay, about 25 minutes from the cabin, is apple country and the town most guests drive through on the way in. Mulberry Gap, about ten minutes from camp, is a mountain bike basecamp with breakfast and a small provisions store.',
+    ],
+    know: ['Buy groceries before you start up the mountain. There is no store on the way.', 'Mulberry Gap’s store keeps short hours, roughly until 5 PM.'],
+  },
 ];
+const related = notes.slice(0, 3);
 ---
-<Base title="The Country Around Sherpa Camp | Cohutta Mountains, North Georgia" description="What surrounds Sherpa Camp on Holly Creek: the Cohutta Wilderness, the Pinhoti Trail, Lake Conasauga, Fort Mountain, Mulberry Gap, Ellijay and Chatsworth.">
-  <Reel name="country" photo="roadFall">
-      <p class="label">The western Cohuttas</p>
-      <h1>The Country</h1>
-      <p class="reel-lede">Sherpa Camp sits on the headwaters of Holly Creek at the western edge of the Cohutta Wilderness, at about 1,800 feet with 4,000-foot ridges above it. The cabin is the smallest part of the proposition. What follows is what surrounds it.</p>
-  </Reel>
-  <section class="wrap" style="margin-top:3.5rem">
-    <CountryMap />
-  </section>
-  <section class="wrap" style="margin-top:4rem">
-    <div class="split">
-      <figure>
-        <Photo name="country" ratio="4 / 3" eager />
-        <figcaption><b>Fig. 01</b>Cold water and old roads define the country around the cabin.</figcaption>
-      </figure>
-      <div>
-        <p>Take the map with you. Confirm road and trail conditions before you set out, and ask us if you are unsure. Conditions in this country change faster than the internet reports them.</p>
-        <dl class="ledger">
-          <div><dt>Ellijay</dt><dd>About 25 minutes</dd></div>
-          <div><dt>Mulberry Gap</dt><dd>About 10 minutes</dd></div>
-          <div><dt>Bear Creek</dt><dd>About 15 minutes</dd></div>
-          <div><dt>Barnes Creek Falls</dt><dd>About 5 minutes</dd></div>
-          <div><dt>Blue Ridge</dt><dd><span class="tbd">[about 50 minutes, confirm]</span></dd></div>
-          <div><dt>Chattanooga</dt><dd>About 1 hr 15 min</dd></div>
-          <div><dt>Atlanta</dt><dd>About 2 hr</dd></div>
-        </dl>
-      </div>
+<Base title="Explore the Country | The Western Cohutta Mountains | Sherpa Camp" description="A guide to the western Cohutta Mountains around Sherpa Camp on Holly Creek: the Cohutta Wilderness, trout water, waterfalls, hiking, Lake Conasauga, scenic drives and Chatsworth.">
+  <section class="wrap x-intro">
+    <div>
+      <p class="label">Explore the Country · The western Cohuttas</p>
+      <h1>At the foot of the high country.</h1>
+      <p class="lede">Sherpa Camp sits on Holly Creek at the western edge of the Cohutta Mountains, with national forest on every side and the Cohutta Wilderness up the road. The cabin is the smallest part of the proposition. This is what surrounds it.</p>
+      <nav class="toc" aria-label="Sections">
+        {sections.map((s, i) => <a href={`#${s.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{s.title}</a>)}
+      </nav>
+    </div>
+    <div class="x-side">
+      <Stamp width={250} />
+      <dl class="ledger">
+        <div><dt>Barnes Creek Falls</dt><dd>About 5 minutes</dd></div>
+        <div><dt>Mulberry Gap</dt><dd>About 10 minutes</dd></div>
+        <div><dt>Bear Creek</dt><dd>About 15 minutes</dd></div>
+        <div><dt>Ellijay</dt><dd>About 25 minutes</dd></div>
+        <div><dt>Blue Ridge</dt><dd><span class="tbd">[about 40 minutes, confirm]</span></dd></div>
+        <div><dt>Chattanooga</dt><dd>About 1 hr 15 min</dd></div>
+        <div><dt>Atlanta</dt><dd>About 2 hr</dd></div>
+      </dl>
     </div>
   </section>
-  <section class="wrap" style="margin-top:5rem">
-    <span class="sign">No. 1 · Within reach</span>
-    <h2 style="margin-top:0.8rem">Nine ways into the country.</h2>
-    <ol class="places">
-      {places.map((p, i) => (
-        <li><span class="n">{String(i + 1).padStart(2, '0')}</span><div><h3>{p.name}</h3><p>{p.body}</p></div></li>
-      ))}
-    </ol>
-  </section>
-  <section class="wrap" style="margin-top:5rem">
-    <p class="label">Related field notes</p>
-    <div class="grid">
-      {notes.map((n) => <a href={`/field-notes/${n.slug}/`}><h3>{n.title}</h3></a>)}
-    </div>
+
+  <section class="wrap x-map"><CountryMap /></section>
+
+  {sections.map((s, i) => {
+    const a = s.arch ? A(s.arch) : null;
+    return (
+      <section class={`wrap x-sec ${i % 2 ? 'flip' : ''}`} id={s.id}>
+        <figure class="x-fig">
+          {a ? (
+            <>
+              <img src={a.src} alt={a.title} width={a.w} height={a.h} loading="lazy" class="arch" />
+              <figcaption><b>{a.title}</b> {a.caption} {a.credit}. <a href={a.url} rel="noopener">{a.holder}</a>.</figcaption>
+            </>
+          ) : (
+            <Photo name={s.photo!} ratio="4 / 5" sizes="(max-width: 860px) 100vw, 40vw" />
+          )}
+        </figure>
+        <div class="x-text">
+          <p class="label"><span class="n">{String(i + 1).padStart(2, '0')}</span> {s.kicker}</p>
+          <h2>{s.title}</h2>
+          {s.body.map((b) => <p>{b}</p>)}
+          <div class="know">
+            <p class="label">Know before you go</p>
+            <ul>{s.know.map((k) => <li>{k}</li>)}</ul>
+          </div>
+          {s.note && (() => { const n = notes.find((x) => x.slug === s.note); return n ? <a class="small more" href={`/field-notes/${n.slug}/`}>Field note: {n.title} →</a> : null; })()}
+        </div>
+      </section>
+    );
+  })}
+
+  <section class="wrap leave topo-lite">
+    <h2>Leave it the way you found it.</h2>
+    <p>Pack out everything you carry in, including food scraps. Keep fires small and in existing rings, and drown them cold before you walk away. Give wildlife room, especially in spring when the bears are hungry. Put creek stones back where they came from. The country has done fine without us for a long time.</p>
+    <p class="small">More: <a href="/field-notes/from-the-archives/">photographs from the archives</a> · <a href="/a-few-good-days/">a few good days, planned out</a> · <a href="/before-you-come/">before you come</a></p>
   </section>
 </Base>
 <style>
-  .intro { padding: 5rem 0 6rem; }
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
-  .places { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: 0 3rem; }
-  .places li { display: grid; grid-template-columns: 3rem 1fr; padding: 1.4rem 0; border-top: 1px solid var(--rule); }
-  .places .n { font-family: var(--display); font-weight: 800; color: var(--mustard); font-size: 1.3rem; }
-  .places h3 { margin-bottom: 0.3rem; }
-  .places p { margin: 0; color: var(--ink-soft); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.5rem; margin-top: 1rem; }
-  .grid a { text-decoration: none; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 0.8rem; }
-  .grid a:hover h3 { color: var(--oxblood); }
-  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+  .x-intro { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: clamp(2.5rem, 5vw, 5rem); padding-top: 3.5rem; align-items: end; }
+  .x-intro h1 { margin-top: 0.9rem; }
+  .x-side { display: grid; gap: 1.5rem; }
+  .toc { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; margin-top: 1.8rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+  .toc a { text-decoration: none; font-size: 0.95rem; }
+  .toc a span { font-family: var(--display); font-weight: 700; color: var(--ember-ink); margin-right: 0.35em; }
+  .x-map { margin-top: 4rem; }
+  .x-sec { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; margin-top: clamp(4.5rem, 8vw, 7rem); scroll-margin-top: 8rem; }
+  .x-sec.flip { grid-template-columns: 1.1fr 0.9fr; }
+  .x-sec.flip .x-fig { order: 2; }
+  .x-fig { margin: 0; position: sticky; top: 8rem; }
+  .x-fig img.arch { width: 100%; height: auto; }
+  .x-fig figcaption { font-size: 0.8rem; line-height: 1.45; }
+  .x-fig figcaption b { display: block; margin: 0 0 0.2rem; font-family: var(--display); text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--ink); font-weight: 700; }
+  .x-text h2 { margin-top: 0.4rem; }
+  .x-text > p { font-size: 1.08rem; }
+  .n { font-family: var(--display); font-weight: 700; color: var(--ember-ink); margin-right: 0.3em; letter-spacing: 0; }
+  .know { margin-top: 1.6rem; padding: 1.2rem 1.4rem; background: var(--paper-2); border-left: 3px solid var(--forest); }
+  .know .label { margin: 0 0 0.5rem; color: var(--forest); }
+  .know ul { margin: 0; padding-left: 1.1rem; }
+  .know li { margin: 0.35rem 0; font-size: 0.98rem; }
+  .more { display: inline-block; margin-top: 1.2rem; }
+  .leave { margin-top: 7rem; max-width: 52rem; text-align: center; }
+  .leave p { font-size: 1.08rem; }
+  @media (max-width: 1000px) {
+    .x-intro, .x-sec, .x-sec.flip { grid-template-columns: 1fr; }
+    .x-sec.flip .x-fig { order: 0; }
+    .x-fig { position: static; }
+  }
 </style>

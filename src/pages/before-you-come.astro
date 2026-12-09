@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { site } from '../data/site';
+import { reviews } from '../data/reviews';
 
 // Mapbox routing estimates (typical traffic, Dec 2026) to the Holly Creek
 // picnic area on Old CCC Camp Road, a short drive below the cabin.
@@ -24,6 +25,13 @@ const approach = [
   ['Join the Wi-Fi', 'Starlink picks up at the cabin. The guest guide has everything else.'],
 ];
 
+const safety = [
+  ['The creek', 'Holly Creek is shallow by the cabin, but it rises quickly after a hard rain and runs loud and brown. Keep small children within reach when it does. Moss makes the stones slick in every season.'],
+  ['Bears', 'Black bears live in these mountains. Food, coolers and trash stay inside the cabin, always. If you meet one, give it room and let it leave.'],
+  ['Snakes and ticks', 'Copperheads and timber rattlesnakes are part of the forest in warm months. Watch where you put hands and feet on rocks and logs. Check everyone for ticks at night.'],
+  ['Hunting season', 'The national forest and wildlife management area around the cabin are open to hunting in season, mostly fall and winter. Wear orange on the trails.'],
+  ['Fire', 'Use the fire ring only, keep it small, and drown it cold before bed. Never leave a fire burning on a windy or dry day.'],
+];
 const pack = [
   'Creek shoes for every member of the party, including the ones who say they won’t go in',
   'A change of clothes per kid per day, for the creek',
@@ -37,16 +45,16 @@ const pack = [
   'Fishing licenses for the grown-ups who fish',
 ];
 ---
-<Base title="Before You Book | The Drive In and What to Know | Sherpa Camp" description="How to get to Sherpa Camp on Holly Creek: drive times from Atlanta, Nashville, Chattanooga and Florida, the gravel road in, where cell service drops, and what to pack for kids.">
+<Base title="Before You Come | The Drive In, the Cabin and What to Bring | Sherpa Camp" description="How to get to Sherpa Camp on Holly Creek: drive times from Atlanta, Nashville, Chattanooga and Florida, the gravel road in, where cell service drops, and what to pack for kids.">
   <section class="wrap head">
     <p class="label">Arrival notes · Old CCC Camp Road</p>
-    <h1>Before You Book</h1>
+    <h1>Before You Come</h1>
     <p class="lede measure">The last stretch is gravel, the signal drops before you arrive, and the store is half an hour behind you. Everyone who reads this first has a good arrival. Everyone who skips it arrives anyway, just later.</p>
   </section>
 
   <section class="wrap grid">
     <div>
-      <span class="sign green">The approach</span>
+      <span class="sign">The approach</span>
       <h2>Six things happen on the way in.</h2>
       <ol class="road">
         {approach.map(([t, b], i) => (
@@ -57,18 +65,38 @@ const pack = [
     <aside>
       <Photo name="road" ratio="3 / 4" />
       <p class="small" style="margin-top:0.6rem">The road in. Low cars go slow, and no one should drive it for the first time after dark.</p>
+      <blockquote class="said"><p>“{reviews.daylight.quote}”</p><footer>{reviews.daylight.name}, {reviews.daylight.when}</footer></blockquote>
+      <blockquote class="said"><p>“{reviews.gps.quote}”</p><footer>{reviews.gps.name}, {reviews.gps.when}</footer></blockquote>
     </aside>
   </section>
 
   <section class="wrap drives">
     <div>
-      <span class="sign navy">The drive</span>
+      <span class="sign">The drive</span>
       <h2>How far it is.</h2>
       <p>These are routing estimates to the Holly Creek picnic area, a short drive below the cabin. Add a little for the gravel and more for the stops you’ll want to make.</p>
     </div>
     <dl class="ledger">
       {drives.map((d) => <div><dt>{d.from}</dt><dd>{d.time}</dd></div>)}
     </dl>
+  </section>
+
+  <section class="wrap conn">
+    <div>
+      <p class="label">Groceries and signal</p>
+      <h2>Bring it with you.</h2>
+      <p>There is no store on the mountain. Buy groceries, ice and firewood in Ellijay or Chatsworth before you start up, and plan on meals at the cabin. Mulberry Gap, about ten minutes away, serves breakfast and keeps a small store with short hours.</p>
+      <p>Cell service fades about ten minutes before the cabin and does not come back until you are down the mountain. Starlink Wi-Fi at the cabin is good enough to work from, and guests who have had to say so. Texting over Wi-Fi works. The guest guide has the network details.</p>
+    </div>
+    <blockquote class="said big"><p>“{reviews.wifi.quote}”</p><footer>{reviews.wifi.name}, {reviews.wifi.when}</footer></blockquote>
+  </section>
+
+  <section class="wrap safety">
+    <p class="label">Creek, wildlife and weather</p>
+    <h2>This is real country.</h2>
+    <div class="safety-grid">
+      {safety.map(([t, b]) => <div><h3>{t}</h3><p>{b}</p></div>)}
+    </div>
   </section>
 
   <section class="wrap grid2">
@@ -87,6 +115,10 @@ const pack = [
         <div><dt>Neighbors</dt><dd>A few summer cabins share the cove</dd></div>
         <div><dt>Doors</dt><dd>Only the bathroom has one</dd></div>
         <div><dt>Bears</dt><dd>Real ones. Food and trash stay inside, always</dd></div>
+        <div><dt>Heat and cooling</dt><dd>Propane fireplace. Portable A/C in summer</dd></div>
+        <div><dt>Hot tub</dt><dd>None. The creek is the cold plunge</dd></div>
+        <div><dt>Pets</dt><dd><span class="tbd">[confirm pet policy]</span></dd></div>
+        <div><dt>Smoking</dt><dd><span class="tbd">[confirm]</span></dd></div>
       </dl>
       <p style="margin-top:1.5rem"><a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a></p>
     </div>
@@ -100,15 +132,25 @@ const pack = [
   .road { list-style: none; padding: 0; margin: 2rem 0 0; position: relative; }
   .road::before { content: ''; position: absolute; left: 1.15rem; top: 0.5rem; bottom: 0.5rem; border-left: 4px dotted var(--tobacco); }
   .road li { display: grid; grid-template-columns: 2.3rem 1fr; gap: 1.2rem; padding: 0 0 1.6rem; position: relative; }
-  .mile { width: 2.3rem; height: 2.3rem; border-radius: 4px; background: var(--forest); color: var(--paper); display: grid; place-items: center; font-family: var(--display); font-weight: 800; position: relative; z-index: 1; box-shadow: 0 0 0 4px var(--paper); }
+  .mile { width: 2.3rem; height: 2.3rem; background: var(--forest); color: var(--paper); display: grid; place-items: center; font-family: var(--display); font-weight: 800; position: relative; z-index: 1; outline: 4px solid var(--paper); }
   .road h3 { margin: 0.2rem 0 0.25rem; }
   .road p { margin: 0; color: var(--ink-soft); }
   aside { position: sticky; top: 6rem; }
   .drives { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
   .grid2 { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 3rem; align-items: start; }
-  .clip { border: 2px dashed var(--tobacco); padding: 1.5rem 1.6rem; border-radius: var(--radius); background: #f7f1e6; }
+  .clip { border: 1.5px dashed var(--ember-ink); padding: 1.5rem 1.6rem; background: var(--paper-2); }
+  .said { margin: 1.4rem 0 0; padding-top: 0.9rem; border-top: 1.5px solid var(--ink); }
+  .said p { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.1rem; line-height: 1.35; margin: 0 0 0.4rem; }
+  .said.big p { font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.8rem); }
+  .said footer { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--ink-soft); }
+  .conn { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 3rem; align-items: center; }
+  .conn p { font-size: 1.06rem; }
+  .safety-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2.5rem; margin-top: 1.8rem; }
+  .safety-grid > div { border-top: 1.5px solid var(--ink); padding-top: 0.9rem; }
+  .safety-grid h3 { margin: 0 0 0.4rem; }
+  .safety-grid p { margin: 0; font-size: 0.98rem; }
   .clip ul { list-style: none; padding: 0; margin: 0; }
   .clip li { padding: 0.55rem 0 0.55rem 2rem; position: relative; border-bottom: 1px solid var(--rule); }
   .clip li::before { content: ''; position: absolute; left: 0; top: 0.8rem; width: 1rem; height: 1rem; border: 2px solid var(--forest); border-radius: 3px; }
-  @media (max-width: 860px) { .grid, .drives, .grid2 { grid-template-columns: 1fr; } aside { position: static; } }
+  @media (max-width: 860px) { .grid, .drives, .grid2, .conn { grid-template-columns: 1fr; } aside { position: static; } }
 </style>

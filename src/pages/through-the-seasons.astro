@@ -1,0 +1,117 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Doghobble from '../components/marks/Doghobble.astro';
+import { site } from '../data/site';
+import { reviews } from '../data/reviews';
+import { archive } from '../data/archive';
+
+const winterArch = archive.find((a) => a.slug === 'conasauga-winter-1968')!;
+const seasons = [
+  {
+    id: 'spring', name: 'Spring', months: 'March to May', photos: ['ferns', 'springCreek'],
+    body: [
+      'The creek runs full and loud, the ferns uncurl along the banks, and the woods go from grey to green in a few weeks. Wildflowers come up through last year’s leaves on the slopes above the cabin.',
+      'The road to Lake Conasauga reopens on March 1. Spring is also the quietest time to book, which means the trails are yours.',
+    ],
+    things: ['Watch the creek rise and settle after a spring storm, from the porch', 'Walk the Bear Creek Trail while the canopy is still thin', 'First fire of the evening without needing it for warmth'],
+  },
+  {
+    id: 'summer', name: 'Summer', months: 'June to August', photos: ['summerCreek', 'greenWoods'],
+    body: [
+      'The valley runs cooler than town, and the creek is the reason anybody goes outside at two in the afternoon. The swimming hole at the Holly Creek picnic area fills with families on weekends. After dark the fireflies come out over the water.',
+      'A portable air conditioner keeps the cabin comfortable on the warmest nights.',
+    ],
+    things: ['Creek shoes on from breakfast to supper', 'Barnes Creek Falls before the heat of the day', 'Fireflies over the water after dark'],
+    review: ['june', 'fireflies'],
+  },
+  {
+    id: 'autumn', name: 'Autumn', months: 'September to November', photos: ['foggyCabin', 'autumnCabin'],
+    body: [
+      'Fog in the mornings, yellow poplar leaves on the porch, and the maples around Lake Conasauga turning red in October. The fire ring earns its keep. This is the season most people picture when they book, and it books early.',
+      'Hunting season opens on the surrounding forest. Wear orange on the trails.',
+    ],
+    things: ['Coffee on the porch while the fog lifts off the creek', 'A slow drive on the forest roads with the windows down', 'Lake Conasauga before the road closes on December 29'],
+    note: '/field-notes/when-the-cohuttas-turn/',
+  },
+  {
+    id: 'winter', name: 'Winter', months: 'December to February', photos: ['stove', 'mainRoom'],
+    body: [
+      'The leaves come down and the ridges show themselves. You can see farther through the woods in January than at any other time of year. Some mornings the edges of Holly Creek ice over. The propane fireplace runs, the records come out, and nobody is in a hurry.',
+      'The Lake Conasauga road is closed until March 1, though you can park at the gate on a clear day and walk or ride in. Snow is occasional, and the gravel road deserves respect when it comes.',
+    ],
+    things: ['A long morning by the fireplace with a book from the shelf', 'Bare-woods walks with views you cannot get in summer', 'Stars, early and many'],
+    review: ['snow', 'cold'],
+  },
+];
+---
+<Base title="Camp Through the Seasons | Sherpa Camp on Holly Creek" description="Spring, summer, autumn and winter at Sherpa Camp on Holly Creek in the Cohutta Mountains: what each season brings to the creek, the woods and the cabin.">
+  <section class="wrap s-head">
+    <p class="label">Camp through the seasons</p>
+    <h1>Every season has its reasons.</h1>
+    <p class="lede measure">Holly Creek runs all year. What changes is everything around it: the light, the leaves, how cold the water is and how long you want to stand in it. Here is what each season at camp is like.</p>
+    <nav class="toc" aria-label="Seasons">{seasons.map((s) => <a href={`#${s.id}`}>{s.name}</a>)}</nav>
+  </section>
+
+  {seasons.map((s, i) => (
+    <section class={`wrap season ${i % 2 ? 'flip' : ''}`} id={s.id}>
+      <div class="s-photos">
+        <Photo name={s.photos[0]} ratio="auto" class="a" sizes="(max-width: 900px) 60vw, 30vw" />
+        <Photo name={s.photos[1]} ratio="auto" class="b" sizes="(max-width: 900px) 40vw, 20vw" />
+      </div>
+      <div class="s-text">
+        <p class="label">{s.months}</p>
+        <h2>{s.name}</h2>
+        {s.body.map((b) => <p>{b}</p>)}
+        <ul class="things">{s.things.map((t) => <li>{t}</li>)}</ul>
+        {s.review && s.review.map((k) => (
+          <blockquote class="said"><p>“{reviews[k].quote}”</p><footer>{reviews[k].name}, {reviews[k].when}</footer></blockquote>
+        ))}
+        {s.note && <a class="small" href={s.note}>Field note: When the Cohuttas Turn →</a>}
+        {s.id === 'winter' && (
+          <figure class="w-arch">
+            <img src={winterArch.src} alt={winterArch.title} width={winterArch.w} height={winterArch.h} loading="lazy" />
+            <figcaption><b>{winterArch.title}</b> {winterArch.caption} {winterArch.credit}. <a href={winterArch.url} rel="noopener">{winterArch.holder}</a>.</figcaption>
+          </figure>
+        )}
+      </div>
+    </section>
+  ))}
+
+  <section class="wrap s-close">
+    <Doghobble width={180} class="sprig" />
+    <h2>Pick a season. The creek will be there.</h2>
+    <div class="actions"><a class="btn" href={site.airbnb} rel="noopener">Check dates</a><a class="btn ghost" href="/a-few-good-days/">A few good days, planned out</a></div>
+  </section>
+</Base>
+<style>
+  .s-head { padding-top: 3.5rem; }
+  .toc { display: flex; gap: 1.6rem; margin-top: 1.6rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); }
+  .toc a { text-decoration: none; font-family: var(--display); font-weight: 700; font-size: 1.2rem; }
+  .toc a:hover { color: var(--ember-ink); }
+  .season { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; margin-top: clamp(4.5rem, 8vw, 7rem); scroll-margin-top: 8rem; }
+  .season.flip { grid-template-columns: 0.9fr 1.1fr; }
+  .season.flip .s-photos { order: 2; }
+  .s-photos { display: grid; grid-template-columns: 1.5fr 1fr; gap: 0.6rem; height: clamp(26rem, 44vw, 42rem); position: sticky; top: 8rem; }
+  .s-photos :global(.b) { margin-top: 30%; }
+  .s-text h2 { font-size: clamp(2.4rem, 4.6vw, 4rem); margin-top: 0.3rem; }
+  .s-text > p { font-size: 1.08rem; }
+  .things { list-style: none; padding: 0; margin: 1.4rem 0; border-top: 1px solid var(--rule); }
+  .things li { padding: 0.55rem 0 0.55rem 1.4rem; border-bottom: 1px solid var(--rule); position: relative; }
+  .things li::before { content: ''; position: absolute; left: 0.2rem; top: 1.1rem; width: 0.45rem; height: 0.45rem; background: var(--ember); }
+  .said { margin: 1.4rem 0 0; padding-top: 0.9rem; border-top: 1.5px solid var(--ink); }
+  .said p { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.15rem; line-height: 1.35; margin: 0 0 0.4rem; }
+  .said footer { font-size: 0.8rem; letter-spacing: 0.06em; color: var(--ink-soft); }
+  .w-arch { margin: 2rem 0 0; }
+  .w-arch img { width: 100%; height: auto; }
+  .w-arch figcaption { font-size: 0.8rem; line-height: 1.45; }
+  .w-arch figcaption b { font-family: var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); font-size: 0.92rem; display: block; margin-bottom: 0.2rem; }
+  .s-close { text-align: center; margin-top: 7rem; }
+  .s-close :global(.sprig) { color: var(--forest); display: block; margin: 0 auto 1rem; }
+  .actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+  @media (max-width: 900px) {
+    .season, .season.flip { grid-template-columns: 1fr; }
+    .season.flip .s-photos { order: 0; }
+    .s-photos { position: static; height: 24rem; }
+  }
+</style>

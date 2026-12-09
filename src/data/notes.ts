@@ -10,6 +10,7 @@ export interface Note {
   date?: string;
   minutes: number;
   photo: string;
+  section: 'Natural history' | 'Regional history' | 'Seasonal observations' | 'Local recreation';
   body: string[];
 }
 
@@ -22,6 +23,7 @@ export const notes: Note[] = [
       'How to spend a whole day on Holly Creek with children under ten: what to pack, where the easy water is, what lives under the stones, and when to call it.',
     minutes: 4,
     photo: 'kidsCreek',
+    section: 'Local recreation',
     body: [
       'Most families who come to Sherpa Camp spend the first hour of their stay in the same place, which is the creek in front of the porch. Nobody plans it. The car door opens, somebody hears the water, and the unpacking waits. This note is for the parents who want to make a whole day of it without driving anywhere.',
       '<b>Start with shoes.</b> Creek shoes for everyone, including the grown-ups who swear they will only watch. Holly Creek runs over smooth stones that turn slick where the moss grows, and the water is cold even in July. Bare feet do not last long. Pack a full change of clothes per child, and assume it will be needed before lunch.',
@@ -42,6 +44,7 @@ export const notes: Note[] = [
     date: '2025-03-14',
     minutes: 6,
     photo: 'autumn',
+    section: 'Seasonal observations',
     body: [
       'Fall comes to these mountains from the top down. The high ridges turn first, usually in early October, and the color slides downhill week by week until it reaches the valley floors near the end of the month and hangs on, some years, into the first days of November. The sourwoods go early and go crimson. The maples follow in orange. The oaks take their time and close out the season in bronze and rust, still holding leaves after everything else has quit. From the porch you can watch the whole procession move down the far ridge like a slow tide running in reverse.',
       '<b>What it means at camp.</b> Cold mornings, and fog on Holly Creek that burns off by nine. Frost on the boards of the bridge. The propane fireplace earns its keep, and fire pit evenings stretch longer under a sky that has finally gone clear. As the leaves come down, the ridgelines reappear and the view from the porch grows a little longer every week, which is the consolation autumn offers for ending.',
@@ -61,6 +64,7 @@ export const notes: Note[] = [
     date: '2025-04-01',
     minutes: 4,
     photo: 'country',
+    section: 'Local recreation',
     body: [
       'Ask a mountain biker in Atlanta where the real riding is, and once you get past the local parks the answer points north. The Cohutta corridor around Ellijay and Chatsworth holds some of the best backcountry singletrack in the Southeast, and Sherpa Camp sits inside it, up a gravel road on Holly Creek with the trailheads scattered around you like dropped pins. This is the weekend I would build if the bikes are coming.',
       '<b>Saturday: Bear Creek.</b> The classic, about 15 minutes from the cabin door. The loop climbs on old roadbed and pays you early, because a short spur leads to the Gennett Poplar, a tulip poplar roughly twenty feet around that was already old when the loggers took everything around it a century ago and left it standing. Trees like this used to be ordinary in these mountains. Now there is this one, and you should touch it. The rest of the loop is honest Cohutta riding, rooty in the trees, fast where it wants to be, with creek crossings that will settle any lingering debate about whether your shoes are waterproof.',
@@ -80,6 +84,7 @@ export const notes: Note[] = [
       'Wild trout live in Holly Creek at Sherpa Camp’s doorstep. Where to cast, what to bring, and how to fish the headwaters of a Cohutta mountain stream.',
     minutes: 5,
     photo: 'trout',
+    section: 'Local recreation',
     body: [
       'The creek introduces itself before the cabin does. You hear it from the porch and hear it again from the loft, and if you stand on the little sandy beach long enough you will eventually see the reason this field note exists. A small shadow holding in the current, nose upstream, waiting for the water to bring it dinner.',
       'Holly Creek is trout water, and has been for as long as anyone bothered to write these things down. The lower creek, down toward Chatsworth where the road turns back to pavement, gets stocked through the warm months and fishes the way stocked water fishes. Up here at the headwaters the fish are mostly wild rainbows, quick little things colored like the creek bottom they came from, plus the occasional brown that has been making better decisions than its neighbors. Wild fish in small water are a different sport entirely. They spook at a heavy footfall on the bank. They refuse a fly that drags even slightly against the current. A nine-inch wild rainbow is nine inches of pure judgment, and being judged by one is half the fun.',
@@ -99,6 +104,7 @@ export const notes: Note[] = [
       'A spring-fed lake at 3,150 feet, dug by hand and finished in 1940. Lake Conasauga, Grassy Mountain, and the road that keeps climbing past Sherpa Camp.',
     minutes: 5,
     photo: 'conasauga',
+    section: 'Regional history',
     body: [
       'The road that brings you to camp does not end at camp. It gives up its pavement, takes the name CCC Camp Road, and keeps climbing into the national forest, and if you follow it far enough up the mountain you arrive at something that should not exist. A lake near the top of Grassy Mountain. The highest lake in Georgia, sitting at about 3,150 feet.',
       'Mountains in Georgia do not come with lakes on top. This one is here because in the late 1930s the Civilian Conservation Corps put a camp in this valley, the camp that gave our road its name, and sent crews up the mountain to dam a cold spring-fed creek near the summit. They finished the work by hand in 1940. Depression-era men with shovels and wheelbarrows built a lake on a mountaintop so that, eighty-six years later, your kids could swim in it. It is worth sitting with that on the drive up. Somebody made this for people he would never meet.',
