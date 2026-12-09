@@ -19,7 +19,7 @@ export const site = {
   coords: { lat: 34.81893, lon: -84.59922 } as null | { lat: number; lon: number }, // Mapbox parcel point
   elevation: '1,800 ft',
   sleeps: 5,
-  checkIn: '[check-in time]',
+  checkIn: '3 PM', // Airbnb listing
   checkOut: '11 AM',
   minNights: 2,
   rating: { score: '4.83', count: 54, label: 'Guest favorite' }, // from Airbnb, 8 Dec 2026
@@ -90,5 +90,7 @@ export const photos: Record<string, { src: string | null; alt: string; pos?: str
   troutHand: { src: '/photos/troutHand.webp', alt: 'A small trout in an open hand, about to go back in the water' },
   kitchenSink: { src: '/photos/kitchenSink.webp', alt: 'The kitchen counter with green cabinets and a drinks cooler' },
   mapHall: { src: '/photos/mapHall.webp', alt: 'A large national forest map framed in the hallway' },
+  bath: { src: '/photos/bath.webp', alt: 'The bathroom: a pressed fern framed by the sink, dark towels on the shelves, and the tub behind the curtain' },
+  campSign: { src: '/photos/campSign.webp', alt: 'The Sherpa Camp sign at the driveway, with ferns and flowers below it' },
   greenWoods: { src: '/photos/greenWoods.webp', alt: 'A path through green summer woods toward the cabin' },
 };

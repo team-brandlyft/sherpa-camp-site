@@ -1,0 +1,28 @@
+---
+// A real public-domain plate. faded: lightened toward the paper colour, for
+// quiet ornament. framed: full colour on a paper mat, like a print on the wall.
+import { plates, type PlateSlug } from '../data/plates';
+interface Props { slug: PlateSlug; width?: number; faded?: boolean; framed?: boolean; caption?: boolean; class?: string }
+const { slug, width = 220, faded = true, framed = false, caption = true, class: cls = '' } = Astro.props;
+const p = plates[slug];
+const src = `/plates/${slug}${faded && !framed ? '-faded' : ''}.webp`;
+const [w, h] = faded && !framed ? [p.fw, p.fh] : [p.w, p.h];
+---
+<figure class={`plate ${framed ? 'framed' : ''} ${cls}`} style={`--pw:${width}px`}>
+  <img src={src} width={w} height={h} alt={caption ? '' : `${p.name}, an old botanical plate`} loading="lazy" decoding="async" />
+  {caption && (
+    <figcaption><b>{p.name}</b>{p.latin && <i> {p.latin}</i>}<span>{p.credit}. <a href={p.url} rel="noopener">{p.holder}</a>, public domain.</span></figcaption>
+  )}
+</figure>
+<style>
+  .plate { margin: 0; width: min(100%, var(--pw)); }
+  .plate img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+  .plate.framed img { mix-blend-mode: normal; }
+  .plate.framed img { background: #F4F0E6; padding: 0.7rem; box-shadow: 0 1px 0 rgba(0,0,0,0.08), 0 10px 24px -14px rgba(0,0,0,0.45); }
+  .plate figcaption { margin-top: 0.55rem; font-size: 0.74rem; line-height: 1.4; color: var(--ink-soft); }
+  .plate figcaption b { font-family: var(--display); font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+  .plate figcaption i { color: var(--ink-soft); }
+  .plate figcaption span { display: block; margin-top: 0.15rem; }
+  .plate figcaption a { color: inherit; }
+  :global(.topo) .plate figcaption, :global(.topo) .plate figcaption b, :global(.topo) .plate figcaption i { color: #C9CDBF; }
+</style>

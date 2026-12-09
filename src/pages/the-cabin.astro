@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import Trout from '../components/marks/Trout.astro';
+import Plate from '../components/Plate.astro';
 import { site } from '../data/site';
 import { reviews } from '../data/reviews';
 
@@ -52,9 +52,10 @@ const chapters: Chapter[] = [
     review: 'sleep',
   },
   {
-    n: '05', name: 'The bunk room', photos: ['bunks', 'bunkTwin'],
+    n: '05', name: 'The bunk room and the bath', photos: ['bunks', 'bath'],
     body: [
       'Three bunks: one full and two twins, made up with heavy blue covers. Children claim this room in the first ten seconds and defend it for the rest of the stay.',
+      'The bathroom is next door, with a tub and shower, a stack of dark towels, and the only interior door in the cabin.',
     ],
     review: 'bunk',
   },
@@ -178,7 +179,7 @@ const honest = [
   </section>
 
   <section class="wrap c-close">
-    <Trout width={220} class="c-trout" />
+    <Plate slug="walking-fern-1879" width={170} caption={false} class="c-trout" />
     <h2>The creek will still be cold when you get here.</h2>
     <p class="lede">{site.rating.score} out of 5 from {site.rating.count} reviews. Two-night minimum.</p>
     <div class="actions center">
@@ -232,7 +233,7 @@ const honest = [
   .card-list.plain li::before { content: '—'; color: var(--ink-soft); }
 
   .c-close { text-align: center; margin-top: 7rem; }
-  .c-close :global(.c-trout) { color: var(--forest); margin: 0 auto 1.2rem; display: block; }
+  .c-close :global(.c-trout) { margin: 0 auto 1.2rem; }
   .c-close h2 { font-size: clamp(2rem, 4vw, 3.4rem); max-width: 18em; margin-inline: auto; }
   .c-close .lede { color: var(--ink-soft); }
 

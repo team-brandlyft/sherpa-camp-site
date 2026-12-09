@@ -1,5 +1,4 @@
 ---
-import Stamp from '../components/marks/Stamp.astro';
 import '../styles/global.css';
 import { site } from '../data/site';
 interface Props { title: string; description: string; image?: string }
@@ -70,7 +69,7 @@ const ld = {
         <div class="cover">
           <div class="mark">
             <img src="/brand/sherpa-camp-sign.webp" alt="Sherpa Camp, Ellijay" width="150" height="91" loading="lazy" />
-            <Stamp width={210} class="foot-stamp" />
+            <img class="foot-plate" src="/plates/doghobble-1818-faded.webp" alt="" width="545" height="1000" loading="lazy" />
           </div>
           <p class="addr">
             {site.address.street}<br />
@@ -134,11 +133,12 @@ const ld = {
   .footer { margin-top: 7rem; border-top: 1.5px solid var(--ink); padding: 3.5rem 0 3rem; }
   .cover { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; padding-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }
   .mark { display: flex; align-items: flex-end; gap: 1.25rem; color: var(--ink); }
+  .foot-plate { width: 70px; height: auto; }
   .addr { margin: 0; font-size: 0.95rem; color: var(--ink-soft); text-align: right; }
   .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem; padding-top: 2.5rem; }
   .foot > div { display: flex; flex-direction: column; gap: 0.45rem; align-items: flex-start; }
   .foot .label { margin: 0 0 0.3rem; color: var(--ink-soft); }
   .foot a { text-decoration: none; }
   .colophon { margin-top: 3rem; font-style: italic; }
-  @media (max-width: 700px) { .addr { text-align: left; } .mark :global(.foot-stamp) { display: none; } }
+  @media (max-width: 700px) { .addr { text-align: left; } .foot-plate { display: none; } }
 </style>

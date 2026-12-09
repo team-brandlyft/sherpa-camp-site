@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
-import Doghobble from '../components/marks/Doghobble.astro';
+import Plate from '../components/Plate.astro';
 import { site } from '../data/site';
 import { reviews } from '../data/reviews';
 import { archive } from '../data/archive';
@@ -9,7 +9,7 @@ import { archive } from '../data/archive';
 const winterArch = archive.find((a) => a.slug === 'conasauga-winter-1968')!;
 const seasons = [
   {
-    id: 'spring', name: 'Spring', months: 'March to May', photos: ['ferns', 'springCreek'],
+    id: 'spring', plate: 'trillium-1918' as const, name: 'Spring', months: 'March to May', photos: ['ferns', 'springCreek'],
     body: [
       'The creek runs full and loud, the ferns uncurl along the banks, and the woods go from grey to green in a few weeks. Wildflowers come up through last year’s leaves on the slopes above the cabin.',
       'The road to Lake Conasauga reopens on March 1. Spring is also the quietest time to book, which means the trails are yours.',
@@ -17,7 +17,7 @@ const seasons = [
     things: ['Watch the creek rise and settle after a spring storm, from the porch', 'Walk the Bear Creek Trail while the canopy is still thin', 'First fire of the evening without needing it for warmth'],
   },
   {
-    id: 'summer', name: 'Summer', months: 'June to August', photos: ['summerCreek', 'greenWoods'],
+    id: 'summer', plate: 'rhododendron-1806' as const, name: 'Summer', months: 'June to August', photos: ['summerCreek', 'greenWoods'],
     body: [
       'The valley runs cooler than town, and the creek is the reason anybody goes outside at two in the afternoon. The swimming hole at the Holly Creek picnic area fills with families on weekends. After dark the fireflies come out over the water.',
       'A portable air conditioner keeps the cabin comfortable on the warmest nights.',
@@ -26,7 +26,7 @@ const seasons = [
     review: ['june', 'fireflies'],
   },
   {
-    id: 'autumn', name: 'Autumn', months: 'September to November', photos: ['foggyCabin', 'autumnCabin'],
+    id: 'autumn', plate: 'tulip-tree-1819' as const, name: 'Autumn', months: 'September to November', photos: ['foggyCabin', 'autumnCabin'],
     body: [
       'Fog in the mornings, yellow poplar leaves on the porch, and the maples around Lake Conasauga turning red in October. The fire ring earns its keep. This is the season most people picture when they book, and it books early.',
       'Hunting season opens on the surrounding forest. Wear orange on the trails.',
@@ -35,7 +35,7 @@ const seasons = [
     note: '/field-notes/when-the-cohuttas-turn/',
   },
   {
-    id: 'winter', name: 'Winter', months: 'December to February', photos: ['stove', 'mainRoom'],
+    id: 'winter', plate: 'hemlock-1819' as const, name: 'Winter', months: 'December to February', photos: ['stove', 'mainRoom'],
     body: [
       'The leaves come down and the ridges show themselves. You can see farther through the woods in January than at any other time of year. Some mornings the edges of Holly Creek ice over. The propane fireplace runs, the records come out, and nobody is in a hurry.',
       'The Lake Conasauga road is closed until March 1, though you can park at the gate on a clear day and walk or ride in. Snow is occasional, and the gravel road deserves respect when it comes.',
@@ -62,6 +62,7 @@ const seasons = [
       <div class="s-text">
         <p class="label">{s.months}</p>
         <h2>{s.name}</h2>
+        <Plate slug={s.plate} width={190} class="s-plate" />
         {s.body.map((b) => <p>{b}</p>)}
         <ul class="things">{s.things.map((t) => <li>{t}</li>)}</ul>
         {s.review && s.review.map((k) => (
@@ -79,7 +80,7 @@ const seasons = [
   ))}
 
   <section class="wrap s-close">
-    <Doghobble width={180} class="sprig" />
+    <Plate slug="galax-1804" width={130} caption={false} class="sprig" />
     <h2>Pick a season. The creek will be there.</h2>
     <div class="actions"><a class="btn" href={site.airbnb} rel="noopener">Check dates</a><a class="btn ghost" href="/a-few-good-days/">A few good days, planned out</a></div>
   </section>
@@ -107,11 +108,14 @@ const seasons = [
   .w-arch figcaption { font-size: 0.8rem; line-height: 1.45; }
   .w-arch figcaption b { font-family: var(--display); letter-spacing: 0; text-transform: none; color: var(--ink); font-size: 0.92rem; display: block; margin-bottom: 0.2rem; }
   .s-close { text-align: center; margin-top: 7rem; }
-  .s-close :global(.sprig) { color: var(--forest); display: block; margin: 0 auto 1rem; }
+  .s-close :global(.sprig) { margin: 0 auto 1.2rem; }
+  .s-text :global(.s-plate) { float: right; margin: 0.3rem 0 1rem 1.6rem; shape-outside: margin-box; }
+  .things { clear: both; }
   .actions { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
   @media (max-width: 900px) {
     .season, .season.flip { grid-template-columns: 1fr; }
     .season.flip .s-photos { order: 0; }
     .s-photos { position: static; height: 24rem; }
+    .s-text :global(.s-plate) { --pw: 140px !important; }
   }
 </style>

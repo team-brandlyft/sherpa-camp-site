@@ -39,7 +39,7 @@ const pack = [
   'Layers. The valley runs cooler than town, and it’s colder still at night',
   'A rain shell',
   'Bug spray for summer evenings',
-  'Firewood, from Mulberry Gap on the way in',
+  'A bundle of firewood, bought on the way in',
   'Groceries for the whole stay',
   'A jar with holes in the lid, for looking only',
   'Fishing licenses for the grown-ups who fish',
@@ -67,6 +67,8 @@ const pack = [
       <p class="small" style="margin-top:0.6rem">The road in. Low cars go slow, and no one should drive it for the first time after dark.</p>
       <blockquote class="said"><p>“{reviews.daylight.quote}”</p><footer>{reviews.daylight.name}, {reviews.daylight.when}</footer></blockquote>
       <blockquote class="said"><p>“{reviews.gps.quote}”</p><footer>{reviews.gps.name}, {reviews.gps.when}</footer></blockquote>
+      <Photo name="campSign" ratio="4 / 5" />
+      <p class="small" style="margin-top:0.6rem">You have arrived. Park by the sign, room for three cars.</p>
     </aside>
   </section>
 
@@ -109,7 +111,9 @@ const pack = [
       <h2>The rest of it.</h2>
       <dl class="ledger">
         <div><dt>Check-in</dt><dd>After {site.checkIn}. Self check-in.</dd></div>
-        <div><dt>Checkout</dt><dd>{site.checkOut}</dd></div>
+        <div><dt>Checkout</dt><dd>By {site.checkOut}. Gather the towels, tie off the trash and leave it in the bin inside, leave the dehumidifier running, and lock up behind you.</dd></div>
+        <div><dt>Parking</dt><dd>Room for three cars in the driveway by the Sherpa Camp sign</dd></div>
+        <div><dt>Power</dt><dd>Mountain storms sometimes knock it out. Amicalola EMC restores it, usually quickly</dd></div>
         <div><dt>Minimum</dt><dd>Two nights</dd></div>
         <div><dt>Guests</dt><dd>Five, strictly</dd></div>
         <div><dt>Neighbors</dt><dd>A few summer cabins share the cove</dd></div>

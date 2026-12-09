@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import CountryMap from '../components/CountryMap.astro';
-import Stamp from '../components/marks/Stamp.astro';
+import Plate from '../components/Plate.astro';
 import { archive } from '../data/archive';
 import { notes } from '../data/notes';
 
@@ -50,7 +50,7 @@ const sections: Sec[] = [
   {
     id: 'conasauga', kicker: 'The high lake', title: 'Lake Conasauga', photo: 'conasauga',
     body: [
-      'At a little over 3,000 feet, Lake Conasauga is the highest lake in Georgia. It dates from the Civilian Conservation Corps era, and the Forest Service has kept a campground and picnic area on its shore for generations. In October the maples around it go red.',
+      'At over 3,150 feet, Lake Conasauga is the highest lake in Georgia. It dates from the Civilian Conservation Corps era, and the Forest Service has kept a campground and picnic area on its shore for generations. In October the maples around it go red.',
     ],
     know: ['The road to the lake closes on December 29 and reopens March 1. In winter you can park at the gate when it is clear and walk or ride in.', 'The last stretch is gravel and climbs steadily. Take it slowly.'],
     note: 'lake-conasauga',
@@ -84,13 +84,13 @@ const related = notes.slice(0, 3);
       </nav>
     </div>
     <div class="x-side">
-      <Stamp width={250} />
+      <Plate slug="azalea-1815" width={210} class="x-plate" />
       <dl class="ledger">
         <div><dt>Barnes Creek Falls</dt><dd>About 5 minutes</dd></div>
         <div><dt>Mulberry Gap</dt><dd>About 10 minutes</dd></div>
         <div><dt>Bear Creek</dt><dd>About 15 minutes</dd></div>
         <div><dt>Ellijay</dt><dd>About 25 minutes</dd></div>
-        <div><dt>Blue Ridge</dt><dd><span class="tbd">[about 40 minutes, confirm]</span></dd></div>
+        <div><dt>Blue Ridge</dt><dd>About 1 hour</dd></div>
         <div><dt>Chattanooga</dt><dd>About 1 hr 15 min</dd></div>
         <div><dt>Atlanta</dt><dd>About 2 hr</dd></div>
       </dl>

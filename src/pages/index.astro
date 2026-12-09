@@ -4,8 +4,7 @@ import Photo from '../components/Photo.astro';
 import CountryMap from '../components/CountryMap.astro';
 import { site } from '../data/site';
 import { reviews } from '../data/reviews';
-import Emblem from '../components/marks/Emblem.astro';
-import Doghobble from '../components/marks/Doghobble.astro';
+import Plate from '../components/Plate.astro';
 
 // Each highlight is checked against what we know of the cabin:
 // sleeps five, propane fireplace (no wood stove, no hot tub), Starlink.
@@ -41,13 +40,14 @@ const words = [reviews.sleep, reviews.porch, reviews.muddy];
       <ul class="highlights">
         {highlights.map((h) => <li>{h}</li>)}
       </ul>
+      <p class="small kids-link">Bringing children? <a href="/field-guide/">Print the Creek Kids’ Field Guide</a> before you come.</p>
       <div class="actions">
         <a class="btn" href="/the-cabin/">Explore the Cabin</a>
         <a class="btn ghost" href={site.airbnb} rel="noopener">Check Availability</a>
       </div>
     </div>
     <div class="triptych">
-      <Photo name="livingLamp" ratio="auto" eager sizes="(max-width: 1000px) 33vw, 18vw" />
+      <Photo name="kidsCreek" ratio="auto" eager sizes="(max-width: 1000px) 33vw, 18vw" />
       <Photo name="bridge" ratio="auto" eager sizes="(max-width: 1000px) 33vw, 18vw" />
       <Photo name="porch" ratio="auto" eager sizes="(max-width: 1000px) 33vw, 18vw" />
     </div>
@@ -116,13 +116,28 @@ const words = [reviews.sleep, reviews.porch, reviews.muddy];
       <div>
         <p class="label">A note from your hosts</p>
         <h2>We would be up here anyway.</h2>
-        <Emblem width={170} class="hosts-emblem" />
+        <Plate slug="hemlocks-1901" framed width={250} class="hosts-plate" />
       </div>
       <div>
         <p>We came to these mountains for the creeks and stayed for everything else: the fog in the hemlocks, the gravel roads that go somewhere old, the way the light leaves the ridges in October. We fixed up this cabin so other people could have a few days of it too.</p>
         <p>We also write about the place. <em>Doghobble</em> is our small publication on the natural and cultural history of the Southern Appalachians, and we wrote the <em>Field Guide to the Cohutta Mountains</em>. If you want to know where to walk, which road is open, or what you just saw in the creek, ask.</p>
         <p class="sig">— <span class="tbd">[your names]</span></p>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap creekside" aria-labelledby="creek-h">
+    <div class="creek-head">
+      <p class="label">Along the water</p>
+      <h2 id="creek-h">What grows by the creek.</h2>
+      <p>Rosebay rhododendron and mountain laurel crowd the banks of Holly Creek and bloom in early summer. Doghobble arches over streams all through these mountains, thick enough to snag a dog, which is how it got the name. Hemlocks stand over the fire pit clearing. The plates are old ones, from botanists who saw the same plants two centuries ago.</p>
+      <p class="small"><a href="/field-notes/from-the-archives/#plates">More plates in the archive →</a></p>
+    </div>
+    <div class="creek-plates">
+      <Plate slug="rhododendron-1819" width={260} />
+      <Plate slug="laurel-1819" width={260} />
+      <Plate slug="doghobble-1818" width={260} />
+      <Plate slug="hemlock-1819" width={260} />
     </div>
   </section>
 
@@ -140,7 +155,7 @@ const words = [reviews.sleep, reviews.porch, reviews.muddy];
   </section>
 
   <section class="wrap closing">
-    <Doghobble width={200} class="closing-sprig" />
+    <Plate slug="doghobble-1901" width={150} caption={false} class="closing-sprig" />
     <h2>Come spend a few days in the woods.</h2>
     <p class="lede">Two-night minimum. Checkout at 11. The creek stays open all year.</p>
     <div class="actions center">
@@ -158,6 +173,7 @@ const words = [reviews.sleep, reviews.porch, reviews.muddy];
   .highlights li { padding: 0.5rem 0 0.5rem 1.4rem; border-bottom: 1px solid var(--rule); font-size: 1rem; position: relative; }
   .highlights li::before { content: ''; position: absolute; left: 0.2rem; top: 1.08rem; width: 0.45rem; height: 0.45rem; background: var(--ember); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .kids-link { margin: -0.6rem 0 1.4rem; }
   .actions.center { justify-content: center; }
   .triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; min-height: min(86vh, 56rem); }
   .triptych :global(.photo) { height: 100%; }
@@ -189,7 +205,10 @@ const words = [reviews.sleep, reviews.porch, reviews.muddy];
 
   .hosts { margin-top: 7rem; padding: 5.5rem 0; }
   .hosts-in { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 4rem; }
-  .hosts :global(.hosts-emblem) { color: var(--khaki); margin-top: 1.5rem; }
+  .hosts :global(.hosts-plate) { margin-top: 2rem; transform: rotate(-1.2deg); }
+  .creekside { margin-top: 6.5rem; display: grid; grid-template-columns: 0.75fr 1.25fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+  .creek-head p:not(.label):not(.small) { font-size: 1.08rem; }
+  .creek-plates { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 1.8rem); align-items: end; }
   .hosts p { font-size: 1.1rem; max-width: 38rem; }
   .sig { font-family: var(--display); font-style: italic; }
 
@@ -201,17 +220,21 @@ const words = [reviews.sleep, reviews.porch, reviews.muddy];
   .words-src { margin-top: 1.6rem; }
 
   .closing { text-align: center; margin-top: 6.5rem; }
-  .closing :global(.closing-sprig) { color: var(--forest); margin: 0 auto 1rem; display: block; }
+  .closing :global(.closing-sprig) { margin: 0 auto 1.2rem; }
   .closing h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
   .closing .lede { color: var(--ink-soft); }
 
   @media (max-width: 1000px) {
-    .intro, .country, .history, .hosts-in, .comforts { grid-template-columns: 1fr; gap: 2.5rem; }
-    .triptych { min-height: 0; height: 70vh; max-height: 40rem; }
+    .creek-plates { grid-template-columns: repeat(2, 1fr); }
+    .intro, .country, .history, .hosts-in, .comforts, .creekside { grid-template-columns: 1fr; gap: 2.5rem; }
+    .triptych { min-height: 0; height: 70vh; max-height: 40rem; order: -1; }
+    .intro { padding-top: 1.2rem; }
     .comforts-head { position: static; }
     .history .pair { grid-template-columns: 1.6fr 0.75fr; }
   }
   @media (max-width: 760px) {
+    .triptych { grid-template-columns: 1fr; height: 62vh; }
+    .triptych > :global(.photo:not(:nth-child(2))) { display: none; }
     .words-grid { grid-template-columns: 1fr; }
     .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 11rem; }
     .mosaic figure.big { grid-column: span 2; }
