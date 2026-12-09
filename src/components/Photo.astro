@@ -1,12 +1,15 @@
 ---
 import { photos } from '../data/site';
-interface Props { name: keyof typeof photos | string; ratio?: string; class?: string; eager?: boolean }
-const { name, ratio = '4 / 3', class: cls = '', eager = false } = Astro.props;
+import dims from '../data/photo-sizes.json';
+interface Props { name: keyof typeof photos | string; ratio?: string; class?: string; eager?: boolean; sizes?: string }
+const { name, ratio = '4 / 3', class: cls = '', eager = false, sizes = '(max-width: 760px) 100vw, 50vw' } = Astro.props;
 const p = photos[name] ?? { src: null, alt: name };
+const d = p.src ? (dims as Record<string, number[]>)[p.src] : undefined;
+const srcset = p.src && d ? `${p.src.replace(/\.webp$/, '-800.webp')} 800w, ${p.src} ${d[0]}w` : undefined;
 ---
 {p.src ? (
   <div class={`photo ${cls}`} style={`aspect-ratio:${ratio}`}>
-    <img src={p.src} alt={p.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" style={p.pos ? `object-position:${p.pos}` : undefined} />
+    <img src={p.src} srcset={srcset} sizes={srcset ? sizes : undefined} width={d?.[0]} height={d?.[1]} alt={p.alt} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" style={p.pos ? `object-position:${p.pos}` : undefined} />
   </div>
 ) : (
   <div class={`photo placeholder ${cls}`} style={`aspect-ratio:${ratio}`} role="img" aria-label={p.alt}>

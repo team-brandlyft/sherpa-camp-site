@@ -1,4 +1,5 @@
 ---
+import Stamp from '../components/marks/Stamp.astro';
 import '../styles/global.css';
 import { site } from '../data/site';
 interface Props { title: string; description: string; image?: string }
@@ -59,7 +60,7 @@ const ld = {
         <div class="cover">
           <div class="mark">
             <img src="/brand/sherpa-camp-sign.webp" alt="Sherpa Camp, Ellijay" width="150" height="91" loading="lazy" />
-            <svg class="sprig" viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 52 C 40 40, 80 26, 114 8"/>{[0,1,2,3,4,5,6,7].map((i) => { const x = 18 + i * 12; const y = 48 - i * 5.4; return <><path d={`M${x} ${y} l -3 -9`} /><path d={`M${x} ${y} l 7 5`} /></>; })}</g></svg>
+            <Stamp width={210} class="foot-stamp" />
           </div>
           <p class="addr">
             {site.address.street}<br />
@@ -95,16 +96,20 @@ const ld = {
 
 <style>
   .masthead { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5rem; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 6.4rem; }
+  .brand img { width: 124px; height: auto; }
   .brand { color: var(--ink); display: block; line-height: 0; }
-  nav { display: flex; align-items: center; gap: 1.8rem; }
-  nav a { font-size: 0.95rem; font-weight: 500; color: var(--ink); text-decoration: none; padding: 0.3rem 0; border-bottom: 1px solid transparent; }
+  nav { display: flex; align-items: center; gap: 2.1rem; }
+  nav a { font-size: 1.04rem; font-weight: 500; color: var(--ink); text-decoration: none; padding: 0.3rem 0; border-bottom: 1px solid transparent; }
   nav a:hover { color: var(--ember-ink); }
   nav a[aria-current='page'] { border-bottom-color: var(--ink); }
-  nav a.book { border: 1.5px solid var(--ink); padding: 0.55rem 1rem; font-weight: 600; }
-  nav a.book:hover { background: var(--forest); border-color: var(--forest); color: var(--paper); }
+  nav a.book { border: 1.5px solid var(--forest); background: var(--forest); color: var(--paper); padding: 0.7rem 1.2rem; font-weight: 600; }
+  nav a.book:hover { background: var(--ember-ink); border-color: var(--ember-ink); color: var(--paper); }
   .navtoggle, .navbtn { display: none; }
+  @media (max-width: 1100px) { nav { gap: 1.4rem; } nav a { font-size: 0.98rem; } }
   @media (max-width: 980px) {
+    .bar { min-height: 5rem; }
+    .brand img { width: 92px; }
     .navbtn { display: flex; flex-direction: column; gap: 6px; cursor: pointer; padding: 0.6rem; }
     .navbtn span { width: 24px; height: 2px; background: var(--ink); }
     nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0.9rem; padding: 1.25rem 1.5rem 1.5rem; background: var(--paper); border-bottom: 1px solid var(--rule); }
@@ -113,12 +118,11 @@ const ld = {
   .footer { margin-top: 7rem; border-top: 1.5px solid var(--ink); padding: 3.5rem 0 3rem; }
   .cover { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; padding-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }
   .mark { display: flex; align-items: flex-end; gap: 1.25rem; color: var(--ink); }
-  .sprig { color: var(--forest); }
   .addr { margin: 0; font-size: 0.95rem; color: var(--ink-soft); text-align: right; }
   .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem; padding-top: 2.5rem; }
   .foot > div { display: flex; flex-direction: column; gap: 0.45rem; align-items: flex-start; }
   .foot .label { margin: 0 0 0.3rem; color: var(--ink-soft); }
   .foot a { text-decoration: none; }
   .colophon { margin-top: 3rem; font-style: italic; }
-  @media (max-width: 700px) { .addr { text-align: left; } .sprig { display: none; } }
+  @media (max-width: 700px) { .addr { text-align: left; } .mark :global(.foot-stamp) { display: none; } }
 </style>

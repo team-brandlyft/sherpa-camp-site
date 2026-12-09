@@ -3,7 +3,9 @@ import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import CountryMap from '../components/CountryMap.astro';
 import { site } from '../data/site';
-import { notes } from '../data/notes';
+import { reviews } from '../data/reviews';
+import Emblem from '../components/marks/Emblem.astro';
+import Doghobble from '../components/marks/Doghobble.astro';
 
 // Each highlight is checked against what we know of the cabin:
 // sleeps five, propane fireplace (no wood stove, no hot tub), Starlink.
@@ -17,14 +19,15 @@ const highlights = [
   'The Cohutta Wilderness up the road',
 ];
 
-const camp = [
-  { photo: 'coffee', cap: 'Coffee before anyone else is up' },
-  { photo: 'creekFall', cap: 'Cold water, all year' },
+const comforts = [
+  { photo: 'livingRoom', cap: 'The main room under the pine ceiling', cls: 'big' },
+  { photo: 'coffee', cap: 'Coffee, tea and cocoa on the house' },
+  { photo: 'loftBed', cap: 'The king loft under the rafters' },
   { photo: 'books', cap: 'Field guides on the shelf' },
-  { photo: 'fire', cap: 'A fire after supper' },
-  { photo: 'trail', cap: 'The path along the creek' },
+  { photo: 'dining', cap: 'Supper at the round table' },
   { photo: 'porchRain', cap: 'Rain on the tin roof' },
 ];
+const words = [reviews.sleep, reviews.porch, reviews.muddy];
 ---
 <Base
   title="Sherpa Camp | A Creekside Cabin in the Cohutta Mountains near Ellijay, Georgia"
@@ -44,17 +47,36 @@ const camp = [
       </div>
     </div>
     <div class="triptych">
-      <Photo name="stove" ratio="1 / 2" eager />
-      <Photo name="bridge" ratio="1 / 2" eager />
-      <Photo name="porch" ratio="1 / 2" eager />
+      <Photo name="livingLamp" ratio="auto" eager sizes="(max-width: 1000px) 33vw, 18vw" />
+      <Photo name="bridge" ratio="auto" eager sizes="(max-width: 1000px) 33vw, 18vw" />
+      <Photo name="porch" ratio="auto" eager sizes="(max-width: 1000px) 33vw, 18vw" />
     </div>
   </section>
 
-  <section class="reel still">
-    <Photo name="mist" ratio="auto" />
-    <div class="wrap still-body">
-      <h2>Nowhere else you need to be.</h2>
-      <p class="reel-lede">Fog on the creek, a second cup of coffee, and a whole day with nothing on it. Most people who come up here mean to do more than they end up doing.</p>
+  <section class="nowhere">
+    <Photo name="foggyCabin" ratio="auto" sizes="100vw" />
+    <div class="wrap nowhere-in">
+      <div class="nowhere-card">
+        <h2>Nowhere else you need to be.</h2>
+        <p>Fog on the creek, a second cup of coffee, and a whole day with nothing on it. Most people who come up here mean to do more than they end up doing.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap comforts">
+    <div class="comforts-head">
+      <div class="motto" aria-hidden="true"><span></span>✦<span></span></div>
+      <h2>The comforts of camp.</h2>
+      <p>Pine walls, a woven rug, a propane fireplace for cold nights, and beds that guests keep mentioning in their reviews. Outside it is all creek and forest. Inside it is warm.</p>
+      <a class="btn ghost" href="/the-cabin/">Walk through the cabin</a>
+    </div>
+    <div class="mosaic">
+      {comforts.map((c) => (
+        <figure class={c.cls}>
+          <Photo name={c.photo} ratio="auto" sizes="(max-width: 760px) 50vw, 25vw" />
+          <figcaption>{c.cap}</figcaption>
+        </figure>
+      ))}
     </div>
   </section>
 
@@ -67,18 +89,6 @@ const camp = [
       <a class="btn ghost" href="/the-country/">Explore the Country</a>
     </div>
     <div class="country-map"><CountryMap /></div>
-  </section>
-
-  <section class="wrap life">
-    <p class="label">Life at camp</p>
-    <div class="guestbook">
-      {camp.map((c) => (
-        <figure>
-          <Photo name={c.photo} ratio="4 / 5" />
-          <figcaption>{c.cap}</figcaption>
-        </figure>
-      ))}
-    </div>
   </section>
 
   <section class="wrap history">
@@ -106,18 +116,33 @@ const camp = [
       <div>
         <p class="label">A note from your hosts</p>
         <h2>We would be up here anyway.</h2>
+        <Emblem width={170} class="hosts-emblem" />
       </div>
       <div>
         <p>We came to these mountains for the creeks and stayed for everything else: the fog in the hemlocks, the gravel roads that go somewhere old, the way the light leaves the ridges in October. We fixed up this cabin so other people could have a few days of it too.</p>
-        <p>We also write about the place. <em>Doghobble</em> is our small publication on the natural and cultural history of the Southern Appalachians, and our <em>Field Guide to the Cohutta Mountains</em> sits on the cabin shelf. If you want to know where to walk, which road is open, or what you just saw in the creek, ask.</p>
+        <p>We also write about the place. <em>Doghobble</em> is our small publication on the natural and cultural history of the Southern Appalachians, and we wrote the <em>Field Guide to the Cohutta Mountains</em>. If you want to know where to walk, which road is open, or what you just saw in the creek, ask.</p>
         <p class="sig">— <span class="tbd">[your names]</span></p>
       </div>
     </div>
   </section>
 
+  <section class="wrap words" aria-labelledby="words-h">
+    <p class="label" id="words-h">From the guestbook</p>
+    <div class="words-grid">
+      {words.map((w) => (
+        <blockquote>
+          <p>“{w.quote}”</p>
+          <footer>{w.name}, {w.when}</footer>
+        </blockquote>
+      ))}
+    </div>
+    <p class="small words-src">{site.rating.score} out of 5 from {site.rating.count} reviews. Quoted from <a href={`${site.airbnb}/reviews`} rel="noopener">the Airbnb listing</a>, word for word.</p>
+  </section>
+
   <section class="wrap closing">
+    <Doghobble width={200} class="closing-sprig" />
     <h2>Come spend a few days in the woods.</h2>
-    <p class="lede">{site.rating.score} from {site.rating.count} stays on Airbnb. Two-night minimum, checkout at 11.</p>
+    <p class="lede">Two-night minimum. Checkout at 11. The creek stays open all year.</p>
     <div class="actions center">
       <a class="btn" href={site.airbnb} rel="noopener">Book Your Stay</a>
       <a class="btn ghost" href="/before-you-come/">Directions and policies</a>
@@ -126,25 +151,35 @@ const camp = [
 </Base>
 
 <style>
-  .intro { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 4rem; align-items: center; padding-top: 4rem; padding-bottom: 5rem; }
-  .intro h1 { margin-top: 0.9rem; }
-  .highlights { list-style: none; padding: 0; margin: 1.6rem 0 2rem; border-top: 1px solid var(--rule); }
-  .highlights li { padding: 0.5rem 0 0.5rem 1.4rem; border-bottom: 1px solid var(--rule); font-size: 0.98rem; position: relative; }
-  .highlights li::before { content: ''; position: absolute; left: 0.2rem; top: 1.05rem; width: 0.45rem; height: 0.45rem; background: var(--ember); }
+  .intro { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: clamp(2.5rem, 5vw, 5rem); align-items: stretch; padding-top: 3.5rem; padding-bottom: 5rem; }
+  .intro-copy { align-self: center; }
+  .intro h1 { margin-top: 0.9rem; font-size: clamp(2.6rem, 4.6vw, 4.5rem); max-width: 13em; }
+  .highlights { list-style: none; padding: 0; margin: 1.6rem 0 2rem; border-top: 1px solid var(--rule); columns: 1; }
+  .highlights li { padding: 0.5rem 0 0.5rem 1.4rem; border-bottom: 1px solid var(--rule); font-size: 1rem; position: relative; }
+  .highlights li::before { content: ''; position: absolute; left: 0.2rem; top: 1.08rem; width: 0.45rem; height: 0.45rem; background: var(--ember); }
   .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
   .actions.center { justify-content: center; }
-  .triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; min-height: min(86vh, 56rem); }
+  .triptych :global(.photo) { height: 100%; }
 
-  .still { min-height: min(86vh, 52rem); display: flex; align-items: flex-end; }
-  .still > :global(.photo) { position: absolute; inset: 0; z-index: -2; }
-  .still-body { width: 100%; padding-bottom: 4rem; padding-top: 10rem; }
-  .still h2 { font-size: clamp(2.2rem, 5vw, 4rem); max-width: 40rem; }
+  .nowhere { position: relative; min-height: min(92vh, 60rem); display: flex; align-items: flex-end; isolation: isolate; }
+  .nowhere > :global(.photo) { position: absolute; inset: 0; z-index: -1; }
+  .nowhere-in { width: 100%; padding-bottom: clamp(1.5rem, 4vw, 3.5rem); padding-top: 12rem; }
+  .nowhere-card { background: var(--forest); color: var(--paper); padding: clamp(1.6rem, 3vw, 2.6rem) clamp(1.6rem, 3vw, 2.8rem); max-width: 34rem; }
+  .nowhere-card h2 { color: var(--paper); font-size: clamp(2rem, 3.6vw, 3.2rem); }
+  .nowhere-card p { margin: 0; font-size: 1.08rem; color: #E9E4D6; }
+
+  .comforts { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: clamp(2rem, 5vw, 4.5rem); margin-top: 7rem; align-items: start; }
+  .comforts-head { position: sticky; top: 8rem; }
+  .motto { display: flex; align-items: center; gap: 0.8rem; color: var(--ember); margin-bottom: 1.2rem; }
+  .motto span { display: block; height: 1px; width: 3rem; background: currentColor; }
+  .mosaic { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: clamp(11rem, 17vw, 16rem); gap: 0.6rem; }
+  .mosaic figure { margin: 0; display: flex; flex-direction: column; }
+  .mosaic figure :global(.photo) { flex: 1; min-height: 0; }
+  .mosaic figure.big { grid-column: span 2; grid-row: span 2; }
+  .mosaic figcaption { font-size: 0.8rem; margin-top: 0.4rem; }
 
   .country { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 4rem; align-items: center; margin-top: 7rem; }
-
-  .life { margin-top: 7rem; }
-  .guestbook { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; margin-top: 1.2rem; }
-  .guestbook figcaption { font-size: 0.8rem; }
 
   .history { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 4rem; align-items: center; margin-top: 7rem; }
   .history .pair { display: grid; grid-template-columns: 1.6fr 0.75fr; gap: 0.8rem; align-items: end; }
@@ -154,21 +189,35 @@ const camp = [
 
   .hosts { margin-top: 7rem; padding: 5.5rem 0; }
   .hosts-in { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 4rem; }
-  .hosts p { font-size: 1.08rem; max-width: 38rem; }
+  .hosts :global(.hosts-emblem) { color: var(--khaki); margin-top: 1.5rem; }
+  .hosts p { font-size: 1.1rem; max-width: 38rem; }
   .sig { font-family: var(--display); font-style: italic; }
 
-  .closing { text-align: center; margin-top: 7rem; }
-  .closing h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); }
+  .words { margin-top: 6.5rem; }
+  .words-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); margin-top: 1.4rem; }
+  .words blockquote { margin: 0; padding-top: 1.2rem; border-top: 1.5px solid var(--ink); }
+  .words blockquote p { font-family: var(--display); font-style: italic; font-weight: 500; font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.65rem); line-height: 1.3; margin: 0 0 0.8rem; }
+  .words footer { font-size: 0.85rem; letter-spacing: 0.06em; color: var(--ink-soft); }
+  .words-src { margin-top: 1.6rem; }
+
+  .closing { text-align: center; margin-top: 6.5rem; }
+  .closing :global(.closing-sprig) { color: var(--forest); margin: 0 auto 1rem; display: block; }
+  .closing h2 { font-size: clamp(2.2rem, 4.4vw, 3.8rem); }
   .closing .lede { color: var(--ink-soft); }
 
   @media (max-width: 1000px) {
-    .intro, .country, .history, .hosts-in { grid-template-columns: 1fr; gap: 2.5rem; }
+    .intro, .country, .history, .hosts-in, .comforts { grid-template-columns: 1fr; gap: 2.5rem; }
+    .triptych { min-height: 0; height: 70vh; max-height: 40rem; }
+    .comforts-head { position: static; }
     .history .pair { grid-template-columns: 1.6fr 0.75fr; }
-    .guestbook { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .words-grid { grid-template-columns: 1fr; }
+    .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 11rem; }
+    .mosaic figure.big { grid-column: span 2; }
   }
   @media (max-width: 560px) {
-    .triptych { gap: 0.4rem; }
-    .guestbook { grid-template-columns: repeat(2, 1fr); }
-    .still { min-height: 34rem; }
+    .triptych { gap: 0.4rem; height: 60vh; }
+    .nowhere { min-height: 40rem; }
   }
 </style>
