@@ -1,6 +1,6 @@
 /* Guest guide: a phone-first field card. */
 
-body.guest { background: #e6dbc4; font-size: 1.05rem; }
+body.guest { background: #eeeae0; font-size: 1.05rem; }
 .app { max-width: 34rem; margin: 0 auto; min-height: 100vh; background: var(--paper); position: relative; padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); box-shadow: 0 0 0 1px var(--rule); }
 
 .gbar { position: sticky; top: 0; z-index: 10; border-bottom: 4px solid var(--oxblood); display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1rem; background: var(--forest); color: var(--paper); }
@@ -8,7 +8,7 @@ body.guest { background: #e6dbc4; font-size: 1.05rem; }
 .gbrand span { display: flex; flex-direction: column; gap: 0.15rem; font-family: var(--display); font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; line-height: 1.05; font-size: 1.05rem; }
 .gbrand small { font-family: var(--label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.7rem; color: var(--mustard); }
 .holler { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--mustard); color: var(--ink); text-decoration: none; font-family: var(--label); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.85rem; padding: 0.5rem 0.85rem; border-radius: 2px; }
-.holler:hover { background: #d4a338; color: var(--ink); }
+.holler:hover { background: #a8823d; color: var(--ink); }
 
 .tabs { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 34rem; z-index: 10; display: grid; grid-template-columns: repeat(5, 1fr); background: #f8f2e7; border-top: 1px solid var(--rule); padding: 0.4rem 0 calc(0.4rem + env(safe-area-inset-bottom)); }
 .tabs a { display: flex; flex-direction: column; align-items: center; gap: 0.15rem; color: var(--ink-soft); text-decoration: none; font-family: var(--label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.72rem; padding: 0.35rem 0; }
