@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../data/site';
+---
+<Base title="Your Hosts | Sherpa Camp on Holly Creek" description="The people behind Sherpa Camp, a single cabin on Holly Creek in the Cohutta Mountains, and their small publication on Southern Appalachian history, Doghobble.">
+  <section class="wrap hosts">
+    <div>
+      <p class="label">Your hosts</p>
+      <h1>We would be up here anyway.</h1>
+      <p class="lede">We came to these mountains for the creeks and stayed for everything else: the fog in the hemlocks, the gravel roads that go somewhere old, the way the light leaves the ridges in October. We fixed up this cabin so other people could have a few days of it too.</p>
+      <p>We also write about the place. <em>Doghobble</em> is our small publication on the natural and cultural history of the Southern Appalachians, and our <em>Field Guide to the Cohutta Mountains</em> sits on the cabin shelf. If you want to know where to walk, which road is open, or what you just saw in the creek, ask.</p>
+      <p class="tbd">[A few lines in your own words: who you are, how you found Holly Creek, and a photo of you if you want one]</p>
+      <p><a class="btn ghost" href={site.airbnb} rel="noopener">Book Your Stay</a></p>
+    </div>
+    <Photo name="mapwall" ratio="4 / 5" />
+  </section>
+</Base>
+<style>
+  .hosts { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: start; padding-top: 4rem; }
+  .hosts p { max-width: 38rem; }
+  @media (max-width: 860px) { .hosts { grid-template-columns: 1fr; } }
+</style>

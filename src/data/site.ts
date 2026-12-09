@@ -62,5 +62,13 @@ export const photos: Record<string, { src: string | null; alt: string; pos?: str
   stones: { src: '/photos/stones.webp', alt: 'A salamander on a leaf by the creek' },
   record: { src: '/photos/record.webp', alt: 'The record player under the Benton MacKaye Trail sign' },
   road: { src: '/photos/road.webp', alt: 'The gravel forest road on the way in' },
+  mist: { src: '/photos/mist.webp', alt: 'The roofed bridge over Holly Creek on a misty autumn morning', pos: '50% 62%' },
+  coffee: { src: '/photos/coffee.webp', alt: 'Mugs on the shelf above the coffee maker' },
+  books: { src: '/photos/books.webp', alt: 'A stack of field guides and books under a set of antlers' },
+  mapwall: { src: '/photos/mapwall.webp', alt: 'A national forest map framed on the cabin wall' },
+  trail: { src: '/photos/trail.webp', alt: 'A footpath through the woods by the cabin' },
+  porchRain: { src: '/photos/porchRain.webp', alt: 'The covered porch, looking out into the trees' },
+  stove: { src: '/photos/stove.webp', alt: 'The propane fireplace under the flag in the main room' },
+  creekFall: { src: '/photos/creekFall.webp', alt: 'Holly Creek in late autumn, leaves on the stones' },
   roadFall: { src: '/photos/roadFall.webp', alt: 'The gravel road in, in autumn', pos: '50% 70%' },
 };

@@ -1,156 +1,101 @@
-/* Sherpa Camp: Camp Americana palette.
-   Warm pine, forest green, faded navy, cream, tobacco, oxblood, mustard,
-   black iron, weathered paper. Mixing over matching. */
+/* Sherpa Camp: The American Backcountry Camp.
+   Warm canvas, deep evergreen, a little campfire ember. Photography does the rest. */
 
 :root {
-  /* Faded Flag: bone walls, ink, faded navy, brick, linen.
-     Quiet on purpose. The photographs carry the page. */
-  --paper: #f6f3ec;     /* bone */
-  --paper-2: #eeeae0;
-  --paper-3: #e2ddd0;
-  --ink: #1d2230;
-  --ink-soft: #565b67;
-  --forest: #2f3b57;    /* dark bands: faded navy, deep */
-  --forest-2: #3b4a6b;
-  --navy: #3b4a6b;      /* faded navy */
-  --oxblood: #9c3b2e;   /* brick */
-  --mustard: #a8823d;   /* old brass, used sparingly */
-  --tobacco: #9c3b2e;   /* labels on bone */
-  --pine: #3b4a6b;
+  --paper: #F4F0E6;     /* warm canvas */
+  --paper-2: #ECE6D8;
+  --paper-3: #E1D9C6;
+  --ink: #272923;       /* charcoal */
+  --ink-soft: #5B5C52;
+  --forest: #283D30;    /* deep evergreen */
+  --forest-2: #324A3B;
+  --navy: #283D30;
+  --oxblood: #AD5834;   /* campfire ember */
+  --ember: #AD5834;
+  --ember-ink: #8F4527; /* ember dark enough for small text on canvas */
+  --mustard: #B4A184;   /* weathered khaki */
+  --khaki: #B4A184;
+  --tobacco: #8F4527;
+  --pine: #283D30;
   --creek: #5f8aa6;
-  --iron: #1b1b1a;
-  --rule: #d9d4c7;      /* linen */
+  --rule: #D6CDB9;
 
-  --display: 'Libre Caslon Display', 'Big Caslon', Georgia, serif;
-  --body: 'Libre Caslon Text', Georgia, serif;
-  --label: 'Archivo Narrow', 'Arial Narrow', sans-serif;
+  --display: 'Besley', 'Clarendon', Georgia, serif;
+  --body: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
+  --label: 'Instrument Sans', 'Helvetica Neue', Arial, sans-serif;
 
-  --wrap: 72rem;
-  --measure: 38rem;
+  --wrap: 76rem;
+  --measure: 36rem;
   --radius: 0px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--body);
-  font-size: 1.05rem;
-  line-height: 1.7;
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.65; text-rendering: optimizeLegibility; }
 img { max-width: 100%; display: block; }
-a { color: var(--oxblood); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
-a:hover { color: var(--forest); }
-h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.12; margin: 0 0 0.5em; letter-spacing: 0; color: var(--ink); }
-h1 { font-size: clamp(2.3rem, 5.4vw, 4rem); line-height: 1.06; }
-h2 { font-size: clamp(1.8rem, 3.6vw, 2.7rem); line-height: 1.1; }
-h3 { font-family: var(--body); font-weight: 700; font-size: 1.2rem; letter-spacing: 0; }
-h4 { font-family: var(--body); font-weight: 700; }
+a { color: var(--ink); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { color: var(--ember-ink); }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 700; line-height: 1.08; margin: 0 0 0.5em; letter-spacing: -0.012em; color: var(--ink); }
+h1 { font-size: clamp(2.3rem, 4.8vw, 3.9rem); }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); }
+h3 { font-size: 1.3rem; font-weight: 600; letter-spacing: 0; }
+h4 { font-family: var(--body); font-weight: 600; }
 p { margin: 0 0 1em; }
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.25rem; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 1.5rem; }
 .measure { max-width: var(--measure); }
-.label {
-  font-family: var(--label);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  color: var(--tobacco);
-}
-.lede { font-size: 1.3rem; line-height: 1.5; color: var(--ink-soft); }
+.label { font-family: var(--label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.75rem; color: var(--ember-ink); }
+.lede { font-size: 1.2rem; line-height: 1.55; color: var(--ink); }
 .small { font-size: 0.9rem; color: var(--ink-soft); }
-.tbd { background: #f3d68c; color: var(--ink); padding: 0 0.2em; border-radius: 2px; font-family: var(--label); letter-spacing: 0.02em; }
+.tbd { background: #F1DDA8; color: var(--ink); padding: 0 0.25em; font-size: 0.92em; }
 
-/* Topographic contour texture */
-.topo {
-  background-color: var(--forest);
-  background-image: url('/icons/topo.svg');
-  background-size: 640px auto;
-  color: var(--paper);
-}
+/* Evergreen sections */
+.topo { background: var(--forest); color: var(--paper); }
 .topo h1, .topo h2, .topo h3 { color: var(--paper); }
-.topo .label { color: #e3cfa0; }
+.topo .label { color: var(--khaki); }
 .topo a { color: var(--paper); }
+.topo .small { color: #C9CDBF; }
 
-/* Routed-sign label: dark board, cream letters */
-.sign {
-  display: inline-block;
-  color: var(--oxblood);
-  font-family: var(--label);
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-size: 0.8rem;
-  padding: 0 0 0.35em;
-  border-bottom: 1px solid currentColor;
-}
-.sign.green, .sign.navy { color: var(--navy); }
+/* Small caps tag, used sparingly */
+.sign { display: inline-block; font-family: var(--label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.75rem; color: var(--ember-ink); }
+.sign.green, .sign.navy { color: var(--forest); }
 
-/* Buttons */
-.btn {
-  display: inline-flex; align-items: center; gap: 0.5em;
-  font-family: var(--label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
-  font-size: 0.9rem;
-  padding: 1em 1.6em;
-  border-radius: var(--radius);
-  background: var(--oxblood); color: #f8efdf; text-decoration: none;
-  border: 2px solid var(--oxblood);
-  transition: background 0.15s, color 0.15s;
-}
-.btn:hover { background: #82301f; border-color: #82301f; color: #fff; }
-.btn.gold { background: transparent; border: 1.5px solid currentColor; color: inherit; }
-.btn.gold:hover { background: var(--ink); color: var(--paper); }
-.topo .btn.gold:hover { background: var(--paper); color: var(--ink); }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
-.btn.ghost:hover { background: var(--ink); color: var(--paper); }
-.topo .btn.ghost { color: var(--paper); border-color: rgba(239,230,212,0.6); }
-.topo .btn.ghost:hover { background: var(--paper); color: var(--ink); }
+/* Buttons: square, outlined or evergreen. No pills, no shadows. */
+.btn { display: inline-flex; align-items: center; gap: 0.5em; font-family: var(--body); font-weight: 600; font-size: 0.98rem; letter-spacing: 0.01em; padding: 0.95em 1.5em; background: var(--forest); color: var(--paper); text-decoration: none; border: 1.5px solid var(--forest); transition: background 0.15s, color 0.15s; }
+.btn:hover { background: #1d2d23; border-color: #1d2d23; color: var(--paper); }
+.btn.ghost, .btn.gold { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.ghost:hover, .btn.gold:hover { background: var(--ink); color: var(--paper); }
+.topo .btn, .reel .btn { background: var(--paper); color: var(--forest); border-color: var(--paper); }
+.topo .btn.ghost, .reel .btn.ghost { background: transparent; color: var(--paper); border-color: rgba(244,240,230,0.75); }
+.topo .btn.ghost:hover, .reel .btn.ghost:hover { background: var(--paper); color: var(--ink); }
 
-/* Figures and photo placeholders */
+/* Photos */
 figure { margin: 0; }
-.photo { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--paper-3); }
+.photo { position: relative; overflow: hidden; background: var(--paper-3); }
 .photo img { width: 100%; height: 100%; object-fit: cover; }
-.photo.placeholder {
-  display: grid; place-items: center; text-align: center;
-  border: 2px dashed var(--rule);
-  background:
-    repeating-linear-gradient(135deg, transparent 0 14px, rgba(59,74,107,0.05) 14px 15px),
-    var(--paper-2);
-  color: var(--forest); font-family: var(--label); letter-spacing: 0.06em; text-transform: uppercase; font-size: 0.8rem;
-  padding: 1rem;
-}
-figcaption { font-size: 0.9rem; color: var(--ink-soft); margin-top: 0.6rem; }
-figcaption b { font-family: var(--label); letter-spacing: 0.1em; text-transform: uppercase; color: var(--tobacco); font-weight: 700; margin-right: 0.5em; }
+.photo.placeholder { display: grid; place-items: center; text-align: center; border: 1px dashed var(--rule); background: var(--paper-2); color: var(--ink-soft); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; padding: 1rem; }
+figcaption { font-size: 0.85rem; color: var(--ink-soft); margin-top: 0.6rem; }
+figcaption b { font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; font-size: 0.75rem; color: var(--ember-ink); margin-right: 0.5em; }
 
-/* Ledger: label/value rows like a field-station spec sheet */
-.ledger { border-top: 2px solid var(--ink); margin: 0; }
-.ledger div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
-.ledger dt { font-family: var(--label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; color: var(--tobacco); padding-top: 0.2em; }
+/* Ledger: label and value rows */
+.ledger { border-top: 1.5px solid var(--ink); margin: 0; }
+.ledger div { display: grid; grid-template-columns: 9rem 1fr; gap: 1rem; padding: 0.7rem 0; border-bottom: 1px solid var(--rule); }
+.ledger dt { font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; font-size: 0.75rem; color: var(--ink-soft); padding-top: 0.25em; }
 .ledger dd { margin: 0; }
+.topo .ledger { border-top-color: var(--paper); }
+.topo .ledger div { border-bottom-color: rgba(244,240,230,0.18); }
+.topo .ledger dt { color: var(--khaki); }
 
 hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
+.stripe { display: none; }
 
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
-}
-
-/* The point-blanket stripe: four bands that close a hero, a reel or the page. */
-.stripe { display: block; height: 7px; background: repeating-linear-gradient(90deg, var(--navy) 0 2px, transparent 2px 9px); opacity: 0.55; }
-.stripe.thin { height: 5px; }
-
-/* Full-bleed reel: a looping clip or still with type set over it. */
+/* Full-width photograph with type over it */
 .reel { position: relative; overflow: hidden; background: var(--forest); color: var(--paper); isolation: isolate; }
-.reel > video, .reel > img, .reel > .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; z-index: -2; }
-.reel > .photo.placeholder { border: 0; background: #c9c4b6; color: #3b4a6b; place-items: end; padding: 1.5rem; }
-.reel::after { content: ''; position: absolute; inset: 0; z-index: -1; background:
-  linear-gradient(90deg, rgba(16,18,24,0.78) 0%, rgba(16,18,24,0.5) 45%, rgba(16,18,24,0.08) 80%),
-  linear-gradient(180deg, rgba(16,18,24,0.3) 0%, rgba(16,18,24,0) 25%, rgba(16,18,24,0) 55%, rgba(16,18,24,0.6) 100%); }
-@media (max-width: 760px) { .reel::after { background: linear-gradient(180deg, rgba(16,18,24,0.35) 0%, rgba(16,18,24,0.62) 35%, rgba(16,18,24,0.78) 100%); } }
-.reel h1, .reel h2 { color: var(--paper); text-shadow: 0 2px 18px rgba(0,0,0,0.35); }
-.reel .label { color: #f1e3c0; }
+.reel > video, .reel > img, .reel > .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.reel > .photo.placeholder { border: 0; }
+.reel::after { content: ''; position: absolute; inset: 0; z-index: -1; background: rgba(20,24,20,0.28); }
+.reel h1, .reel h2 { color: var(--paper); text-shadow: 0 1px 24px rgba(0,0,0,0.35); }
+.reel .label { color: var(--paper); }
 .reel a:not(.btn) { color: var(--paper); }
-.reel-lede { max-width: 40rem; font-size: 1.15rem; color: var(--paper); text-shadow: 0 1px 10px rgba(0,0,0,0.4); margin: 0; }
+.reel-lede { max-width: 38rem; font-size: 1.15rem; color: var(--paper); text-shadow: 0 1px 12px rgba(0,0,0,0.45); margin: 0; }
+
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }

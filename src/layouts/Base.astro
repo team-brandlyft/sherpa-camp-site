@@ -1,15 +1,16 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
+import Wordmark from '../components/Wordmark.astro';
 interface Props { title: string; description: string; image?: string }
 const { title, description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const path = Astro.url.pathname;
 const nav = [
   { href: '/the-cabin/', label: 'The Cabin' },
-  { href: '/the-country/', label: 'The Country' },
+  { href: '/the-country/', label: 'Explore the Country' },
   { href: '/field-notes/', label: 'Field Notes' },
-  { href: '/before-you-come/', label: 'Before You Book' },
+  { href: '/your-hosts/', label: 'Your Hosts' },
 ];
 const ld = {
   '@context': 'https://schema.org',
@@ -35,80 +36,90 @@ const ld = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta name="theme-color" content="#f6f3ec" />
+    <meta name="theme-color" content="#F4F0E6" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Archivo+Narrow:wght@500;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Besley:ital,wght@0,600;0,700;0,800;1,500&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>
   <body>
     <header class="masthead">
       <div class="wrap bar">
-        <a class="brand" href="/">
-          <img src="/logo-sign.svg" alt="Sherpa Camp, Ellijay" width="122" height="66" />
-        </a>
+        <a class="brand" href="/" aria-label="Sherpa Camp home"><Wordmark width={200} /></a>
         <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="Menu" />
         <label for="navtoggle" class="navbtn" aria-hidden="true"><span></span><span></span></label>
         <nav aria-label="Main">
           {nav.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
-          <a class="btn" href={site.airbnb} rel="noopener">Check dates</a>
+          <a class="book" href={site.airbnb} rel="noopener">Book Your Stay</a>
         </nav>
       </div>
     </header>
     <main><slot /></main>
-    <span class="stripe" aria-hidden="true" style="margin-top:6rem"></span>
-    <footer class="topo footer">
+    <footer class="footer">
       <div class="wrap">
-        <div class="cta">
-          <p class="label">Come along</p>
-          <h2>Stay a few days, learn the road, and leave enough daylight to cross the bridge before dark.</h2>
-          <a class="btn ghost" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
-          <p class="small" style="color:#c8d0de;margin-top:1rem">Availability, pricing, reviews and reservations are handled through Airbnb for now.</p>
+        <div class="cover">
+          <div class="mark">
+            <Wordmark width={260} />
+            <svg class="sprig" viewBox="0 0 120 60" width="120" height="60" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 52 C 40 40, 80 26, 114 8"/>{[0,1,2,3,4,5,6,7].map((i) => { const x = 18 + i * 12; const y = 48 - i * 5.4; return <><path d={`M${x} ${y} l -3 -9`} /><path d={`M${x} ${y} l 7 5`} /></>; })}</g></svg>
+          </div>
+          <p class="addr">
+            {site.address.street}<br />
+            Holly Creek, Murray County, Georgia<br />
+            In the Chattahoochee National Forest, near Ellijay
+          </p>
         </div>
         <div class="foot">
           <div>
-            <img src="/logo-sign.svg" alt="Sherpa Camp, Ellijay" width="150" height="81" style="margin-bottom:1rem" /><br />
-            {site.address.street}<br />
-            Holly Creek, Murray County, Georgia
+            <p class="label">The place</p>
+            <a href="/the-cabin/">The Cabin</a>
+            <a href="/the-country/">Explore the Country</a>
+            <a href="/field-notes/">Field Notes</a>
+            <a href="/your-hosts/">Your Hosts</a>
           </div>
           <div>
-            <a href="/the-country/">The Country</a><br />
-            <a href="/the-cabin/">The Cabin</a><br />
-            <a href="/field-notes/">Field Notes</a><br />
-            <a href="/field-guide/">Creek Kids’ Field Guide</a><br />
-            <a href="/before-you-come/">Before You Book</a>
+            <p class="label">Before you come</p>
+            <a href="/before-you-come/">Directions, road and policies</a>
+            <a href="/field-guide/">Creek Kids’ Field Guide</a>
+            <a href={site.airbnb} rel="noopener">Book on Airbnb</a>
           </div>
           <div>
-            <a href={site.instagram} rel="noopener">{site.instagramHandle}</a><br />
-            <a href={site.airbnb} rel="noopener">Airbnb</a>
+            <p class="label">Write us</p>
+            <span class="tbd">[contact email]</span>
+            <a href={site.instagram} rel="noopener">Instagram {site.instagramHandle}</a>
           </div>
         </div>
+        <p class="colophon small">Sherpa Camp is one cabin on Holly Creek, kept by people who would be up here anyway.</p>
       </div>
     </footer>
   </body>
 </html>
 
 <style>
-  .masthead { position: sticky; top: 0; z-index: 20; background: rgba(246,243,236,0.96); backdrop-filter: blur(6px); color: var(--ink); border-bottom: 1px solid var(--rule); }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.75rem; padding-top: 0.35rem; padding-bottom: 0.35rem; }
-  .brand { display: flex; align-items: center; gap: 0.75rem; color: var(--ink); text-decoration: none; }
-  .brand img { display: block; }
-  nav { display: flex; align-items: center; gap: 1.9rem; }
-  nav a:not(.btn) { font-family: var(--label); font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.82rem; color: var(--ink); text-decoration: none; padding: 0.3rem 0; border-bottom: 1px solid transparent; }
-  nav a:not(.btn):hover { color: var(--oxblood); }
-  nav a[aria-current='page'] { border-bottom-color: var(--oxblood); }
-  nav .btn { padding: 0.75em 1.2em; }
+  .masthead { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 5rem; }
+  .brand { color: var(--ink); display: block; line-height: 0; }
+  nav { display: flex; align-items: center; gap: 1.8rem; }
+  nav a { font-size: 0.95rem; font-weight: 500; color: var(--ink); text-decoration: none; padding: 0.3rem 0; border-bottom: 1px solid transparent; }
+  nav a:hover { color: var(--ember-ink); }
+  nav a[aria-current='page'] { border-bottom-color: var(--ink); }
+  nav a.book { border: 1.5px solid var(--ink); padding: 0.55rem 1rem; font-weight: 600; }
+  nav a.book:hover { background: var(--forest); border-color: var(--forest); color: var(--paper); }
   .navtoggle, .navbtn { display: none; }
-  @media (max-width: 900px) {
+  @media (max-width: 980px) {
     .navbtn { display: flex; flex-direction: column; gap: 6px; cursor: pointer; padding: 0.6rem; }
     .navbtn span { width: 24px; height: 2px; background: var(--ink); }
-    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1.25rem; background: var(--paper); border-bottom: 1px solid var(--rule); }
+    nav { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 0.9rem; padding: 1.25rem 1.5rem 1.5rem; background: var(--paper); border-bottom: 1px solid var(--rule); }
     .navtoggle:checked ~ nav { display: flex; }
   }
-  .footer { padding: 5rem 0 2.5rem; }
-  .cta { max-width: 46rem; }
-  .cta h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1.15; }
-  .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 2rem; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid rgba(246,243,236,0.2); font-size: 0.95rem; color: #c8d0de; }
-  .foot a { color: #f6f3ec; text-decoration: none; }
-  .foot a:hover { color: #e3cfa0; }
+  .footer { margin-top: 7rem; border-top: 1.5px solid var(--ink); padding: 3.5rem 0 3rem; }
+  .cover { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; padding-bottom: 2.5rem; border-bottom: 1px solid var(--rule); }
+  .mark { display: flex; align-items: flex-end; gap: 1.25rem; color: var(--ink); }
+  .sprig { color: var(--forest); }
+  .addr { margin: 0; font-size: 0.95rem; color: var(--ink-soft); text-align: right; }
+  .foot { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2rem; padding-top: 2.5rem; }
+  .foot > div { display: flex; flex-direction: column; gap: 0.45rem; align-items: flex-start; }
+  .foot .label { margin: 0 0 0.3rem; color: var(--ink-soft); }
+  .foot a { text-decoration: none; }
+  .colophon { margin-top: 3rem; font-style: italic; }
+  @media (max-width: 700px) { .addr { text-align: left; } .sprig { display: none; } }
 </style>
