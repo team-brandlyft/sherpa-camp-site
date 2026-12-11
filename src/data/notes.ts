@@ -56,7 +56,7 @@ export const notes: Note[] = [
     minutes: 3,
     photo: 'tulipPlate',
     section: 'Local recreation',
-    drive: 'About 4.6 miles and 15 minutes from the cabin on forest roads, by Gates Chapel Road and Bear Creek Road (Forest Service Road 241).',
+    drive: 'About 4.6 miles and 15 to 20 minutes from the cabin on forest roads, by Gates Chapel Road and Bear Creek Road (Forest Service Road 241).',
     access: { checked: '2026-12-11', lines: [
       'Open year round, with no closures posted on the Forest Service trail page (last updated June 16, 2025).',
       'Rated moderate by the Forest Service, for stream fords, narrow tread and a few steep sections.',
@@ -164,7 +164,7 @@ export const notes: Note[] = [
     minutes: 4,
     photo: 'country',
     section: 'Local recreation',
-    drive: 'Mulberry Gap is about 5 minutes from the cabin. The Bear Creek trailhead is about 15.',
+    drive: 'Mulberry Gap is about 5 minutes from the cabin. The Bear Creek trailhead is 15 to 20.',
     access: { checked: '2026-12-11', lines: [
       'Forest Service Road 18 (Muskrat Creek) is closed past the Windy Gap Trailhead because of a roadslide, per Georgia DNR on December 1, 2026.',
       'Georgia DNR closed Old CCC Camp Road (Forest Service Road 18) to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek. The paving is finished and the road is open, by our own note from the cabin on December 11, 2026.',

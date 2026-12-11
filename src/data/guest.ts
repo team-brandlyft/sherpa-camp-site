@@ -21,7 +21,7 @@ export const picks: { title: string; intro: string; items: Pick[] }[] = [
       { name: 'Barnes Creek Falls', kind: 'Waterfall', blurb: 'The easy one. Short access, small legs welcome, and a good first outing on arrival day.', drive: 'About 5 min', maps: m('Barnes Creek Falls, Chatsworth, GA'), goodFor: 'Kids' },
       { name: 'Holly Creek picnic area', kind: 'Swimming hole', blurb: 'A bigger pool downstream that kids can manage. Busy with families on summer weekends, quiet the rest of the year.', drive: 'About 15 min', maps: m('Holly Creek picnic area, Chatsworth, GA'), goodFor: 'Kids' },
       { name: 'Bear Creek Overlook', kind: 'Overlook', blurb: 'The long view down the valley, best in October and on clear winter mornings.', drive: 'About 8 min', maps: m('Bear Creek Overlook, Ellijay, GA') },
-      { name: 'Bear Creek Trail and the Gennett Poplar', kind: 'Trail', blurb: 'A tulip poplar roughly twenty feet around, left standing when the loggers took everything else. Hike it or ride the loop.', drive: 'About 15 min', maps: m('Bear Creek Trailhead, Ellijay, GA') },
+      { name: 'Bear Creek Trail and the Gennett Poplar', kind: 'Trail', blurb: 'A tulip poplar roughly twenty feet around, left standing when the loggers took everything else. Hike it or ride the loop.', drive: '15 to 20 min', maps: m('Bear Creek Trailhead, Ellijay, GA') },
       { name: 'Mulberry Gap', kind: 'Provisions', blurb: 'Firewood, drinks and snacks at the little store, which closes around 5 PM. Homemade breakfast and dinner if you call ahead: 770.769.5514.', drive: 'About 5 min', maps: m('Mulberry Gap, Ellijay, GA') },
     ],
   },
