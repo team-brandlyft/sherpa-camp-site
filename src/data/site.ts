@@ -64,6 +64,8 @@ export const photos: Record<string, { src: string | null; alt: string; pos?: str
   falls: { src: '/photos/barnesFalls.webp', alt: 'Barnes Creek Falls in fog, the boardwalk above the cascades' },
   hollyAngler: { src: '/photos/hollyAngler.webp', alt: 'Fishing Holly Creek above the cabin' },
   hollyGorge: { src: '/photos/hollyGorge.webp', alt: 'Holly Creek Gorge, downstream of the cabin, under rhododendron' },
+  tulipPlate: { src: '/plates/tulip-tree-1819.webp', alt: 'Tulip tree, the species of the Gennett Poplar: flower, leaves and seed cone. Plate by Pierre-Joseph Redouté, 1801–1819', pos: '50% 35%' },
+  cohuttaFalls1974: { src: '/archive/cohutta-falls-1974.webp', alt: 'An unnamed waterfall in the Cohutta management area, 1974. Joe Cullens, Georgia Department of Natural Resources' },
   shadowFalls: { src: '/photos/shadowFalls.webp', alt: 'Shadow Falls on the South Fork of the Jacks River' },
   stones: { src: '/photos/stones.webp', alt: 'A salamander on a leaf by the creek' },
   record: { src: '/photos/record.webp', alt: 'The record player under the Benton MacKaye Trail sign' },
