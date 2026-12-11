@@ -19,6 +19,7 @@ export const mplaces: Record<string, MPlace> = {
   mulberry: { drive: 'About 5 minutes', about: 'Mountain bike basecamp with breakfast and a small store with short hours.', name: 'Mulberry Gap', note: 'About 5 minutes', at: [601.7, 1298.8], kind: 'stop' },
   conasauga: { drive: 'About 9 miles, 35 minutes', about: 'The highest lake in Georgia, at over 3,150 feet, with a swimming area and a flat loop around the shore. The road closes December 29 to March 1.', name: 'Lake Conasauga', note: 'Highest lake in Georgia', at: [389.2, 879.3], kind: 'water', dx: 22, dy: -14 },
   grassy: { about: 'The trail to the old fire lookout is open. The tower itself is closed.', name: 'Grassy Mountain', note: 'Trail open, tower closed', at: [277.6, 867.2], kind: 'trail', dx: -4, dy: -40, anchor: 'middle' },
+  overlook: { drive: 'About 8 minutes', about: 'The long view down the valley. Sunset and stars on a clear night, and best in October.', name: 'Bear Creek Overlook', note: 'Sunset and stars', at: [750.6, 1117.5], kind: 'trail', dx: 70, dy: 40, anchor: 'middle' },
   jacks: { about: 'Deep in the Cohutta Wilderness. A long day on foot with river crossings.', name: 'Jacks River Falls', note: 'A long day on foot', at: [821.2, 122.0], kind: 'falls', dx: -20, anchor: 'end' },
 };
 // Each section's crop [x, y, w, h] and the places it shows.
@@ -26,6 +27,6 @@ export const mviews: Record<string, { box: [number, number, number, number]; pla
   wilderness: { box: [130, 60, 870, 1190], places: ['jacks', 'conasauga', 'grassy'], wild: true },
   waters: { box: [150, 1000, 840, 400], places: ['picnic', 'barnes', 'mulberry'] },
   waterfalls: { box: [150, 1000, 840, 400], places: ['barnes', 'emery'] },
-  hiking: { box: [150, 790, 760, 470], places: ['bear', 'grassy', 'conasauga'] },
+  hiking: { box: [150, 790, 840, 490], places: ['bear', 'overlook', 'grassy', 'conasauga'] },
   conasauga: { box: [150, 790, 760, 470], places: ['conasauga', 'grassy'], label: 'lake' },
 };
