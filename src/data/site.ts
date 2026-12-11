@@ -93,5 +93,11 @@ export const photos: Record<string, { src: string | null; alt: string; pos?: str
   mapHall: { src: '/photos/mapHall.webp', alt: 'A large national forest map framed in the hallway' },
   bath: { src: '/photos/bath.webp', alt: 'The bathroom: a pressed fern framed by the sink, dark towels on the shelves, and the tub behind the curtain' },
   campSign: { src: '/photos/campSign.webp', alt: 'The Sherpa Camp sign at the driveway, with ferns and flowers below it' },
+  snowFire: { src: '/photos/snowFire.webp', alt: 'Snow on the fire ring and Adirondack chairs, the cabin and the roofed bridge in the falling snow' },
+  snowChairs: { src: '/photos/snowChairs.webp', alt: 'Two snow-covered Adirondack chairs by the fire ring, the cabin beyond' },
+  creekCascade: { src: '/photos/creekCascade.webp', alt: 'Holly Creek spilling over a ledge into a clear pool, autumn leaves on the stones' },
+  creekAutumn: { src: '/photos/creekAutumn.webp', alt: 'Holly Creek in late autumn, running shallow over leaves and stones' },
+  deckAutumn: { src: '/photos/deckAutumn.webp', alt: 'The deck and stairs above Holly Creek in low autumn light' },
+  creekLeaves: { src: '/photos/creekLeaves.webp', alt: 'Holly Creek under rhododendron, fallen leaves in the shallows' },
   greenWoods: { src: '/photos/greenWoods.webp', alt: 'A path through green summer woods toward the cabin' },
 };
