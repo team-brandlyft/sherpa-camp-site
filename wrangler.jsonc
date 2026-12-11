@@ -22,13 +22,19 @@
   //   KEY_LOCATION    where the key is (one or two sentences)
   //   CONCIERGE_PHONE text line for guests, e.g. 706-555-0100
   //
+  // Keep the workers.dev preview address on even once custom domains are
+  // attached (with "routes" present wrangler turns it off by default).
+  "workers_dev": true,
   // Custom domains. Javi approved the cutover from the old Lovable site on
   // 2026-12-11 ("please connect the SherpaCampEllijay.com domain to this new site").
-  "routes": [
-    { "pattern": "sherpacampellijay.com", "custom_domain": true },
-    { "pattern": "www.sherpacampellijay.com", "custom_domain": true },
-    { "pattern": "guest.sherpacampellijay.com", "custom_domain": true }
-  ],
+  // The first try failed: the domain's DNS is still at GoDaddy, and a custom
+  // domain needs the zone active in this Cloudflare account. Uncomment once
+  // Cloudflare shows sherpacampellijay.com as Active.
+  // "routes": [
+  //   { "pattern": "sherpacampellijay.com", "custom_domain": true },
+  //   { "pattern": "www.sherpacampellijay.com", "custom_domain": true },
+  //   { "pattern": "guest.sherpacampellijay.com", "custom_domain": true }
+  // ],
   // No id on purpose: wrangler creates the namespace on first deploy.
   "kv_namespaces": [{ "binding": "CLICKS" }],
   "observability": { "enabled": true }
