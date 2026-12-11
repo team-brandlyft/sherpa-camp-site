@@ -8,8 +8,8 @@
 1600
 ],
 "/photos/binoculars.webp": [
-1050,
-1400
+1200,
+1600
 ],
 "/photos/books.webp": [
 1050,
@@ -28,8 +28,8 @@
 1600
 ],
 "/photos/coffee.webp": [
-1050,
-1400
+1200,
+1600
 ],
 "/photos/conasauga.webp": [
 1200,
@@ -68,8 +68,8 @@
 1600
 ],
 "/photos/fireRing.webp": [
-1050,
-1400
+1200,
+1600
 ],
 "/photos/foggyCabin.webp": [
 1800,
@@ -160,8 +160,8 @@
 2400
 ],
 "/photos/shelf.webp": [
-1050,
-1400
+1200,
+1600
 ],
 "/photos/smores.webp": [
 1200,
@@ -242,5 +242,13 @@
 "/photos/shadowFalls.webp": [
 1200,
 1595
+],
+"/photos/loftView.webp": [
+1200,
+1600
+],
+"/photos/deckShed.webp": [
+1200,
+1600
 ]
 }
