@@ -113,7 +113,14 @@ export default {
         return guest(request, env, url, url.pathname.replace(/^\/guest/, '') || '/', '/guest');
       }
 
-      return env.ASSETS.fetch(request);
+      const res = await env.ASSETS.fetch(request);
+      // Preview addresses must never be indexed as a duplicate of the real site.
+      if (host.endsWith('.workers.dev')) {
+        const out = new Response(res.body, res);
+        out.headers.set('x-robots-tag', 'noindex');
+        return out;
+      }
+      return res;
     }
 
     // Guest host.

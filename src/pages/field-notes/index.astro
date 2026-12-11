@@ -43,7 +43,7 @@ const peek = archive.slice(0, 4);
     <h2 class="sec">From the Archives</h2>
     <a class="arch" href="/field-notes/from-the-archives/">
       <div class="arch-grid">
-        {peek.map((a) => <img src={a.src} alt="" width={a.w} height={a.h} loading="lazy" />)}
+        {peek.map((a) => <img src={a.src} alt={a.title} width={a.w} height={a.h} loading="lazy" />)}
       </div>
       <div>
         <h3>The Cohuttas in the public record, 1911 to 1981.</h3>

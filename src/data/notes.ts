@@ -5,6 +5,8 @@
 export interface Note {
   slug: string;
   title: string;
+  /** Shorter title for the browser tab and search results. */
+  seoTitle?: string;
   kicker: string;
   description: string;
   date?: string;
@@ -33,7 +35,7 @@ export const notes: Note[] = [
     drive: 'About 5 minutes by car from the cabin.',
     access: { checked: '2026-12-11', lines: [
       'A roadside waterfall with a picnic table and a short, easy approach.',
-      'Georgia DNR posted that Old CCC Camp Road (Forest Service Road 18) would close to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek, with work running through November. Ask us what the road is doing before you come.',
+      'Georgia DNR closed Old CCC Camp Road (Forest Service Road 18) to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek. The paving is finished and the road is open, by our own note from the cabin on December 11, 2026.',
     ], sources: [{ label: 'Georgia DNR, Cohutta WMA', url: 'https://georgiawildlife.com/cohutta-wma' }] },
     body: [
       'Barnes Creek Falls is the first place we send families. It is about five minutes down the road from the cabin by car, it drops roughly fifteen feet, and you can see it without lacing a boot. There is a picnic table. That is most of what you need to know.',
@@ -56,7 +58,7 @@ export const notes: Note[] = [
     access: { checked: '2026-12-11', lines: [
       'Holly Creek runs past the cabin all year. It rises fast after hard rain.',
       'Georgia DNR lists intermittent closures at the Emery Creek Trailhead from September 8 through the end of December 2026.',
-      'Georgia DNR posted that Old CCC Camp Road (Forest Service Road 18) would close to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek, with work running through November. Ask us what the road is doing before you come.',
+      'Georgia DNR closed Old CCC Camp Road (Forest Service Road 18) to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek. The paving is finished and the road is open, by our own note from the cabin on December 11, 2026.',
     ], sources: [{ label: 'Georgia DNR, Cohutta WMA', url: 'https://georgiawildlife.com/cohutta-wma' }] },
     trail: { label: 'Holly Creek watershed', url: 'https://cohuttawildernesstrails.com/watershed/holly-creek' },
     body: [
@@ -100,6 +102,7 @@ export const notes: Note[] = [
   {
     slug: 'riding-from-camp',
     title: 'Riding from Camp: Bear Creek, the Pinhoti, and the Case for a Real Basecamp',
+    seoTitle: 'Riding Bear Creek and the Pinhoti from Camp',
     kicker: 'Mountain biking',
     description:
       'A mountain biker’s weekend from Sherpa Camp: the Bear Creek loop, the Gennett Poplar, Pinhoti singletrack near Mulberry Gap, and a warm cabin waiting at the end of it.',
@@ -110,7 +113,7 @@ export const notes: Note[] = [
     drive: 'Mulberry Gap is about 5 minutes from the cabin. The Bear Creek trailhead is about 15.',
     access: { checked: '2026-12-11', lines: [
       'Forest Service Road 18 (Muskrat Creek) is closed past the Windy Gap Trailhead because of a roadslide, per Georgia DNR on December 1, 2026.',
-      'Georgia DNR posted that Old CCC Camp Road (Forest Service Road 18) would close to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek, with work running through November. Ask us what the road is doing before you come.',
+      'Georgia DNR closed Old CCC Camp Road (Forest Service Road 18) to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek. The paving is finished and the road is open, by our own note from the cabin on December 11, 2026.',
       'Bikes go under the deck or on the porch at the cabin. Never inside.',
     ], sources: [{ label: 'Georgia DNR, Cohutta WMA', url: 'https://georgiawildlife.com/cohutta-wma' }] },
     trail: { label: 'Bear Creek Trail', url: 'https://cohuttawildernesstrails.com/trails/bear-creek-trail' },
@@ -138,7 +141,7 @@ export const notes: Note[] = [
     access: { checked: '2026-12-11', lines: [
       'Holly Creek runs past the cabin all year. Everything caught at Sherpa Camp goes back in the creek.',
       'Georgia requires a fishing license and a trout license for anyone 16 and older. Check current rules before you cast.',
-      'Georgia DNR posted that Old CCC Camp Road (Forest Service Road 18) would close to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek, with work running through November. Ask us what the road is doing before you come.',
+      'Georgia DNR closed Old CCC Camp Road (Forest Service Road 18) to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek. The paving is finished and the road is open, by our own note from the cabin on December 11, 2026.',
     ], sources: [{ label: 'Georgia DNR, Cohutta WMA', url: 'https://georgiawildlife.com/cohutta-wma' }] },
     trail: { label: 'Holly Creek watershed', url: 'https://cohuttawildernesstrails.com/watershed/holly-creek' },
     body: [

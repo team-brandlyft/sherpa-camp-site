@@ -20,7 +20,7 @@ const ld = {
 const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const dateLabel = note.date ? new Date(note.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : null;
 ---
-<Base title={`${note.title} | Sherpa Camp Field Notes`} description={note.description}>
+<Base title={`${note.seoTitle ?? note.title} | Sherpa Camp`} description={note.description}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <article class="wrap">
     <a class="back" href="/field-notes/">← All field notes</a>

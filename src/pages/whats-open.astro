@@ -14,7 +14,7 @@ type Row = { place: string; status: 'Open' | 'Closed' | 'Check first'; what: str
 const rows: Row[] = [
   { place: 'Holly Creek at Sherpa Camp', status: 'Open', what: 'The creek runs past the cabin all year. It rises fast after hard rain.', note: 'Ours' },
   { place: 'Barnes Creek Falls', status: 'Open', what: 'Roadside waterfall with a picnic table, about 5 minutes by car from the cabin.', note: 'Ours' },
-  { place: 'Old CCC Camp Road (Forest Service Road 18) along Holly Creek', status: 'Check first', what: 'Closed to through traffic from September 8, 2026 while crews paved the stretch beside the creek, with work running through November. Ask us what the road is doing before you come.', src: DNR, posted: 'Posted July 22, 2026' },
+  { place: 'Old CCC Camp Road (Forest Service Road 18) along Holly Creek', status: 'Open', what: 'The paving beside the creek is finished and the road is open. Georgia DNR had closed it to through traffic from September 8, 2026 for the work.', note: 'Ours' },
   { place: 'Emery Creek Trailhead', status: 'Check first', what: 'Intermittent closures from September 8 through the end of December 2026.', src: DNR, posted: 'Posted July 22, 2026' },
   { place: 'Forest Service Road 18 past Windy Gap Trailhead', status: 'Closed', what: 'Closed past the Windy Gap Trailhead because of a roadslide.', src: DNR, posted: 'Posted December 1, 2026' },
   { place: 'Lake Conasauga Recreation Area', status: 'Closed', what: 'Closed for winter. The season runs mid-April, possibly later because of water leaks, through October 31.', src: USFS, posted: 'Updated October 8, 2026' },
@@ -30,7 +30,7 @@ const ld = {
   publisher: { '@type': 'Organization', name: site.fullName },
 };
 ---
-<Base title="What’s Open in the Western Cohuttas | Roads, Trails and Lake Conasauga" description={`Road, trail and campground status around Holly Creek, Lake Conasauga and the Cohutta Wilderness, gathered in one place from the Forest Service and Georgia DNR. Checked ${fmt(checked)}.`}>
+<Base title="What’s Open in the Cohuttas | Roads, Trails, Lake Conasauga" description={`Road, trail and campground status around Holly Creek, Lake Conasauga and the Cohutta Wilderness, gathered in one place from the Forest Service and Georgia DNR. Checked ${fmt(checked)}.`}>
   <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <section class="wrap open">
     <p class="label">Access notes · Checked {fmt(checked)}</p>
