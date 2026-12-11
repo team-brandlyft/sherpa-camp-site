@@ -47,9 +47,7 @@ const words = [reviews.sleep, reviews.porch, reviews.muddy];
       </div>
     </div>
     <div class="triptych">
-      <Photo name="kidsCreek" ratio="auto" eager sizes="(max-width: 1000px) 33vw, 18vw" />
-      <Photo name="bridge" ratio="auto" eager sizes="(max-width: 1000px) 33vw, 18vw" />
-      <Photo name="porch" ratio="auto" eager sizes="(max-width: 1000px) 33vw, 18vw" />
+      <Photo name="heroHome" ratio="auto" eager sizes="(max-width: 1000px) 100vw, 45vw" />
     </div>
   </section>
 
@@ -175,7 +173,7 @@ const words = [reviews.sleep, reviews.porch, reviews.muddy];
   .actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
   .kids-link { margin: -0.6rem 0 1.4rem; }
   .actions.center { justify-content: center; }
-  .triptych { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; min-height: min(86vh, 56rem); }
+  .triptych { display: grid; min-height: min(86vh, 56rem); }
   .triptych :global(.photo) { height: 100%; }
 
   .nowhere { position: relative; min-height: min(92vh, 60rem); display: flex; align-items: flex-end; isolation: isolate; }
@@ -233,8 +231,7 @@ const words = [reviews.sleep, reviews.porch, reviews.muddy];
     .history .pair { grid-template-columns: 1.6fr 0.75fr; }
   }
   @media (max-width: 760px) {
-    .triptych { grid-template-columns: 1fr; height: 62vh; }
-    .triptych > :global(.photo:not(:nth-child(2))) { display: none; }
+    .triptych { height: 62vh; }
     .words-grid { grid-template-columns: 1fr; }
     .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 11rem; }
     .mosaic figure.big { grid-column: span 2; }

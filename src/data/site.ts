@@ -41,6 +41,7 @@ export const reels: Record<string, { src: string | null; poster: string | null; 
 // Photos live in /public/photos. Drop a file in with this name and it
 // replaces the placeholder. Until then the page shows a labeled frame.
 export const photos: Record<string, { src: string | null; alt: string; pos?: string }> = {
+  heroHome: { src: '/photos/heroHome.webp', alt: 'The cabin from across Holly Creek', pos: '50% 50%' },
   hero: { src: '/photos/hero.webp', alt: 'The cabin from across Holly Creek', pos: '50% 40%' },
   mainRoom: { src: '/photos/mainRoom.webp', alt: 'The main room: green sofa, leather chairs, the flag and the stove', pos: '50% 60%' },
   kitchen: { src: '/photos/kitchen.webp', alt: 'The kitchen, with butcher-block counters and a gas range' },
