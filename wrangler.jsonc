@@ -27,14 +27,13 @@
   "workers_dev": true,
   // Custom domains. Javi approved the cutover from the old Lovable site on
   // 2026-12-11 ("please connect the SherpaCampEllijay.com domain to this new site").
-  // The first try failed: the domain's DNS is still at GoDaddy, and a custom
-  // domain needs the zone active in this Cloudflare account. Uncomment once
-  // Cloudflare shows sherpacampellijay.com as Active.
-  // "routes": [
-  //   { "pattern": "sherpacampellijay.com", "custom_domain": true },
-  //   { "pattern": "www.sherpacampellijay.com", "custom_domain": true },
-  //   { "pattern": "guest.sherpacampellijay.com", "custom_domain": true }
-  // ],
+  // A custom domain needs the zone active in this Cloudflare account. Javi
+  // moved the domain to Cloudflare the same day.
+  "routes": [
+    { "pattern": "sherpacampellijay.com", "custom_domain": true },
+    { "pattern": "www.sherpacampellijay.com", "custom_domain": true },
+    { "pattern": "guest.sherpacampellijay.com", "custom_domain": true }
+  ],
   // No id on purpose: wrangler creates the namespace on first deploy.
   "kv_namespaces": [{ "binding": "CLICKS" }],
   "observability": { "enabled": true }
