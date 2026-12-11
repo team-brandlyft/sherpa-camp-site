@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import CountryMap from '../components/CountryMap.astro';
+import AreaMap from '../components/AreaMap.astro';
+import { mviews } from '../data/areamaps';
 import Plate from '../components/Plate.astro';
 import { archive } from '../data/archive';
 import { notes } from '../data/notes';
@@ -118,6 +120,7 @@ const related = notes.slice(0, 3);
           <p class="label"><span class="n">{String(i + 1).padStart(2, '0')}</span> {s.kicker}</p>
           <h2>{s.title}</h2>
           {s.body.map((b) => <p>{b}</p>)}
+          {mviews[s.id] && <AreaMap view={s.id} title={`Map: ${s.title} and Sherpa Camp`} />}
           <div class="know">
             <p class="label">Know before you go</p>
             <ul>{s.know.map((k) => <li>{k}</li>)}</ul>

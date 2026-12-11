@@ -1,0 +1,68 @@
+---
+// A close-up of one part of the country, cut from the mountain terrain frame.
+// See src/data/areamaps.ts for sources.
+import { mframe, mroads, mholly, mplaces, mviews } from '../data/areamaps';
+interface Props { view: string; title: string }
+const { view, title } = Astro.props;
+const v = mviews[view];
+const [bx, by, bw, bh] = v.box;
+const k = bw / 620; // scale type and marks to the crop
+const CAMP = [671, 1158.4];
+const MILE = 97.9; // px per mile in this frame
+const bar = bw > 700 ? 2 : 1;
+const id = `am-${view}`;
+---
+<figure class="amap">
+  <svg viewBox={`${bx} ${by} ${bw} ${bh}`} role="img" aria-labelledby={id} style={`--k:${k}`}>
+    <title id={id}>{title}</title>
+    <rect x="0" y="0" width={mframe.w} height={mframe.h} fill="#EDE6D4" />
+    <image href="/maps/mountain-relief.webp" width={mframe.w} height={mframe.h} />
+    <image href="/maps/mountain-base.svg" width={mframe.w} height={mframe.h} />
+    <path d={mholly} fill="none" stroke="#3f6c8a" stroke-width={3.2 * k} stroke-linecap="round" stroke-linejoin="round" />
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      {Object.values(mroads).map((d) => <path d={d} stroke="#F4F0E6" stroke-width={5 * k} />)}
+      {Object.values(mroads).map((d) => <path d={d} stroke="#6b5a44" stroke-width={2 * k} stroke-dasharray={`${7 * k} ${4 * k}`} />)}
+    </g>
+    {view === 'waters' && <text class="creek" transform="translate(455 1268) rotate(24)" style={`font-size:${17 * k}px;stroke-width:${4 * k}px`}>Holly Creek</text>}
+    {v.wild && (
+      <g class="wild" transform={`translate(640 470)`}>
+        <text y="0">COHUTTA</text><text y={34 * k}>WILDERNESS</text>
+      </g>
+    )}
+    {v.places.map((key) => {
+      const p = mplaces[key]; const dx = (p.dx ?? 20) * k; const dy = (p.dy ?? 0) * k;
+      return (
+        <g transform={`translate(${p.at[0]} ${p.at[1]})`}>
+          {p.kind === 'falls'
+            ? <path d={`M0 ${-8 * k} L${7 * k} ${6 * k} H${-7 * k} Z`} fill="#3f6c8a" stroke="#F4F0E6" stroke-width={2 * k} transform="rotate(180)" />
+            : <circle r={6.5 * k} fill={p.kind === 'water' ? '#3f6c8a' : p.kind === 'stop' ? '#B4A184' : '#283D30'} stroke="#F4F0E6" stroke-width={2.2 * k} />}
+          <text x={dx} y={dy - 2 * k} text-anchor={p.anchor ?? 'start'} class="nm" style={`font-size:${19 * k}px;stroke-width:${5 * k}px`}>{p.name}</text>
+          {p.note && <text x={dx} y={dy + 17 * k} text-anchor={p.anchor ?? 'start'} class="nt" style={`font-size:${14.5 * k}px;stroke-width:${4 * k}px`}>{p.note}</text>}
+        </g>
+      );
+    })}
+    <g transform={`translate(${CAMP[0]} ${CAMP[1]})`}>
+      <path d={`M0 ${-13 * k} L${12 * k} ${8 * k} H${-12 * k} Z`} fill="#AD5834" stroke="#F4F0E6" stroke-width={1.6 * k} />
+      <text x={-18 * k} y={22 * k} text-anchor="end" class="camp" style={`font-size:${16 * k}px;stroke-width:${5 * k}px`}>SHERPA CAMP</text>
+    </g>
+    <g transform={`translate(${bx + bw - MILE * bar - 60 * k} ${by + bh - 22 * k})`} class="scale">
+      <line x1="0" y1="0" x2={MILE * bar} y2="0" stroke="#272923" stroke-width={2.5 * k} />
+      <line x1="0" y1={-5 * k} x2="0" y2={5 * k} stroke="#272923" stroke-width={2 * k} />
+      <line x1={MILE * bar} y1={-5 * k} x2={MILE * bar} y2={5 * k} stroke="#272923" stroke-width={2 * k} />
+      <text x={MILE * bar + 8 * k} y={5 * k} style={`font-size:${13 * k}px`}>{bar} mi</text>
+      <text x="0" y={-12 * k} style={`font-size:${13 * k}px`}>N ↑</text>
+    </g>
+  </svg>
+  <figcaption>For planning, not navigation. Terrain from USGS elevation data, roads and places from Mapbox.</figcaption>
+</figure>
+<style>
+  .amap { margin: 1.6rem 0 0; }
+  .amap svg { width: 100%; height: auto; display: block; border: 1.5px solid var(--ink); border-radius: var(--radius); background: #EDE6D4; }
+  .amap figcaption { font-size: 0.74rem; color: var(--ink-soft); margin-top: 0.45rem; }
+  .nm { font-family: var(--body); font-weight: 700; fill: #272923; paint-order: stroke; stroke: #F0EADB; }
+  .nt { font-family: var(--body); font-style: italic; fill: #5B5C52; paint-order: stroke; stroke: #F0EADB; }
+  .camp { font-family: var(--label); font-weight: 600; letter-spacing: 0.14em; fill: #8F4527; paint-order: stroke; stroke: #F0EADB; }
+  .wild text { font-family: var(--label); font-weight: 600; font-size: calc(26px * var(--k)); letter-spacing: 0.24em; fill: #283D30; text-anchor: middle; opacity: 0.85; }
+  .creek { font-family: var(--body); font-style: italic; fill: #3f6c8a; paint-order: stroke; stroke: #F0EADB; }
+  .scale text { font-family: var(--label); fill: #272923; paint-order: stroke; stroke: #F0EADB; stroke-width: 3px; }
+</style>
