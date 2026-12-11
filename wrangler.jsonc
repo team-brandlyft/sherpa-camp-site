@@ -22,13 +22,13 @@
   //   KEY_LOCATION    where the key is (one or two sentences)
   //   CONCIERGE_PHONE text line for guests, e.g. 706-555-0100
   //
-  // Custom domains: uncomment once the sherpacampellijay.com zone is on
-  // Cloudflare and Javi has approved the cutover from the current host.
-  // "routes": [
-  //   { "pattern": "sherpacampellijay.com", "custom_domain": true },
-  //   { "pattern": "www.sherpacampellijay.com", "custom_domain": true },
-  //   { "pattern": "guest.sherpacampellijay.com", "custom_domain": true }
-  // ],
+  // Custom domains. Javi approved the cutover from the old Lovable site on
+  // 2026-12-11 ("please connect the SherpaCampEllijay.com domain to this new site").
+  "routes": [
+    { "pattern": "sherpacampellijay.com", "custom_domain": true },
+    { "pattern": "www.sherpacampellijay.com", "custom_domain": true },
+    { "pattern": "guest.sherpacampellijay.com", "custom_domain": true }
+  ],
   // No id on purpose: wrangler creates the namespace on first deploy.
   "kv_namespaces": [{ "binding": "CLICKS" }],
   "observability": { "enabled": true }
