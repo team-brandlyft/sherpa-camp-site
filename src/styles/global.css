@@ -31,7 +31,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: clamp(1.0625rem, 0.97rem + 0.28vw, 1.1875rem); line-height: 1.65; text-rendering: optimizeLegibility; }
+html { background: var(--paper); }
+body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url('/maps/topo-bg.svg') center / cover no-repeat; opacity: 0.07; }
+body { margin: 0; background: transparent; color: var(--ink); font-family: var(--body); font-size: clamp(1.0625rem, 0.97rem + 0.28vw, 1.1875rem); line-height: 1.65; text-rendering: optimizeLegibility; }
 img { max-width: 100%; display: block; }
 a { color: var(--ink); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
 a:hover { color: var(--ember-ink); }

@@ -1,0 +1,16 @@
+---
+// Small single-line field icons (Javi asked for these, Dec 2026).
+// 24x24, one stroke color, no fill: Park Service sign weight, not clip-art.
+interface Props { name: 'creek' | 'forest' | 'aframe' | 'rocker' | 'flame' | 'dish' | 'peaks'; class?: string }
+const { name, class: cls } = Astro.props;
+const paths: Record<string, string> = {
+  creek: 'M2 8c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0 M2 13c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0 M2 18c2.5-2 4.5-2 7 0s4.5 2 7 0 4.5-2 6 0',
+  forest: 'M12 2.5 7.5 9h2.5L6 14.5h3L5 20h14l-4-5.5h3L14 9h2.5L12 2.5Z M12 20v2.5',
+  aframe: 'M12 2.5 2.5 21.5 M12 2.5l9.5 19 M1.5 21.5h21 M8.5 14.5h7 M9 21.5v-4h6v4 M6.6 13.3l-.9 1.8',
+  rocker: 'M8 3v10 M8 6h7 M8 9h7 M15 3v10 M6 13h12 M8 13l-1 5 M16 13l1 5 M3 17c4 3.5 14 3.5 18 0',
+  flame: 'M12 22c-4 0-6.5-2.6-6.5-6.2 0-3.4 2.6-5.3 3.7-8.3.6 1.6 1.3 2.6 2.4 3.2C11.2 7.1 12.6 4 15 2c-.3 3.3 1 5.4 2.3 7.4 1 1.6 1.7 3.1 1.7 5.4C19 19 16.2 22 12 22Z M12 22c-1.7 0-2.8-1.2-2.8-2.8 0-1.8 1.4-2.6 2.1-4.2.9 1.4 3.5 2.2 3.5 4.2 0 1.6-1.1 2.8-2.8 2.8Z',
+  dish: 'M4 9a9 9 0 0 0 11 11Z M9.5 14.5 15 9 M15 9l1.5-1.5 M18 4.5a4 4 0 0 1 1.5 4 M16 2.5a7 7 0 0 1 5.5 5.5 M7 18l-2 4h7',
+  peaks: 'M1.5 20.5 8.5 8l4 7 3-5 7 10.5Z M6.6 11.4 8.5 13l1.6-1.3 M15.5 10l1.4 2 1.4-.8',
+};
+---
+<svg class={cls} viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>
