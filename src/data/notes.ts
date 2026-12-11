@@ -83,7 +83,7 @@ export const notes: Note[] = [
     description:
       'Wild trout live in Holly Creek at Sherpa Camp’s doorstep. Where to cast, what to bring, and how to fish the headwaters of a Cohutta mountain stream.',
     minutes: 5,
-    photo: 'trout',
+    photo: 'hollyAngler',
     section: 'Local recreation',
     body: [
       'The creek introduces itself before the cabin does. You hear it from the porch and hear it again from the loft, and if you stand on the little sandy beach long enough you will eventually see the reason this field note exists. A small shadow holding in the current, nose upstream, waiting for the water to bring it dinner.',

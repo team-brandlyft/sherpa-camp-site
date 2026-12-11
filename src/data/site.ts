@@ -8,6 +8,8 @@ export const site = {
   airbnb: 'https://www.airbnb.com/rooms/1178587865414614664',
   instagram: 'https://www.instagram.com/sherpacampellijay/',
   instagramHandle: '@sherpacampellijay',
+  // Street address is private (Javi, Dec 2026). Only the guest guide,
+  // behind the guest code, may show street and zip.
   address: {
     street: '11825 Old CCC Camp Road',
     city: 'Chatsworth',
@@ -59,7 +61,10 @@ export const photos: Record<string, { src: string | null; alt: string; pos?: str
   trout: { src: '/photos/trout.webp', alt: 'A trout in the landing net' },
   kidsCreek: { src: '/photos/kidsCreek.webp', alt: 'Holly Creek beside the cabin' },
   morning: { src: '/photos/morning.webp', alt: 'Fog on the creek on an autumn morning' },
-  falls: { src: '/photos/falls.webp', alt: 'A hiker climbing beside Barnes Creek Falls' },
+  falls: { src: '/photos/barnesFalls.webp', alt: 'Barnes Creek Falls in fog, the boardwalk above the cascades' },
+  hollyAngler: { src: '/photos/hollyAngler.webp', alt: 'Fishing Holly Creek above the cabin' },
+  hollyGorge: { src: '/photos/hollyGorge.webp', alt: 'Holly Creek Gorge, downstream of the cabin, under rhododendron' },
+  shadowFalls: { src: '/photos/shadowFalls.webp', alt: 'Shadow Falls on the South Fork of the Jacks River' },
   stones: { src: '/photos/stones.webp', alt: 'A salamander on a leaf by the creek' },
   record: { src: '/photos/record.webp', alt: 'The record player under the Benton MacKaye Trail sign' },
   road: { src: '/photos/road.webp', alt: 'The gravel forest road on the way in' },

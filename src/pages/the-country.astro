@@ -13,7 +13,7 @@ import { notes } from '../data/notes';
 // checked: point guests to the ranger district and ask us instead.
 const A = (slug: string) => archive.find((a) => a.slug === slug)!;
 
-type Sec = { id: string; kicker: string; title: string; photo?: string; arch?: string; body: string[]; know: string[]; note?: string };
+type Sec = { id: string; kicker: string; title: string; photo?: string; cap?: string; extra?: { name: string; cap: string }; arch?: string; body: string[]; know: string[]; note?: string };
 const sections: Sec[] = [
   {
     id: 'wilderness', kicker: 'The big country', title: 'The Cohutta Wilderness', arch: 'jacks-gorge-1981',
@@ -24,7 +24,7 @@ const sections: Sec[] = [
     know: ['No cell service. Download maps before you leave the cabin, and tell someone your route.', 'Rivers rise fast after heavy rain. A ford that was knee-deep at breakfast can be impassable by afternoon.', 'Check with the Conasauga Ranger District for current trail and road conditions.'],
   },
   {
-    id: 'waters', kicker: 'Cold water', title: 'The waters of the Cohuttas', arch: 'jacks-fly-1949',
+    id: 'waters', kicker: 'Cold water', title: 'The waters of the Cohuttas', photo: 'hollyGorge', cap: 'Holly Creek Gorge, downstream of the cabin.',
     body: [
       'Holly Creek runs past the porch all year, cold and clear over smooth stone. Small wild rainbows hold in the moving water by the cabin, and a child with a short rod has a fair chance.',
       'Up the mountain are the Conasauga and the Jacks, two of the best-known trout rivers in north Georgia. The Forest Service was photographing anglers on them in the 1940s, and the fishing is still worth the walk.',
@@ -33,10 +33,12 @@ const sections: Sec[] = [
     note: 'fishing-holly-creek',
   },
   {
-    id: 'waterfalls', kicker: 'Falling water', title: 'Waterfalls', photo: 'falls',
+    id: 'waterfalls', kicker: 'Falling water', title: 'Waterfalls', photo: 'falls', cap: 'Barnes Creek Falls in fog, about five minutes from camp.',
+    extra: { name: 'shadowFalls', cap: 'Shadow Falls, on the South Fork of the Jacks River.' },
     body: [
       'Barnes Creek Falls is about five minutes down the road from camp, with an easy approach that suits small children. It is the first place we send families.',
       'Emery Creek has a string of falls off the same road, with several creek crossings on the way in. Jacks River Falls, deep in the wilderness, is a long day on foot and worth every step for those who are ready for it.',
+      'Shadow Falls, on the South Fork of the Jacks River, spills into a wide, clear pool under rhododendron. Ask us how to find it.',
     ],
     know: ['Stay off the rocks at the top of any falls. They are wetter and slicker than they look.', 'Emery Creek means wet feet. Bring a dry pair for the car.'],
   },
@@ -113,7 +115,16 @@ const related = notes.slice(0, 3);
               <figcaption><b>{a.title}</b> {a.caption} {a.credit}. <a href={a.url} rel="noopener">{a.holder}</a>.</figcaption>
             </>
           ) : (
-            <Photo name={s.photo!} ratio="4 / 5" sizes="(max-width: 860px) 100vw, 40vw" />
+            <>
+              <Photo name={s.photo!} ratio="4 / 5" sizes="(max-width: 860px) 100vw, 40vw" />
+              {s.cap && <figcaption>{s.cap}</figcaption>}
+            </>
+          )}
+          {s.extra && (
+            <div class="x-extra">
+              <Photo name={s.extra.name} ratio="4 / 5" sizes="(max-width: 860px) 100vw, 40vw" />
+              <figcaption>{s.extra.cap}</figcaption>
+            </div>
           )}
         </figure>
         <div class="x-text">
@@ -150,6 +161,9 @@ const related = notes.slice(0, 3);
   .x-sec.flip .x-fig { order: 2; }
   .x-fig { margin: 0; position: sticky; top: 8rem; }
   .x-fig img.arch { width: 100%; height: auto; }
+  .x-fig:has(.x-extra) { position: static; }
+  .x-extra { width: 62%; margin: 1.4rem 0 0 auto; }
+  .x-extra figcaption { margin-top: 0.4rem; }
   .x-fig figcaption { font-size: 0.8rem; line-height: 1.45; }
   .x-fig figcaption b { display: block; margin: 0 0 0.2rem; font-family: var(--display); text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--ink); font-weight: 700; }
   .x-text h2 { margin-top: 0.4rem; }

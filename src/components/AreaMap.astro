@@ -55,7 +55,7 @@ const id = `am-${view}`;
   </svg>
   <figcaption>For planning, not navigation. Terrain from USGS elevation data, roads and places from Mapbox.</figcaption>
   <dl class="am-list">
-    <div><dt>Sherpa Camp</dt><dd>The cabin, on Holly Creek at 11825 Old CCC Camp Road.</dd></div>
+    <div><dt>Sherpa Camp</dt><dd>The cabin, on Holly Creek. Guests get directions after booking.</dd></div>
     {v.places.map((key) => { const p = mplaces[key]; return (
       <div><dt>{p.name}</dt><dd>{p.drive && <span class="dr">{p.drive} from camp. </span>}{p.about}</dd></div>
     ); })}
