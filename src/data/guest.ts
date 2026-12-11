@@ -32,7 +32,7 @@ export const picks: { title: string; intro: string; items: Pick[] }[] = [
       { name: 'Lake Conasauga', kind: 'Lake', blurb: 'Georgia’s highest lake, dug by the CCC in 1940, with a swimming beach and the flat Songbird Trail. The road closes December 29 and reopens March 1.', drive: 'About 35 min', maps: m('Lake Conasauga Recreation Area, GA'), goodFor: 'Summer' },
       { name: 'Emery Creek Falls', kind: 'Waterfall', blurb: 'Down the same road as camp. The upper falls is about three miles in, with more than a dozen creek crossings. Plan on wet feet.', drive: 'About 15 min', maps: m('Emery Creek Trailhead, Chatsworth, GA') },
       { name: 'Fort Mountain State Park', kind: 'State park', blurb: 'The 855-foot stone wall nobody has explained, plus overlooks, a small lake and forgiving trails. State park parking fee applies.', drive: 'About 40 min', maps: m('Fort Mountain State Park, Chatsworth, GA') },
-      { name: 'Downtown Ellijay', kind: 'Town', blurb: 'Apple houses on Highway 52 in September and October, and the square the rest of the year.', drive: 'About 25 min', maps: m('Downtown Ellijay, GA') },
+      { name: 'Downtown Ellijay', kind: 'Town', blurb: 'Apple houses on Highway 52 in September and October, and the square the rest of the year.', drive: '25 to 30 min', maps: m('Downtown Ellijay, GA') },
       { name: 'Roo Mountain Vineyard', kind: 'Wine', blurb: 'A patio with the mountains on the other side of the glass.', drive: 'About 45 min', maps: m('Roo Mountain Vineyard, Ellijay, GA') },
     ],
   },

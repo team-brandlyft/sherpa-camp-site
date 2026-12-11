@@ -67,6 +67,7 @@ export const photos: Record<string, { src: string | null; alt: string; pos?: str
   tulipPlate: { src: '/plates/tulip-tree-1819.webp', alt: 'Tulip tree, the species of the Gennett Poplar: flower, leaves and seed cone. Plate by Pierre-Joseph Redouté, 1801–1819', pos: '50% 35%' },
   cohuttaFalls1974: { src: '/archive/cohutta-falls-1974.webp', alt: 'An unnamed waterfall in the Cohutta management area, 1974. Joe Cullens, Georgia Department of Natural Resources' },
   fortWall1972: { src: '/archive/fort-wall-1972.webp', alt: 'The stone wall on Fort Mountain, 1972. Allen R. Coggins, Georgia Department of Natural Resources' },
+  overlook1968: { src: '/archive/overlook-52-1968.webp', alt: 'An area manager scanning the Cohutta Mountains from an overlook on Georgia 52 outside Ellijay, 1968. Ted Borg, Georgia Game and Fish Commission' },
   shadowFalls: { src: '/photos/shadowFalls.webp', alt: 'Shadow Falls on the South Fork of the Jacks River' },
   stones: { src: '/photos/stones.webp', alt: 'A salamander on a leaf by the creek' },
   record: { src: '/photos/record.webp', alt: 'The record player under the Benton MacKaye Trail sign' },

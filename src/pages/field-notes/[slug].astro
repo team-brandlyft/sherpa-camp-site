@@ -4,7 +4,7 @@ import Photo from '../../components/Photo.astro';
 import { notes } from '../../data/notes';
 import { site } from '../../data/site';
 import AreaMap from '../../components/AreaMap.astro';
-const noteMap: Record<string, string> = { 'lake-conasauga': 'conasauga', 'fishing-holly-creek': 'waters', 'riding-from-camp': 'hiking', 'a-creek-day-with-small-kids': 'waterfalls', 'barnes-creek-falls': 'waterfalls', 'emery-creek-falls': 'waterfalls', 'bear-creek-gennett-poplar': 'hiking', 'when-the-cohuttas-turn': 'wilderness' };
+const noteMap: Record<string, string> = { 'lake-conasauga': 'conasauga', 'fishing-holly-creek': 'waters', 'riding-from-camp': 'hiking', 'a-creek-day-with-small-kids': 'waterfalls', 'barnes-creek-falls': 'waterfalls', 'emery-creek-falls': 'waterfalls', 'bear-creek-gennett-poplar': 'hiking', 'pinhoti-trail-near-mulberry-gap': 'hiking', 'when-the-cohuttas-turn': 'wilderness' };
 export function getStaticPaths() {
   return notes.map((n) => ({ params: { slug: n.slug }, props: { note: n } }));
 }

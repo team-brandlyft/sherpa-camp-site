@@ -89,7 +89,7 @@ export const stays: Stay[] = [
       {
         h: 'The Pinhoti',
         body: [
-          'Two sections of the Pinhoti run through the mountains near Bear Creek. Our trail guide gives Section 30, from Forest Service Road 90 to Buddy Cove Gap, as 11 miles one way and moderate, and Section 31, from Buddy Cove Gap to the Benton MacKaye Trail, as 3.1 miles, easy to moderate.',
+          'The Pinhoti crosses the road at Mulberry Gap on Section 29, which runs 9.6 miles from Cohutta Overlook on Georgia 52, over Turkey Mountain, to Holly Creek Gap. Sections 30 and 31 carry on to the trail’s end at the Benton MacKaye. Mileage and climbing for all four nearby sections are in <a href="/field-notes/pinhoti-trail-near-mulberry-gap/">our Pinhoti guide</a>.',
         ],
       },
       {
@@ -113,6 +113,7 @@ export const stays: Stay[] = [
     ],
     links: [
       { label: 'Riding from Camp: Bear Creek, the Pinhoti, and the Case for a Real Basecamp', href: '/field-notes/riding-from-camp/', note: 'Our field note' },
+      { label: 'The Pinhoti from Camp: Ramhurst to the Benton MacKaye', href: '/field-notes/pinhoti-trail-near-mulberry-gap/', note: 'Our Pinhoti guide' },
       { label: 'The Gennett Poplar: Bear Creek Trail from Camp', href: '/field-notes/bear-creek-gennett-poplar/', note: 'Our field note' },
       { label: 'Bear Creek Trail on Cohutta Wilderness Trails', href: 'https://cohuttawildernesstrails.com/trails/bear-creek-trail', note: 'Mileage and maps in our trail guide' },
     ],
@@ -124,10 +125,10 @@ export const stays: Stay[] = [
     title: 'A Cabin near Fort Mountain and Chatsworth',
     seoTitle: 'Cabin near Fort Mountain and Chatsworth, GA | Sherpa Camp',
     description:
-      'Sherpa Camp is a cabin in the national forest on the Murray County side of the Cohuttas, about 14 miles from Chatsworth and 40 minutes from Fort Mountain State Park and its old stone wall.',
+      'Sherpa Camp is a cabin in the national forest on the Murray County side of the Cohuttas, 25 to 30 minutes from Chatsworth and about 40 from Fort Mountain State Park and its old stone wall.',
     kicker: 'Murray County',
     photo: 'fortWall1972',
-    lede: 'Sherpa Camp sits in the national forest on the Murray County side of the Cohuttas, about 14 miles up from Chatsworth. Fort Mountain State Park is about 40 minutes away. Spend the day at the old stone wall and come home to Holly Creek.',
+    lede: 'Sherpa Camp sits in the national forest on the Murray County side of the Cohuttas, about 25 to 30 minutes up from Chatsworth. Fort Mountain State Park is about 40 minutes away. Spend the day at the old stone wall and come home to Holly Creek.',
     sections: [
       {
         h: 'Fort Mountain',
@@ -150,14 +151,14 @@ export const stays: Stay[] = [
       {
         h: 'The cabin',
         body: [
-          'Sherpa Camp is one cabin on Holly Creek at the foot of the Cohutta Wilderness. It sleeps five, in a king loft and a bunk room, with a camp library, a fire ring and a roofed bridge over the creek. Ellijay is about 25 minutes the other way, so you can take the state park one day and the apple houses the next.',
+          'Sherpa Camp is one cabin on Holly Creek at the foot of the Cohutta Wilderness. It sleeps five, in a king loft and a bunk room, with a camp library, a fire ring and a roofed bridge over the creek. Ellijay is 25 to 30 minutes the other way, so you can take the state park one day and the apple houses the next.',
         ],
       },
     ],
     facts: [
       ['Fort Mountain State Park', 'About 14 miles, roughly 40 minutes'],
-      ['Chatsworth', 'About 14 miles, down Old CCC Camp Road'],
-      ['Ellijay', 'About 25 minutes'],
+      ['Chatsworth', 'About 14 miles, 25 to 30 minutes, down Old CCC Camp Road'],
+      ['Ellijay', '25 to 30 minutes'],
       ['Groceries', 'Buy them in Chatsworth or Ellijay before you start up'],
     ],
     links: [
