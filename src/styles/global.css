@@ -106,3 +106,10 @@ hr.rule { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
 .skip:focus { top: 1rem; }
 a:focus-visible, button:focus-visible, .btn:focus-visible, label:focus-visible, input:focus-visible + label { outline: 2px solid var(--ember-ink); outline-offset: 3px; }
 .navtoggle:focus-visible + .navbtn { outline: 2px solid var(--ember-ink); outline-offset: 2px; }
+
+/* Phones: maps scroll sideways inside their own box, never the page. */
+.cmap, .amap { min-width: 0; max-width: 100%; }
+@media (max-width: 700px) {
+  .country > *, .x-sec > *, .x-map, .x-text, .country-map, .note-map, main section > div { min-width: 0; }
+  .map-scroll { max-width: calc(100vw - 2.5rem); }
+}

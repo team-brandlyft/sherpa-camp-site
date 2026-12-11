@@ -118,4 +118,9 @@ const seasons = [
     .s-photos { position: static; height: 24rem; }
     .s-text :global(.s-plate) { --pw: 140px !important; }
   }
+  @media (max-width: 560px) {
+    .s-text :global(.s-plate) { --pw: 104px !important; margin-left: 1rem; max-width: 104px; overflow-wrap: anywhere; }
+    .toc { flex-wrap: wrap; gap: 0.4rem 1.1rem !important; }
+    .toc a { font-size: 1.05rem !important; }
+  }
 </style>

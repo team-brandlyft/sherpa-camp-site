@@ -13,6 +13,8 @@ const bar = bw > 700 ? 2 : 1;
 const id = `am-${view}`;
 ---
 <figure class="amap">
+  <p class="map-hint">Drag the map sideways to see all of it.</p>
+  <div class="map-scroll" tabindex="0" role="group" aria-label="Scrollable map">
   <svg viewBox={`${bx} ${by} ${bw} ${bh}`} role="img" aria-labelledby={id} style={`--k:${k}`}>
     <title id={id}>{title}</title>
     <rect x="0" y="0" width={mframe.w} height={mframe.h} fill="#EDE6D4" />
@@ -53,6 +55,7 @@ const id = `am-${view}`;
       <text x="0" y={-12 * k} style={`font-size:${13 * k}px`}>N ↑</text>
     </g>
   </svg>
+  </div>
   <figcaption>For planning, not navigation. Terrain from USGS elevation data, roads and places from Mapbox.</figcaption>
   <dl class="am-list">
     <div><dt>Sherpa Camp</dt><dd>The cabin, on Holly Creek. Guests get directions after booking.</dd></div>
@@ -64,6 +67,12 @@ const id = `am-${view}`;
 <style>
   .amap { margin: 1.6rem 0 0; }
   .amap svg { width: 100%; height: auto; display: block; border: 1.5px solid var(--ink); border-radius: var(--radius); background: #EDE6D4; }
+  .map-hint { display: none; }
+  @media (max-width: 700px) {
+    .map-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .amap .map-scroll svg { width: 560px; max-width: none; }
+    .map-hint { display: block; font-size: 0.78rem; color: var(--ink-soft); margin: 0 0 0.4rem; }
+  }
   .amap figcaption { font-size: 0.74rem; color: var(--ink-soft); margin-top: 0.45rem; }
   .am-list { margin: 1rem 0 0; display: grid; gap: 0.45rem; font-size: 0.92rem; }
   .am-list div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.8rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--rule); }
@@ -78,3 +87,6 @@ const id = `am-${view}`;
   .creek { font-family: var(--body); font-style: italic; fill: #3f6c8a; paint-order: stroke; stroke: #F0EADB; }
   .scale text { font-family: var(--label); fill: #272923; paint-order: stroke; stroke: #F0EADB; stroke-width: 3px; }
 </style>
+<script is:inline>
+  document.querySelectorAll('.amap .map-scroll').forEach((e) => { e.scrollLeft = (e.scrollWidth - e.clientWidth) * 0.5; });
+</script>

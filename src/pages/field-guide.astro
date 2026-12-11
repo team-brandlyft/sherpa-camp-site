@@ -89,7 +89,7 @@ const rules = [
   .badge { margin-top: 1.5rem; border-top: 3px double var(--ink); padding-top: 1rem; }
   .sig { margin: 0; }
   .fine { margin: 1rem 0 0; font-size: 0.8rem; line-height: 1.45; color: var(--tobacco); }
-  @media (max-width: 760px) { .finds { grid-template-columns: 1fr 1fr; } .guide { padding: 1.25rem; } .cover svg { display: none; } }
+  @media (max-width: 760px) { .finds { grid-template-columns: 1fr 1fr; } .find { min-width: 0; } .top h3 { font-size: 0.98rem; overflow-wrap: anywhere; } .cover { flex-wrap: wrap; } .cover img { max-width: 100px; height: auto; } .line { width: 9rem; } .line.short { width: 7rem; } .guide { padding: 1.25rem; } .cover svg { display: none; } }
   @media print {
     @page { size: letter; margin: 0.35in; }
     :global(.masthead), :global(.footer), :global(header.site), :global(footer), .noprint { display: none !important; }

@@ -28,6 +28,8 @@ const places: P[] = [
 ];
 ---
 <figure class="cmap">
+  <p class="map-hint">Drag the map sideways to see all of it.</p>
+  <div class="map-scroll" tabindex="0" role="group" aria-label="Scrollable map">
   <svg viewBox="0 0 1000 765" role="img" aria-labelledby="cmap-t">
     <title id="cmap-t">Relief map of Sherpa Camp on Holly Creek and the country around it</title>
     <rect width="1000" height="765" fill="#EDE6D4" />
@@ -88,10 +90,17 @@ const places: P[] = [
       <text x="0" y="72" class="ci">Contours every 200 ft, heavier at each 1,000 ft</text>
     </g>
   </svg>
+  </div>
   <figcaption><b>Map</b>Relief and contours from AWS Terrain Tiles (USGS 3DEP and SRTM elevation). Roads from Mapbox. For planning, not navigation. Put addresses into your phone before you lose signal.</figcaption>
 </figure>
 
 <style>
+  .map-hint { display: none; }
+  @media (max-width: 700px) {
+    .map-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+    .cmap .map-scroll svg { width: 820px; max-width: none; }
+    .map-hint { display: block; font-size: 0.78rem; color: var(--ink-soft); margin: 0 0 0.4rem; }
+  }
   .cmap svg { width: 100%; height: auto; display: block; border-radius: var(--radius); border: 1.5px solid var(--ink); }
   .area { font-family: var(--label); font-weight: 600; font-size: 26px; letter-spacing: 0.24em; fill: #283D30; text-anchor: middle; }
   .area-s { font-family: var(--body); font-style: italic; font-size: 17px; fill: #5B5C52; text-anchor: middle; }
@@ -107,3 +116,6 @@ const places: P[] = [
   .shield text { font-family: var(--label); font-weight: 600; font-size: 11px; letter-spacing: 0.04em; fill: #8F4527; text-anchor: middle; }
   .road { font-family: var(--label); font-size: 13px; letter-spacing: 0.06em; fill: #6b5a44; paint-order: stroke; stroke: #F0EADB; stroke-width: 4px; }
 </style>
+<script is:inline>
+  document.querySelectorAll('.cmap .map-scroll').forEach((e) => { e.scrollLeft = (e.scrollWidth - e.clientWidth) * 0.62; });
+</script>
