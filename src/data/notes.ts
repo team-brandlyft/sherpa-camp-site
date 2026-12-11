@@ -12,9 +12,37 @@ export interface Note {
   photo: string;
   section: 'Natural history' | 'Regional history' | 'Seasonal observations' | 'Local recreation';
   body: string[];
+  // The field-note format (SEO plan, Dec 2026). Every line here is either
+  // Javi's own fact or an agency notice with its source. Never guessed.
+  drive?: string;
+  access?: { checked: string; lines: string[]; sources: { label: string; url: string }[] };
+  trail?: { label: string; url: string };
 }
 
 export const notes: Note[] = [
+  {
+    slug: 'barnes-creek-falls',
+    title: 'Barnes Creek Falls: Five Minutes from the Porch',
+    kicker: 'Waterfalls',
+    description:
+      'Barnes Creek Falls is a 15-foot roadside waterfall about five minutes by car from Sherpa Camp, with a picnic table and an easy approach for small children.',
+    date: '2026-12-11',
+    minutes: 2,
+    photo: 'falls',
+    section: 'Local recreation',
+    drive: 'About 5 minutes by car from the cabin.',
+    access: { checked: '2026-12-11', lines: [
+      'A roadside waterfall with a picnic table and a short, easy approach.',
+      'Georgia DNR posted that Old CCC Camp Road (Forest Service Road 18) would close to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek, with work running through November. Ask us what the road is doing before you come.',
+    ], sources: [{ label: 'Georgia DNR, Cohutta WMA', url: 'https://georgiawildlife.com/cohutta-wma' }] },
+    body: [
+      'Barnes Creek Falls is the first place we send families. It is about five minutes down the road from the cabin by car, it drops roughly fifteen feet, and you can see it without lacing a boot. There is a picnic table. That is most of what you need to know.',
+      'The water comes down in two threads over dark rock, with rhododendron crowding in from both sides and a wooden boardwalk above the drop. On a foggy morning the whole hollow goes grey and the falls are the loudest thing in it.',
+      '<b>With small children.</b> The approach is short and easy, which is why it works for legs that are four years old. Stay off the rocks at the top of the falls. They are wetter and slicker than they look. Creek shoes beat bare feet here, as they do everywhere on this mountain.',
+      '<b>When to go.</b> In summer, go before the heat of the day. After a hard rain the falls run fuller and the rocks run slicker. In winter the leaves are down and you can see the shape of the hollow.',
+      'Pair it with the Holly Creek picnic area, the bigger swimming hole a short drive below the cabin, and you have a full day that never puts anyone in the car for long.',
+    ],
+  },
   {
     slug: 'a-creek-day-with-small-kids',
     title: 'A Creek Day with Small Kids',
@@ -24,6 +52,13 @@ export const notes: Note[] = [
     minutes: 4,
     photo: 'kidsCreek',
     section: 'Local recreation',
+    drive: 'Holly Creek is at the bottom of the porch steps. Barnes Creek Falls is about 5 minutes by car. The Holly Creek picnic area, the bigger swimming hole, is a short drive below the cabin.',
+    access: { checked: '2026-12-11', lines: [
+      'Holly Creek runs past the cabin all year. It rises fast after hard rain.',
+      'Georgia DNR lists intermittent closures at the Emery Creek Trailhead from September 8 through the end of December 2026.',
+      'Georgia DNR posted that Old CCC Camp Road (Forest Service Road 18) would close to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek, with work running through November. Ask us what the road is doing before you come.',
+    ], sources: [{ label: 'Georgia DNR, Cohutta WMA', url: 'https://georgiawildlife.com/cohutta-wma' }] },
+    trail: { label: 'Holly Creek watershed', url: 'https://cohuttawildernesstrails.com/watershed/holly-creek' },
     body: [
       'Most families who come to Sherpa Camp spend the first hour of their stay in the same place, which is the creek in front of the porch. Nobody plans it. The car door opens, somebody hears the water, and the unpacking waits. This note is for the parents who want to make a whole day of it without driving anywhere.',
       '<b>Start with shoes.</b> Creek shoes for everyone, including the grown-ups who swear they will only watch. Holly Creek runs over smooth stones that turn slick where the moss grows, and the water is cold even in July. Bare feet do not last long. Pack a full change of clothes per child, and assume it will be needed before lunch.',
@@ -45,6 +80,13 @@ export const notes: Note[] = [
     minutes: 6,
     photo: 'autumn',
     section: 'Seasonal observations',
+    drive: 'Lake Conasauga is about nine miles and 35 minutes from the cabin on gravel forest roads. Fort Mountain and the GA 52 overlooks are back down toward Chatsworth and Ellijay.',
+    access: { checked: '2026-12-11', lines: [
+      'The Forest Service lists the Lake Conasauga season as mid-April, possibly later because of water leaks, through October 31.',
+      'The road up to the lake is gated from December 29 to March 1.',
+      'Hickory Ridge and Rough Ridge trails in the Cohutta Wilderness have been closed since July 18, 2025 for storm blowdowns, with no reopening date.',
+      'Hunting season is open on the surrounding forest in autumn. Wear orange on the trails.',
+    ], sources: [{ label: 'U.S. Forest Service, Lake Conasauga', url: 'https://www.fs.usda.gov/r08/chattahoochee-oconee/recreation/lake-conasauga' }, { label: 'U.S. Forest Service trail alert', url: 'https://www.fs.usda.gov/r08/chattahoochee-oconee/alerts/hickory-ridge-71-and-rough-ridge-12-trails-closed-cohutta' }] },
     body: [
       'Fall comes to these mountains from the top down. The high ridges turn first, usually in early October, and the color slides downhill week by week until it reaches the valley floors near the end of the month and hangs on, some years, into the first days of November. The sourwoods go early and go crimson. The maples follow in orange. The oaks take their time and close out the season in bronze and rust, still holding leaves after everything else has quit. From the porch you can watch the whole procession move down the far ridge like a slow tide running in reverse.',
       '<b>What it means at camp.</b> Cold mornings, and fog on Holly Creek that burns off by nine. Frost on the boards of the bridge. The propane fireplace earns its keep, and fire pit evenings stretch longer under a sky that has finally gone clear. As the leaves come down, the ridgelines reappear and the view from the porch grows a little longer every week, which is the consolation autumn offers for ending.',
@@ -65,6 +107,13 @@ export const notes: Note[] = [
     minutes: 4,
     photo: 'country',
     section: 'Local recreation',
+    drive: 'Mulberry Gap is about 5 minutes from the cabin. The Bear Creek trailhead is about 15.',
+    access: { checked: '2026-12-11', lines: [
+      'Forest Service Road 18 (Muskrat Creek) is closed past the Windy Gap Trailhead because of a roadslide, per Georgia DNR on December 1, 2026.',
+      'Georgia DNR posted that Old CCC Camp Road (Forest Service Road 18) would close to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek, with work running through November. Ask us what the road is doing before you come.',
+      'Bikes go under the deck or on the porch at the cabin. Never inside.',
+    ], sources: [{ label: 'Georgia DNR, Cohutta WMA', url: 'https://georgiawildlife.com/cohutta-wma' }] },
+    trail: { label: 'Bear Creek Trail', url: 'https://cohuttawildernesstrails.com/trails/bear-creek-trail' },
     body: [
       'Ask a mountain biker in Atlanta where the real riding is, and once you get past the local parks the answer points north. The Cohutta corridor around Ellijay and Chatsworth holds some of the best backcountry singletrack in the Southeast, and Sherpa Camp sits inside it, up a gravel road on Holly Creek with the trailheads scattered around you like dropped pins. This is the weekend we would build if the bikes are coming.',
       '<b>Saturday: Bear Creek.</b> The classic, about 15 minutes from the cabin door. The loop climbs on old roadbed and pays you early, because a short spur leads to the Gennett Poplar, a tulip poplar roughly twenty feet around that was already old when the loggers took everything around it a century ago and left it standing. Trees like this used to be ordinary in these mountains. Now there is this one, and you should touch it. The rest of the loop is honest Cohutta riding, rooty in the trees, fast where it wants to be, with creek crossings that will settle any lingering debate about whether your shoes are waterproof.',
@@ -85,6 +134,13 @@ export const notes: Note[] = [
     minutes: 5,
     photo: 'hollyAngler',
     section: 'Local recreation',
+    drive: 'The creek is at the bottom of the porch steps.',
+    access: { checked: '2026-12-11', lines: [
+      'Holly Creek runs past the cabin all year. Everything caught at Sherpa Camp goes back in the creek.',
+      'Georgia requires a fishing license and a trout license for anyone 16 and older. Check current rules before you cast.',
+      'Georgia DNR posted that Old CCC Camp Road (Forest Service Road 18) would close to through traffic from September 8, 2026 while crews paved the stretch along Holly Creek, with work running through November. Ask us what the road is doing before you come.',
+    ], sources: [{ label: 'Georgia DNR, Cohutta WMA', url: 'https://georgiawildlife.com/cohutta-wma' }] },
+    trail: { label: 'Holly Creek watershed', url: 'https://cohuttawildernesstrails.com/watershed/holly-creek' },
     body: [
       'The creek introduces itself before the cabin does. You hear it from the porch and hear it again from the loft, and if you stand on the little sandy beach long enough you will eventually see the reason this field note exists. A small shadow holding in the current, nose upstream, waiting for the water to bring it dinner.',
       'Holly Creek is trout water, and has been for as long as anyone bothered to write these things down. The lower creek, down toward Chatsworth where the road turns back to pavement, gets stocked through the warm months and fishes the way stocked water fishes. Up here at the headwaters the fish are mostly wild rainbows, quick little things colored like the creek bottom they came from, plus the occasional brown that has been making better decisions than its neighbors. Wild fish in small water are a different sport entirely. They spook at a heavy footfall on the bank. They refuse a fly that drags even slightly against the current. A nine-inch wild rainbow is nine inches of pure judgment, and being judged by one is half the fun.',
@@ -105,6 +161,13 @@ export const notes: Note[] = [
     minutes: 5,
     photo: 'conasauga',
     section: 'Regional history',
+    drive: 'About nine miles and 35 minutes from the cabin, on gravel forest roads.',
+    access: { checked: '2026-12-11', lines: [
+      'Lake Conasauga Recreation Area is closed for winter. The Forest Service lists its season as mid-April, possibly later because of water leaks, through October 31.',
+      'The road up to the lake is gated from December 29 to March 1. On a clear day you can park at the gate and walk or ride in.',
+      'Grassy Mountain fire tower is closed to visitors. The trail to it is open.',
+    ], sources: [{ label: 'U.S. Forest Service, Lake Conasauga', url: 'https://www.fs.usda.gov/r08/chattahoochee-oconee/recreation/lake-conasauga' }] },
+    trail: { label: 'Lake Conasauga', url: 'https://cohuttawildernesstrails.com/destinations/lake-conasauga' },
     body: [
       'The road that brings you to camp does not end at camp. It gives up its pavement, takes the name CCC Camp Road, and keeps climbing into the national forest, and if you follow it far enough up the mountain you arrive at something that should not exist. A lake near the top of Grassy Mountain. The highest lake in Georgia, sitting at about 3,150 feet.',
       'Mountains in Georgia do not come with lakes on top. This one is here because in the late 1930s the Civilian Conservation Corps put a camp in this valley, the camp that gave our road its name, and sent crews up the mountain to dam a cold spring-fed creek near the summit. They finished the work by hand in 1940. Depression-era men with shovels and wheelbarrows built a lake on a mountaintop so that, eighty-six years later, your kids could swim in it. It is worth sitting with that on the drive up. Somebody made this for people he would never meet.',

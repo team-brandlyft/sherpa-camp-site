@@ -19,6 +19,7 @@ interface Env {
   WIFI_PASSWORD?: string;
   KEY_LOCATION?: string;
   CONCIERGE_PHONE?: string;
+  CLICKS?: KVNamespace;
 }
 
 const COOKIE = 'sc_guest';
@@ -31,7 +32,52 @@ const REDIRECTS: Record<string, string> = {
   '/field-notes/the-road-to-sherpa-camp': '/field-notes/riding-from-camp/',
   '/field-notes/Fishing-Holly-Creek': '/field-notes/fishing-holly-creek/',
   '/field-notes/Lake-Conasauga-The-Highest-Water-in-Georgia': '/field-notes/lake-conasauga/',
+  // Landing pages on the old site (read off its homepage, 11 Dec 2026).
+  '/cohutta-wilderness-cabin': '/the-cabin/',
+  '/cabin-near-pinhoti-trail': '/field-notes/riding-from-camp/',
+  '/cabin-near-lake-conasauga': '/field-notes/lake-conasauga/',
+  '/cabin-near-fort-mountain-state-park': '/the-country/#hiking',
+  '/creek-cabin-north-georgia': '/the-cabin/',
+  '/cabins-near-chatsworth-ga': '/the-country/#towns',
+  '/the-shelf': '/the-cabin/#r06',
 };
+
+// The one number the SEO plan watches: clicks on "Check dates" (the Airbnb
+// link), split by how the visitor arrived. Counts only, no cookies, no IPs.
+const SOURCES = new Set(['search', 'social', 'direct', 'trails', 'other']);
+async function countClick(request: Request, env: Env): Promise<Response> {
+  let src = 'other', page = '/';
+  try {
+    const b = (await request.json()) as { src?: string; page?: string };
+    if (b.src && SOURCES.has(b.src)) src = b.src;
+    if (typeof b.page === 'string' && /^\/[a-z0-9\-\/]{0,80}$/.test(b.page)) page = b.page;
+  } catch { /* count it anyway */ }
+  const day = new Date().toISOString().slice(0, 10);
+  console.log(JSON.stringify({ event: 'check-dates', day, src, page }));
+  if (env.CLICKS) {
+    const key = `cd:${day}:${src}:${page}`;
+    const n = parseInt((await env.CLICKS.get(key)) ?? '0', 10) || 0;
+    await env.CLICKS.put(key, String(n + 1), { expirationTtl: 60 * 60 * 24 * 400 });
+  }
+  return new Response(null, { status: 204 });
+}
+async function clickSummary(env: Env): Promise<Response> {
+  const rows: { day: string; src: string; page: string; n: number }[] = [];
+  if (env.CLICKS) {
+    let cursor: string | undefined;
+    do {
+      const l = await env.CLICKS.list({ prefix: 'cd:', cursor });
+      for (const k of l.keys) {
+        const [, day, src, ...rest] = k.name.split(':');
+        rows.push({ day, src, page: rest.join(':'), n: parseInt((await env.CLICKS.get(k.name)) ?? '0', 10) || 0 });
+      }
+      cursor = l.list_complete ? undefined : l.cursor;
+    } while (cursor);
+  }
+  const total = rows.reduce((a, r) => a + r.n, 0);
+  const search = rows.filter((r) => r.src === 'search').reduce((a, r) => a + r.n, 0);
+  return new Response(JSON.stringify({ metric: 'Check dates clicks', total, fromSearch: search, rows }, null, 2), { headers: { 'content-type': 'application/json', 'cache-control': 'private, no-store', 'x-robots-tag': NOINDEX } });
+}
 
 const NOINDEX = 'noindex, nofollow, noarchive, nosnippet, noimageindex';
 
@@ -45,6 +91,8 @@ export default {
       url.hostname = env.PUBLIC_HOST;
       return Response.redirect(url.toString(), 301);
     }
+
+    if (url.pathname === '/e/check-dates' && request.method === 'POST') return countClick(request, env);
 
     const onGuestHost = host === env.GUEST_HOST || host.startsWith('guest.');
 
@@ -106,6 +154,8 @@ async function guest(request: Request, env: Env, url: URL, path: string, base: s
     const next = base + path + url.search;
     return unlockPage(env, url, base, next, false);
   }
+
+  if (path === '/clicks') return stamp(await clickSummary(env));
 
   if (path === '/lock') {
     return stamp(

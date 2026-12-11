@@ -41,6 +41,7 @@ const sections: Sec[] = [
       'Shadow Falls, on the South Fork of the Jacks River, spills into a wide, clear pool under rhododendron. Ask us how to find it.',
     ],
     know: ['Stay off the rocks at the top of any falls. They are wetter and slicker than they look.', 'Emery Creek means wet feet. Bring a dry pair for the car.'],
+    note: 'barnes-creek-falls',
   },
   {
     id: 'hiking', kicker: 'On foot', title: 'Hiking', arch: 'fort-wall-1972',
@@ -83,6 +84,7 @@ const related = notes.slice(0, 3);
       <p class="label">Explore the Country · The western Cohuttas</p>
       <h1>At the foot of the high country.</h1>
       <p class="lede">Sherpa Camp sits on Holly Creek at the western edge of the Cohutta Mountains, with national forest on every side and the Cohutta Wilderness up the road. The cabin is the smallest part of the proposition. This is what surrounds it.</p>
+      <p class="small"><a href="/whats-open/">What’s open this month: roads, trails and Lake Conasauga →</a></p>
       <nav class="toc" aria-label="Sections">
         {sections.map((s, i) => <a href={`#${s.id}`}><span>{String(i + 1).padStart(2, '0')}</span>{s.title}</a>)}
       </nav>

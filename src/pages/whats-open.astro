@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+// Refreshed on the first of each month. Every agency line carries its
+// source and the date the agency posted it. Lines marked "ours" are what
+// Javi knows firsthand. Nothing here is guessed.
+const checked = '2026-12-11';
+const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+const DNR = { label: 'Georgia DNR, Cohutta WMA', url: 'https://georgiawildlife.com/cohutta-wma' };
+const USFS = { label: 'U.S. Forest Service, Lake Conasauga', url: 'https://www.fs.usda.gov/r08/chattahoochee-oconee/recreation/lake-conasauga' };
+const ALERT = { label: 'U.S. Forest Service alert', url: 'https://www.fs.usda.gov/r08/chattahoochee-oconee/alerts/hickory-ridge-71-and-rough-ridge-12-trails-closed-cohutta' };
+type Row = { place: string; status: 'Open' | 'Closed' | 'Check first'; what: string; src?: { label: string; url: string }; posted?: string; note?: string };
+const rows: Row[] = [
+  { place: 'Holly Creek at Sherpa Camp', status: 'Open', what: 'The creek runs past the cabin all year. It rises fast after hard rain.', note: 'Ours' },
+  { place: 'Barnes Creek Falls', status: 'Open', what: 'Roadside waterfall with a picnic table, about 5 minutes by car from the cabin.', note: 'Ours' },
+  { place: 'Old CCC Camp Road (Forest Service Road 18) along Holly Creek', status: 'Check first', what: 'Closed to through traffic from September 8, 2026 while crews paved the stretch beside the creek, with work running through November. Ask us what the road is doing before you come.', src: DNR, posted: 'Posted July 22, 2026' },
+  { place: 'Emery Creek Trailhead', status: 'Check first', what: 'Intermittent closures from September 8 through the end of December 2026.', src: DNR, posted: 'Posted July 22, 2026' },
+  { place: 'Forest Service Road 18 past Windy Gap Trailhead', status: 'Closed', what: 'Closed past the Windy Gap Trailhead because of a roadslide.', src: DNR, posted: 'Posted December 1, 2026' },
+  { place: 'Lake Conasauga Recreation Area', status: 'Closed', what: 'Closed for winter. The season runs mid-April, possibly later because of water leaks, through October 31.', src: USFS, posted: 'Updated October 8, 2026' },
+  { place: 'The road up to Lake Conasauga', status: 'Check first', what: 'Gated from December 29 to March 1. On a clear day you can park at the gate and walk or ride in.', note: 'Ours' },
+  { place: 'Grassy Mountain fire tower', status: 'Closed', what: 'The tower is closed to visitors. The trail to it is open.', note: 'Ours' },
+  { place: 'Hickory Ridge and Rough Ridge trails, Cohutta Wilderness', status: 'Closed', what: 'Closed since July 18, 2025 for storm blowdowns. No reopening date.', src: ALERT, posted: 'Updated July 18, 2025' },
+];
+const ld = {
+  '@context': 'https://schema.org', '@type': 'Article',
+  headline: 'What’s Open in the Western Cohuttas',
+  dateModified: checked,
+  author: { '@type': 'Person', name: 'Javier Velazquez', url: new URL('/your-hosts/', site.url).toString() },
+  publisher: { '@type': 'Organization', name: site.fullName },
+};
+---
+<Base title="What’s Open in the Western Cohuttas | Roads, Trails and Lake Conasauga" description={`Road, trail and campground status around Holly Creek, Lake Conasauga and the Cohutta Wilderness, gathered in one place from the Forest Service and Georgia DNR. Checked ${fmt(checked)}.`}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <section class="wrap open">
+    <p class="label">Access notes · Checked {fmt(checked)}</p>
+    <h1>What’s open in the western Cohuttas.</h1>
+    <p class="lede">The Forest Service and Georgia DNR each post their own closures, on their own pages, in their own time. This page gathers what they say about the roads and trails around Holly Creek, with what we know from the cabin. We check it on the first of each month.</p>
+    <p class="small">By <a href="/your-hosts/#author">Javier Velazquez</a>. Conditions change faster than web pages. Before a long drive, call the Conasauga Ranger District or check the source linked on each line.</p>
+
+    <div class="rows">
+      {rows.map((r) => (
+        <div class="row">
+          <span class={`st ${r.status === 'Open' ? 'ok' : r.status === 'Closed' ? 'no' : 'chk'}`}>{r.status}</span>
+          <div>
+            <h2>{r.place}</h2>
+            <p>{r.what}</p>
+            <p class="small">{r.src ? <><a href={r.src.url} rel="noopener">{r.src.label}</a>. {r.posted}.</> : 'Our own note from the cabin.'}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="also">
+      <div>
+        <p class="label">Good in winter</p>
+        <ul>
+          <li><a href="/field-notes/barnes-creek-falls/">Barnes Creek Falls</a>, five minutes from the porch</li>
+          <li><a href="/field-notes/fishing-holly-creek/">Holly Creek</a>, which does not close</li>
+          <li><a href="/through-the-seasons/#winter">Bare-woods walks</a> with views you cannot get in summer</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Trail detail</p>
+        <p>Mileage and trail descriptions live on <a href="https://cohuttawildernesstrails.com/" rel="noopener">Cohutta Wilderness Trails</a>, our trail guide. The <a href="/the-country/">country page</a> has the maps.</p>
+      </div>
+    </div>
+
+    <aside class="plan">
+      <div>
+        <p class="label">Staying nearby</p>
+        <p>Sherpa Camp is one cabin on Holly Creek, inside the national forest at the foot of the Cohutta Wilderness. Sleeps five. Two-night minimum. <a href="/the-cabin/">See the cabin →</a></p>
+      </div>
+      <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
+    </aside>
+  </section>
+</Base>
+<style>
+  .open { max-width: 52rem; padding-top: 3.5rem; }
+  .open h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); }
+  .rows { margin-top: 2.5rem; border-top: 1.5px solid var(--ink); }
+  .row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); align-items: start; }
+  .row h2 { font-size: 1.15rem; margin: 0 0 0.25rem; }
+  .row p { margin: 0 0 0.25rem; }
+  .st { font-family: var(--label); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.74rem; font-weight: 600; padding: 0.25rem 0.5rem; border: 1.5px solid currentColor; border-radius: 3px; justify-self: start; margin-top: 0.2rem; }
+  .st.ok { color: var(--forest); }
+  .st.no { color: var(--ember-ink, #8F4527); }
+  .st.chk { color: var(--ink); }
+  .also { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; margin-top: 2.5rem; }
+  .also ul { margin: 0; padding-left: 1.2rem; }
+  .plan { margin-top: 3rem; padding: 1.5rem; background: var(--paper-2); border-radius: var(--radius); display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+  .plan .label { margin: 0 0 0.3rem; }
+  .plan p { margin: 0; max-width: 28rem; }
+  @media (max-width: 600px) { .row { grid-template-columns: 1fr; gap: 0.4rem; } .also { grid-template-columns: 1fr; } }
+</style>

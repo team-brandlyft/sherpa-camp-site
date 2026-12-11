@@ -29,5 +29,7 @@
   //   { "pattern": "www.sherpacampellijay.com", "custom_domain": true },
   //   { "pattern": "guest.sherpacampellijay.com", "custom_domain": true }
   // ],
+  // No id on purpose: wrangler creates the namespace on first deploy.
+  "kv_namespaces": [{ "binding": "CLICKS" }],
   "observability": { "enabled": true }
 }

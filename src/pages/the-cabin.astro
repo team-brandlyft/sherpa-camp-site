@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import Plate from '../components/Plate.astro';
-import { site } from '../data/site';
+import { site, photos } from '../data/site';
 import { reviews } from '../data/reviews';
 
 // Every line here is checked against the listing, Javi's notes or guest
@@ -93,13 +93,45 @@ const honest = [
   'There is no pack-and-play or high chair, so bring your own for little ones. No board games either. There is a library.',
   'Bikes go under the deck, out of the weather, or on the porch. Never inside.',
 ];
+// One VacationRental block. Google's rental card is limited to Hotel Center
+// partners, so this only tells crawlers plainly what the cabin is. County
+// only: no street address, no coordinates (Javi keeps those private).
+const img = (n: string) => new URL(photos[n].src!, site.url).toString();
+const rentalLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VacationRental',
+  name: 'Sherpa Camp on Holly Creek',
+  url: new URL('/the-cabin/', site.url).toString(),
+  description: 'A creekside cabin on Holly Creek in Murray County, Georgia, on private land inside the Chattahoochee National Forest at the foot of the Cohutta Wilderness. King loft, bunk room, propane fireplace, full kitchen and Starlink. Sleeps five.',
+  image: ['hero', 'livingRoom', 'livingLamp', 'loftBed', 'bunks', 'kitchen', 'bath', 'porch', 'bridge', 'fireRing'].map(img),
+  address: { '@type': 'PostalAddress', addressLocality: 'Murray County', addressRegion: 'GA', addressCountry: 'US' },
+  containedInPlace: { '@type': 'Place', name: 'Chattahoochee National Forest' },
+  containsPlace: {
+    '@type': 'Accommodation',
+    additionalType: 'EntirePlace',
+    occupancy: { '@type': 'QuantitativeValue', value: site.sleeps },
+    numberOfBedrooms: 2,
+    numberOfBathroomsTotal: 1,
+    bed: [
+      { '@type': 'BedDetails', numberOfBeds: 1, typeOfBed: 'King' },
+      { '@type': 'BedDetails', numberOfBeds: 1, typeOfBed: 'Full' },
+      { '@type': 'BedDetails', numberOfBeds: 2, typeOfBed: 'Single' },
+    ],
+    amenityFeature: ['wifi', 'kitchen', 'fireplace', 'outdoorGrill', 'firePit'].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
+  },
+  checkinTime: '15:00',
+  checkoutTime: '11:00',
+  petsAllowed: false,
+  sameAs: [site.airbnb],
+};
 ---
-<Base title="The Cabin | Sherpa Camp on Holly Creek" description="A photographic walk through Sherpa Camp on Holly Creek: the porch and bridge, the main room, the king loft, the bunk room, the camp library and the fire ring. Sleeps five.">
+<Base title="Sherpa Camp Cabin on Holly Creek | Cohutta Wilderness Lodging, Murray County, Georgia" description="One cabin on Holly Creek in Murray County, Georgia, inside the Chattahoochee National Forest at the foot of the Cohutta Wilderness. King loft, bunk room, camp library and a porch over the creek. Sleeps five.">
+  <script type="application/ld+json" set:html={JSON.stringify(rentalLd)} />
   <section class="wrap c-intro">
     <div class="c-copy">
       <p class="label">The cabin · Sleeps {site.sleeps}</p>
       <h1>Small enough to hear the creek from every bed.</h1>
-      <p class="lede">One cabin on Holly Creek: a king loft under the rafters, a bunk room, a main room full of maps and books, and a porch where most of the stay happens.</p>
+      <p class="lede">One cabin on Holly Creek in Murray County, Georgia, on private land inside the Chattahoochee National Forest with the Cohutta Wilderness up the road. A king loft under the rafters, a bunk room, a main room full of maps and books, and a porch where most of the stay happens.</p>
       <dl class="ledger facts">
         {facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>

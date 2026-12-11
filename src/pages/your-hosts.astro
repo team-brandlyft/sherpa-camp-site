@@ -2,8 +2,37 @@
 import Base from '../layouts/Base.astro';
 import Photo from '../components/Photo.astro';
 import { site } from '../data/site';
+// Author page for the field notes. Facts: the book and the trail guide are
+// Javi's own; the URLs are the trail site's public pages.
+const me = new URL('/your-hosts/#author', site.url).toString();
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      url: new URL('/your-hosts/', site.url).toString(),
+      mainEntity: { '@id': me },
+    },
+    {
+      '@type': 'Person',
+      '@id': me,
+      name: 'Javier Velazquez',
+      description: 'Owner of Sherpa Camp on Holly Creek, author of The Field Guide to the Cohutta Mountains, and publisher of Doghobble.',
+      url: new URL('/your-hosts/', site.url).toString(),
+      knowsAbout: ['Cohutta Wilderness', 'Cohutta Mountains', 'Holly Creek', 'Lake Conasauga', 'Chattahoochee National Forest'],
+      sameAs: ['https://cohuttawildernesstrails.com/about', 'https://cohuttawildernesstrails.com/book'],
+    },
+    {
+      '@type': 'Book',
+      name: 'The Field Guide to the Cohutta Mountains',
+      author: { '@id': me },
+      url: 'https://cohuttawildernesstrails.com/book',
+    },
+  ],
+};
 ---
-<Base title="Your Hosts | Sherpa Camp on Holly Creek" description="The people behind Sherpa Camp, a single cabin on Holly Creek in the Cohutta Mountains, and their small publication on Southern Appalachian history, Doghobble.">
+<Base title="Your Hosts | Javier Velazquez, Sherpa Camp on Holly Creek" description="Sherpa Camp is run by Javier Velazquez, author of The Field Guide to the Cohutta Mountains and publisher of Doghobble, a small publication on Southern Appalachian history.">
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   <section class="wrap hosts">
     <div>
       <p class="label">Your hosts</p>
@@ -14,6 +43,13 @@ import { site } from '../data/site';
       <p><a class="btn ghost" href={site.airbnb} rel="noopener">Book Your Stay</a></p>
     </div>
     <Photo name="mapwall" ratio="4 / 5" />
+  </section>
+  <section class="wrap sibley" id="author">
+    <p class="label">Who writes the field notes</p>
+    <h2>Javier Velazquez</h2>
+    <p>Javier owns Sherpa Camp and writes everything on this site. He is the author of <a href="https://cohuttawildernesstrails.com/book" rel="noopener"><em>The Field Guide to the Cohutta Mountains</em></a> and the publisher of <em>Doghobble</em>. He also keeps <a href="https://cohuttawildernesstrails.com/" rel="noopener">Cohutta Wilderness Trails</a>, a free guide to the trails above the cabin, which is where to go for mileage and trail detail.</p>
+    <p>The field notes here are written from the cabin: what the road is doing, what is open, how long the drive takes from the porch. Each one carries the date it was last checked.</p>
+    <p><a class="small" href="/field-notes/">Read the field notes →</a> · <a class="small" href="/whats-open/">What’s open this month →</a></p>
   </section>
   <section class="wrap sibley" id="sibley">
     <p class="label">Holly Creek, the 1950s and now</p>

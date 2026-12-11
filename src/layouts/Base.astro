@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 import { site } from '../data/site';
-interface Props { title: string; description: string; image?: string }
-const { title, description, image = '/photos/hero.webp' } = Astro.props;
+interface Props { title: string; description: string; image?: string; bookbar?: boolean }
+const { title, description, image = '/photos/hero.webp', bookbar = true } = Astro.props;
 const ogImage = new URL(image, site.url).toString();
 const canonical = new URL(Astro.url.pathname, site.url).toString();
 const path = Astro.url.pathname;
@@ -18,16 +18,16 @@ const ld = {
   '@type': 'LodgingBusiness',
   name: site.fullName,
   url: site.url,
-  description: 'A creek cabin on Holly Creek at the western edge of the Cohutta Wilderness, near Ellijay, Georgia.',
-  // Street address stays private (Javi, Dec 2026): town and state only, rounded geo.
-  address: { '@type': 'PostalAddress', addressLocality: site.address.city, addressRegion: site.address.state, addressCountry: 'US' },
-  geo: { '@type': 'GeoCoordinates', latitude: 34.82, longitude: -84.6 },
+  description: 'One cabin on Holly Creek in Murray County, Georgia, inside the Chattahoochee National Forest at the foot of the Cohutta Wilderness, near Ellijay.',
+  // Street address and coordinates stay private (Javi, Dec 2026): county and state only.
+  address: { '@type': 'PostalAddress', addressLocality: 'Murray County', addressRegion: site.address.state, addressCountry: 'US' },
+  containedInPlace: { '@type': 'Place', name: 'Chattahoochee National Forest' },
   image: new URL('/photos/hero.webp', site.url).toString(),
   checkinTime: '15:00',
   checkoutTime: '11:00',
   petsAllowed: false,
   email: 'sherpacamp@doghobblemag.com',
-  founder: { '@type': 'Person', name: 'Javier Velazquez' },
+  founder: { '@type': 'Person', name: 'Javier Velazquez', url: new URL('/your-hosts/', site.url).toString() },
   amenityFeature: ['Starlink Wi-Fi', 'Full kitchen', 'Propane fireplace', 'Fire pit', 'Creek frontage'].map((name) => ({ '@type': 'LocationFeatureSpecification', name, value: true })),
   sameAs: [site.airbnb, site.instagram],
 };
@@ -69,6 +69,12 @@ const ld = {
       </div>
     </header>
     <main id="main"><slot /></main>
+    {bookbar && (
+      <div class="bookbar">
+        <span>Two-night minimum · Sleeps five</span>
+        <a class="btn" href={site.airbnb} rel="noopener">Check dates</a>
+      </div>
+    )}
     <footer class="footer">
       <div class="wrap">
         <div class="cover">
@@ -98,6 +104,7 @@ const ld = {
           <div>
             <p class="label">Before you come</p>
             <a href="/before-you-come/">Before You Come</a>
+            <a href="/whats-open/">What’s Open This Month</a>
             <a href="/field-guide/">Creek Kids’ Field Guide</a>
             <a href={site.airbnb} rel="noopener">Book on Airbnb</a>
           </div>
@@ -110,10 +117,39 @@ const ld = {
         <p class="colophon small">Sherpa Camp is one cabin on Holly Creek, kept by people who would be up here anyway.</p>
       </div>
     </footer>
+    <script is:inline>
+      // Counts clicks on the Airbnb link, with how the visitor arrived. No cookies.
+      (function () {
+        try {
+          var k = 'sc_src', s = sessionStorage.getItem(k);
+          if (!s) {
+            var h = ''; try { h = new URL(document.referrer).hostname; } catch (e) {}
+            s = !h ? 'direct'
+              : /(^|\.)(google|bing|duckduckgo|yahoo|ecosia|brave|startpage|kagi|perplexity|chatgpt|openai|gemini|copilot)\./.test(h + '.') ? 'search'
+              : /(instagram|facebook|pinterest|tiktok|youtube|substack|t\.co|twitter|x\.com)/.test(h) ? 'social'
+              : /cohuttawildernesstrails/.test(h) ? 'trails'
+              : h === location.hostname ? 'direct' : 'other';
+            sessionStorage.setItem(k, s);
+          }
+          document.addEventListener('click', function (e) {
+            var a = e.target && e.target.closest ? e.target.closest('a[href*="airbnb.com/rooms"]') : null;
+            if (!a || !navigator.sendBeacon) return;
+            navigator.sendBeacon('/e/check-dates', JSON.stringify({ src: s, page: location.pathname }));
+          });
+        } catch (e) {}
+      })();
+    </script>
   </body>
 </html>
 
 <style>
+  .bookbar { display: none; }
+  @media (max-width: 700px) {
+    .bookbar { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 19; align-items: center; justify-content: space-between; gap: 0.8rem; padding: 0.55rem 1rem calc(0.55rem + env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--ink); font-size: 0.82rem; color: var(--ink-soft); }
+    .bookbar .btn { padding: 0.55rem 1rem; font-size: 0.9rem; }
+    footer.footer { padding-bottom: 5.5rem; }
+  }
+  @media print { .bookbar { display: none !important; } }
   .masthead { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 6.4rem; }
   .brand img { width: 124px; height: auto; }

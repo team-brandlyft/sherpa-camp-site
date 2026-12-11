@@ -4,7 +4,7 @@ import Photo from '../../components/Photo.astro';
 import { notes } from '../../data/notes';
 import { site } from '../../data/site';
 import AreaMap from '../../components/AreaMap.astro';
-const noteMap: Record<string, string> = { 'lake-conasauga': 'conasauga', 'fishing-holly-creek': 'waters', 'riding-from-camp': 'hiking', 'a-creek-day-with-small-kids': 'waterfalls', 'when-the-cohuttas-turn': 'wilderness' };
+const noteMap: Record<string, string> = { 'lake-conasauga': 'conasauga', 'fishing-holly-creek': 'waters', 'riding-from-camp': 'hiking', 'a-creek-day-with-small-kids': 'waterfalls', 'barnes-creek-falls': 'waterfalls', 'when-the-cohuttas-turn': 'wilderness' };
 export function getStaticPaths() {
   return notes.map((n) => ({ params: { slug: n.slug }, props: { note: n } }));
 }
@@ -13,8 +13,11 @@ const others = notes.filter((n) => n.slug !== note.slug).slice(0, 2);
 const ld = {
   '@context': 'https://schema.org', '@type': 'Article', headline: note.title, description: note.description,
   ...(note.date ? { datePublished: note.date } : {}),
+  ...(note.access ? { dateModified: note.access.checked } : {}),
+  author: { '@type': 'Person', name: 'Javier Velazquez', url: new URL('/your-hosts/', site.url).toString() },
   publisher: { '@type': 'Organization', name: site.fullName },
 };
+const fmt = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 const dateLabel = note.date ? new Date(note.date + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) : null;
 ---
 <Base title={`${note.title} | Sherpa Camp Field Notes`} description={note.description}>
@@ -25,12 +28,30 @@ const dateLabel = note.date ? new Date(note.date + 'T12:00:00Z').toLocaleDateStr
       <span class="sign green">Field note · {note.kicker}</span>
       <h1>{note.title}</h1>
       <p class="lede">{note.description}</p>
-      <p class="small">{dateLabel && <>{dateLabel} · </>}{note.minutes} min read</p>
+      <p class="small">By <a href="/your-hosts/#author">Javier Velazquez</a> · {dateLabel && <>{dateLabel} · </>}{note.minutes} min read</p>
     </header>
     <Photo name={note.photo} ratio="16 / 9" eager />
     <div class="body">
       {note.body.map((p) => <p set:html={p} />)}
     </div>
+    {(note.drive || note.access) && (
+      <section class="fieldbox">
+        {note.drive && (
+          <div>
+            <p class="label">From the cabin door</p>
+            <p>{note.drive}</p>
+          </div>
+        )}
+        {note.access && (
+          <div>
+            <p class="label">Access · checked {fmt(note.access.checked)}</p>
+            <ul>{note.access.lines.map((l) => <li set:html={l} />)}</ul>
+            <p class="small">Sources: {note.access.sources.map((s, i) => <>{i > 0 && ', '}<a href={s.url} rel="noopener">{s.label}</a></>)}. Conditions change, so check before you drive. <a href="/whats-open/">Everything open this month →</a></p>
+          </div>
+        )}
+        {note.trail && <p class="small">Mileage and trail detail: <a href={note.trail.url} rel="noopener">{note.trail.label}</a> on Cohutta Wilderness Trails, our trail guide.</p>}
+      </section>
+    )}
     {noteMap[note.slug] && (
       <section class="note-map">
         <h2>On the map</h2>
@@ -38,7 +59,10 @@ const dateLabel = note.date ? new Date(note.date + 'T12:00:00Z').toLocaleDateStr
       </section>
     )}
     <aside class="plan">
-      <p class="label">Planning a weekend at Sherpa Camp?</p>
+      <div>
+        <p class="label">Staying nearby</p>
+        <p>Sherpa Camp is one cabin on Holly Creek, inside the national forest at the foot of the Cohutta Wilderness. Sleeps five. Two-night minimum. <a href="/the-cabin/">See the cabin →</a></p>
+      </div>
       <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
     </aside>
   </article>
@@ -62,7 +86,13 @@ const dateLabel = note.date ? new Date(note.date + 'T12:00:00Z').toLocaleDateStr
   .note-map { margin-top: 3rem; }
   .note-map h2 { font-size: 1.6rem; }
   .plan { margin-top: 3rem; padding: 1.5rem; background: var(--paper-2); border-radius: var(--radius); display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
-  .plan .label { margin: 0; }
+  .plan .label { margin: 0 0 0.3rem; }
+  .plan p { margin: 0; max-width: 28rem; }
+  .fieldbox { margin-top: 3rem; padding: 1.5rem; border: 1.5px solid var(--ink); border-radius: var(--radius); display: grid; gap: 1.2rem; }
+  .fieldbox .label { margin: 0 0 0.3rem; }
+  .fieldbox p { margin: 0; }
+  .fieldbox ul { margin: 0 0 0.6rem; padding-left: 1.2rem; }
+  .fieldbox li { margin-bottom: 0.3rem; }
   .more { margin-top: 5rem; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; margin-top: 1rem; }
   .grid a { text-decoration: none; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 1rem; }
