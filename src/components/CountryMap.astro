@@ -21,6 +21,7 @@ const places: P[] = [
   { id: 'picnic', name: 'Holly Creek picnic area', note: 'The family swimming hole', at: [415, 302], kind: 'water', dx: 0, dy: 34, anchor: 'middle' },
   { id: 'bear', name: 'Bear Creek trailhead', note: 'The Gennett Poplar', at: [613, 257], kind: 'trail' },
   { id: 'mulberry', name: 'Mulberry Gap', note: 'Firewood, breakfast, bikes', at: [538, 354], kind: 'stop' },
+  { id: 'shadow', name: 'Shadow Falls', note: 'South Fork of the Jacks', at: [799.5, 111.2], kind: 'trail', dx: 0, dy: 36, anchor: 'middle' }, // Javi's pin 34.86803, -84.52017
   { id: 'fort', name: 'Fort Mountain', note: 'The 855-foot wall', at: [277, 478], kind: 'trail' },
   { id: 'chatsworth', name: 'Chatsworth', note: 'Groceries from the north and west', at: [87, 466], kind: 'town', dx: -10, dy: -40 },
   { id: 'ellijay', name: 'Ellijay', note: 'Groceries from the south', at: [907, 713], kind: 'town', dx: 10, dy: -40, anchor: 'end' },
@@ -48,9 +49,9 @@ const places: P[] = [
     <text class="road" text-anchor="middle" transform="translate(272 271) rotate(0)">Old CCC Camp Rd</text>
     <text class="road" text-anchor="middle" transform="translate(600 418) rotate(-58)">Conasauga Rd</text>
 
-    <text x="770" y="96" class="area">COHUTTA</text>
-    <text x="770" y="126" class="area">WILDERNESS</text>
-    <text x="770" y="154" class="area-s">north and east of camp</text>
+    <text x="800" y="40" class="area">COHUTTA</text>
+    <text x="800" y="68" class="area">WILDERNESS</text>
+    <text x="800" y="90" class="area-s">north and east of camp</text>
     <text class="creek" transform="translate(150 302) rotate(-2)">Holly Creek</text>
 
     {places.map((p) => {

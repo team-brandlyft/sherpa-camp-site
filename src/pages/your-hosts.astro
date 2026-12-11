@@ -15,9 +15,20 @@ import { site } from '../data/site';
     </div>
     <Photo name="mapwall" ratio="4 / 5" />
   </section>
+  <section class="wrap sibley" id="sibley">
+    <p class="label">Holly Creek, the 1950s and now</p>
+    <h2>The neighbor on the creek bank.</h2>
+    <p>After years of research, I have finally confirmed that our family cabin sits on the lot that, at some point, shared the creek bank with Celestine Sibley’s legendary Holly Creek cabin. I feel a sense of deep kinship with her writings of Holly Creek from the 1950s.</p>
+    <p>I lived a year beside that creek reading her columns about the same water, the same mountain behind me (Tater Patch) and the same springs across the road. Her cabin’s ground was right next to me the whole time. I sensed it before the paper trail showed it.</p>
+    <p>This is a gift. I hope she’s up there appreciating that I noticed her, just like she did for Holly Creek in the 1950s.</p>
+    <p class="sig">— Javier Velazquez</p>
+  </section>
 </Base>
 <style>
   .hosts { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: start; padding-top: 4rem; }
   .hosts p { max-width: 38rem; }
+  .sibley { padding: 2rem 0 5rem; border-top: 1px solid rgba(39,41,35,0.2); margin-top: 3rem; }
+  .sibley p:not(.label) { max-width: 40rem; }
+  .sibley .sig { font-family: var(--display); font-style: italic; }
   @media (max-width: 860px) { .hosts { grid-template-columns: 1fr; } }
 </style>
