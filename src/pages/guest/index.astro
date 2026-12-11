@@ -22,8 +22,7 @@ import { site } from '../../data/site';
     <h2>On the way in</h2>
     <div class="plate">
       <p class="label" style="margin:0 0 0.3rem">Wi-Fi · Starlink</p>
-      <div class="val"><span data-secret="wifi-name">[wifi name]</span></div>
-      <div class="val"><span id="pw" data-secret="wifi-password">[wifi password]</span><button type="button" data-copy="pw">Copy</button></div>
+      <p style="margin:0;font-size:1.05rem">The network name and password are on the fridge.</p>
     </div>
     <div class="card list-card">
       <a class="row" href="/guest/arrival/#road">
@@ -90,9 +89,9 @@ import { site } from '../../data/site';
       const a = day(stay.arrive), d = day(stay.depart);
       const until = Math.round((a - today) / 864e5);
       const night = Math.round((today - a) / 864e5) + 1;
-      if (until > 1) { $('headline').textContent = `${until} days until Holly Creek`; $('subline').textContent = 'Save the address and the Wi-Fi while you still have signal.'; }
+      if (until > 1) { $('headline').textContent = `${until} days until Holly Creek`; $('subline').textContent = 'Save the address while you still have signal.'; }
       else if (until === 1) { $('headline').textContent = 'Tomorrow, Holly Creek'; $('subline').textContent = 'Groceries in Ellijay or Chatsworth. Signal drops ten minutes out.'; }
-      else if (until === 0) { $('headline').textContent = 'Today, Holly Creek'; $('subline').textContent = 'Join the Wi-Fi as soon as you pull in.'; }
+      else if (until === 0) { $('headline').textContent = 'Today, Holly Creek'; $('subline').textContent = 'The Wi-Fi password is on the fridge.'; }
       else if (today < d) { $('headline').textContent = `Night ${night} on Holly Creek`; }
       else if (+today === +d) { $('headline').textContent = 'Checkout day'; $('subline').textContent = 'Out by 11. The list is on the Checkout tab.'; }
       else { $('headline').textContent = 'Come back in another season'; $('subline').textContent = 'Winter opens up the ridgelines. Spring fills the creek.'; }
