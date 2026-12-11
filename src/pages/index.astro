@@ -78,6 +78,34 @@ const words = [reviews.sleep, reviews.porch, reviews.muddy];
     </div>
   </section>
 
+  <section class="wrap doors" aria-labelledby="doors-h">
+    <p class="label" id="doors-h">Who comes up here</p>
+    <div class="doors-grid">
+      <div class="door">
+        <Photo name="kidsCreek" ratio="4 / 3" sizes="(max-width: 760px) 100vw, 45vw" />
+        <h3>Bringing the family</h3>
+        <p>The creek is shallow by the cabin, the bunk room goes to whoever reaches it first, and Barnes Creek Falls is five minutes down the road. Bring creek shoes and a flashlight. The rest is already here.</p>
+        <ul>
+          <li><a href="/a-few-good-days/#family">A few days with the family, planned out</a></li>
+          <li><a href="/field-notes/a-creek-day-with-small-kids/">A creek day with small kids</a></li>
+          <li><a href="/field-guide/">The Creek Kids’ Field Guide to print</a></li>
+          <li><a href="/before-you-come/">Packing, the road in, and creek safety</a></li>
+        </ul>
+      </div>
+      <div class="door">
+        <Photo name="road" ratio="4 / 3" sizes="(max-width: 760px) 100vw, 45vw" />
+        <h3>Coming to ride, hike or fish</h3>
+        <p>Mulberry Gap is five minutes off, the Pinhoti and Bear Creek trailheads ten to fifteen, and the Cohutta Wilderness starts above camp. Come back muddy to a hot shower, a fire and a quiet porch.</p>
+        <ul>
+          <li><a href="/the-country/">Trails, waters and falls, with maps</a></li>
+          <li><a href="/field-notes/riding-from-camp/">Riding from camp</a></li>
+          <li><a href="/field-notes/fishing-holly-creek/">Fishing Holly Creek</a></li>
+          <li><a href="/a-few-good-days/#three-days">Three days in the Cohutta Mountains</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="wrap country">
     <div class="country-copy">
       <p class="label">The surrounding country</p>
@@ -201,6 +229,15 @@ const words = [reviews.sleep, reviews.porch, reviews.muddy];
   .archive figcaption, .now figcaption { font-size: 0.8rem; line-height: 1.45; }
   .history > div { max-width: 36rem; }
 
+  .doors { margin-top: 6.5rem; }
+  .doors-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 4vw, 3.5rem); margin-top: 1.2rem; }
+  .door h3 { font-family: var(--display); font-size: clamp(1.6rem, 2.4vw, 2.1rem); margin: 1.1rem 0 0.5rem; }
+  .door p { font-size: 1.05rem; }
+  .door ul { list-style: none; padding: 0; margin: 1rem 0 0; border-top: 1px solid var(--rule); }
+  .door li { border-bottom: 1px solid var(--rule); }
+  .door li a { display: block; padding: 0.55rem 0; text-decoration: none; }
+  .door li a::after { content: ' →'; color: var(--ember-ink); }
+  @media (max-width: 760px) { .doors-grid { grid-template-columns: 1fr; } }
   .hosts { margin-top: 7rem; padding: 5.5rem 0; }
   .hosts-in { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 4rem; }
   .hosts :global(.hosts-plate) { margin-top: 2rem; transform: rotate(-1.2deg); }

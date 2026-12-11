@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Photo from '../../components/Photo.astro';
 import { notes } from '../../data/notes';
 import { site } from '../../data/site';
+import AreaMap from '../../components/AreaMap.astro';
+const noteMap: Record<string, string> = { 'lake-conasauga': 'conasauga', 'fishing-holly-creek': 'waters', 'riding-from-camp': 'hiking', 'a-creek-day-with-small-kids': 'waterfalls', 'when-the-cohuttas-turn': 'wilderness' };
 export function getStaticPaths() {
   return notes.map((n) => ({ params: { slug: n.slug }, props: { note: n } }));
 }
@@ -29,6 +31,12 @@ const dateLabel = note.date ? new Date(note.date + 'T12:00:00Z').toLocaleDateStr
     <div class="body">
       {note.body.map((p) => <p set:html={p} />)}
     </div>
+    {noteMap[note.slug] && (
+      <section class="note-map">
+        <h2>On the map</h2>
+        <AreaMap view={noteMap[note.slug]} title={`Map for ${note.title}, with Sherpa Camp on Holly Creek`} />
+      </section>
+    )}
     <aside class="plan">
       <p class="label">Planning a weekend at Sherpa Camp?</p>
       <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
@@ -51,6 +59,8 @@ const dateLabel = note.date ? new Date(note.date + 'T12:00:00Z').toLocaleDateStr
   .body { margin-top: 2.5rem; font-size: 1.2rem; line-height: 1.7; }
   .body :global(p:first-child::first-letter) { font-family: var(--display); font-weight: 800; float: left; font-size: 3.6em; line-height: 0.85; padding: 0.08em 0.1em 0 0; color: var(--oxblood); }
   .body :global(b) { font-weight: 700; color: var(--ink); }
+  .note-map { margin-top: 3rem; }
+  .note-map h2 { font-size: 1.6rem; }
   .plan { margin-top: 3rem; padding: 1.5rem; background: var(--paper-2); border-radius: var(--radius); display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
   .plan .label { margin: 0; }
   .more { margin-top: 5rem; }

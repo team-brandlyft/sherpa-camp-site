@@ -54,11 +54,23 @@ const id = `am-${view}`;
     </g>
   </svg>
   <figcaption>For planning, not navigation. Terrain from USGS elevation data, roads and places from Mapbox.</figcaption>
+  <dl class="am-list">
+    <div><dt>Sherpa Camp</dt><dd>The cabin, on Holly Creek at 11825 Old CCC Camp Road.</dd></div>
+    {v.places.map((key) => { const p = mplaces[key]; return (
+      <div><dt>{p.name}</dt><dd>{p.drive && <span class="dr">{p.drive} from camp. </span>}{p.about}</dd></div>
+    ); })}
+  </dl>
 </figure>
 <style>
   .amap { margin: 1.6rem 0 0; }
   .amap svg { width: 100%; height: auto; display: block; border: 1.5px solid var(--ink); border-radius: var(--radius); background: #EDE6D4; }
   .amap figcaption { font-size: 0.74rem; color: var(--ink-soft); margin-top: 0.45rem; }
+  .am-list { margin: 1rem 0 0; display: grid; gap: 0.45rem; font-size: 0.92rem; }
+  .am-list div { display: grid; grid-template-columns: 11rem 1fr; gap: 0.8rem; padding-bottom: 0.45rem; border-bottom: 1px solid var(--rule); }
+  .am-list dt { font-weight: 700; }
+  .am-list dd { margin: 0; color: var(--ink-soft); }
+  .am-list .dr { color: var(--ink); }
+  @media (max-width: 600px) { .am-list div { grid-template-columns: 1fr; gap: 0.1rem; } }
   .nm { font-family: var(--body); font-weight: 700; fill: #272923; paint-order: stroke; stroke: #F0EADB; }
   .nt { font-family: var(--body); font-style: italic; fill: #5B5C52; paint-order: stroke; stroke: #F0EADB; }
   .camp { font-family: var(--label); font-weight: 600; letter-spacing: 0.14em; fill: #8F4527; paint-order: stroke; stroke: #F0EADB; }
