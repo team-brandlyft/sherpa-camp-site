@@ -55,7 +55,7 @@ const sections: Sec[] = [
   {
     id: 'conasauga', kicker: 'The high lake', title: 'Lake Conasauga', photo: 'conasauga',
     body: [
-      'At over 3,150 feet, Lake Conasauga is the highest lake in Georgia. It dates from the Civilian Conservation Corps era, and the Forest Service has kept a campground and picnic area on its shore for generations. In October the maples around it go red.',
+      'At over 3,150 feet, Lake Conasauga is the highest lake in Georgia. It dates from the Civilian Conservation Corps era, and the Forest Service has kept a campground and picnic area on its shore for generations. In October the maples around it go red. If the lake is why you are coming, here is <a href="/cabin-near-lake-conasauga/">how the cabin works as a base for it</a>.',
     ],
     know: ['The road to the lake closes on December 29 and reopens March 1. In winter you can park at the gate when it is clear and walk or ride in.', 'The last stretch is gravel and climbs steadily. Take it slowly.'],
     note: 'lake-conasauga',
@@ -71,7 +71,7 @@ const sections: Sec[] = [
   {
     id: 'towns', kicker: 'Down the mountain', title: 'Chatsworth and nearby communities', arch: 'ccc-447',
     body: [
-      'Chatsworth is the Murray County seat and the last stop for groceries and gas if you come from the north or west. Ellijay, about 25 minutes from the cabin, is apple country and the town most guests drive through on the way in. Mulberry Gap, about five minutes from camp, is a mountain bike basecamp with breakfast and a small provisions store.',
+      'Chatsworth is the Murray County seat and the last stop for groceries and gas if you come from the north or west. Ellijay, about 25 minutes from the cabin, is apple country and the town most guests drive through on the way in. Mulberry Gap, about five minutes from camp, is a mountain bike basecamp with breakfast and a small provisions store. Riders can read more on <a href="/cabin-near-pinhoti-trail/">staying near Mulberry Gap and the Pinhoti</a>, and day-trippers on <a href="/cabin-near-fort-mountain-state-park/">staying near Fort Mountain and Chatsworth</a>.',
     ],
     know: ['Buy groceries before you start up the mountain. There is no store on the way.', 'Mulberry Gap’s store keeps short hours, roughly until 5 PM.'],
   },
@@ -132,7 +132,7 @@ const related = notes.slice(0, 3);
         <div class="x-text">
           <p class="label"><span class="n">{String(i + 1).padStart(2, '0')}</span> {s.kicker}</p>
           <h2>{s.title}</h2>
-          {s.body.map((b) => <p>{b}</p>)}
+          {s.body.map((b) => <p set:html={b} />)}
           {mviews[s.id] && <AreaMap view={s.id} title={`Map: ${s.title} and Sherpa Camp`} />}
           <div class="know">
             <p class="label">Know before you go</p>

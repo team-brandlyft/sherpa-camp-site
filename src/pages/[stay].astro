@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import AreaMap from '../components/AreaMap.astro';
+import CountryMap from '../components/CountryMap.astro';
+import { stays, type Stay } from '../data/stays';
+import { site, photos } from '../data/site';
+
+export function getStaticPaths() {
+  return stays.map((s) => ({ params: { stay: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: Stay };
+const others = stays.filter((x) => x.slug !== s.slug);
+const pageUrl = new URL(`/${s.slug}/`, site.url).toString();
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: s.title,
+  description: s.description,
+  url: pageUrl,
+  about: { '@type': 'Place', name: s.place },
+  mainEntity: {
+    '@type': 'VacationRental',
+    name: site.fullName,
+    url: new URL('/the-cabin/', site.url).toString(),
+    address: { '@type': 'PostalAddress', addressRegion: 'GA', addressCountry: 'US', addressLocality: 'Murray County' },
+  },
+  author: { '@type': 'Person', name: 'Javier Velazquez', url: new URL('/your-hosts/', site.url).toString() },
+};
+const ext = (href: string) => /^https?:/.test(href);
+---
+<Base title={s.seoTitle} description={s.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <article class="wrap">
+    <header>
+      <span class="sign green">Stay nearby · {s.kicker}</span>
+      <h1>{s.title}</h1>
+      <p class="lede">{s.lede}</p>
+      <p class="small">By <a href="/your-hosts/#author">Javier Velazquez</a></p>
+    </header>
+    <Photo name={s.photo} ratio="16 / 9" eager />
+    {photos[s.photo]?.src?.startsWith('/archive/') && <p class="small cap">{photos[s.photo].alt}.</p>}
+    <div class="body">
+      {s.sections.map((sec) => (
+        <section>
+          <h2>{sec.h}</h2>
+          {sec.body.map((p) => <p set:html={p} />)}
+        </section>
+      ))}
+    </div>
+    <section class="fieldbox">
+      <p class="label">From the cabin door</p>
+      <dl>
+        {s.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+    </section>
+    <section class="note-map">
+      <h2>On the map</h2>
+      {s.map.kind === 'area' ? <AreaMap view={s.map.view} title={`Map: ${s.place} and Sherpa Camp on Holly Creek`} /> : <CountryMap />}
+    </section>
+    <section class="reading">
+      <h2>Read before you go</h2>
+      <ul>
+        {s.links.map((l) => <li><a href={l.href} rel={ext(l.href) ? 'noopener' : undefined}>{l.label}</a>{l.note && <span class="small"> · {l.note}</span>}</li>)}
+      </ul>
+    </section>
+    <aside class="plan">
+      <div>
+        <p class="label">Sherpa Camp on Holly Creek</p>
+        <p>One cabin inside the national forest at the foot of the Cohutta Wilderness. Sleeps five. Two-night minimum. <a href="/the-cabin/">See the cabin →</a></p>
+      </div>
+      <a class="btn" href={site.airbnb} rel="noopener">Check dates on Airbnb</a>
+    </aside>
+  </article>
+  <section class="wrap more">
+    <p class="label">Also near the cabin</p>
+    <div class="grid">
+      {others.map((o) => <a href={`/${o.slug}/`}><h3>{o.title}</h3><p>{o.description}</p></a>)}
+    </div>
+  </section>
+</Base>
+<style>
+  article { max-width: 46rem; padding-top: 2.5rem; }
+  header { margin-bottom: 1.5rem; }
+  .cap { margin: 0.5rem 0 0; }
+  .body { margin-top: 2rem; }
+  .body h2 { font-size: 1.35rem; margin: 2rem 0 0.6rem; }
+  .fieldbox { margin-top: 3rem; padding: 1.5rem; border: 1.5px solid var(--ink); border-radius: var(--radius); }
+  .fieldbox .label { margin: 0 0 0.8rem; }
+  .fieldbox dl { margin: 0; display: grid; gap: 0.7rem; }
+  .fieldbox dl div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; }
+  .fieldbox dt { font-weight: 600; }
+  .fieldbox dd { margin: 0; }
+  .note-map { margin-top: 3rem; min-width: 0; }
+  .reading { margin-top: 3rem; }
+  .reading ul { padding-left: 1.2rem; }
+  .reading li { margin-bottom: 0.5rem; }
+  .plan { margin-top: 3rem; padding: 1.5rem; background: var(--paper-2); border-radius: var(--radius); display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
+  .plan .label { margin: 0 0 0.3rem; }
+  .plan p { margin: 0; max-width: 28rem; }
+  .more { margin-top: 5rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem; margin-top: 1rem; }
+  .grid a { text-decoration: none; color: var(--ink); border-top: 2px solid var(--ink); padding-top: 1rem; }
+  @media (max-width: 700px) { .fieldbox dl div { grid-template-columns: 1fr; gap: 0.1rem; } }
+</style>

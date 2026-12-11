@@ -34,11 +34,10 @@ const REDIRECTS: Record<string, string> = {
   '/field-notes/Lake-Conasauga-The-Highest-Water-in-Georgia': '/field-notes/lake-conasauga/',
   // Landing pages on the old site (read off its homepage, 11 Dec 2026).
   '/cohutta-wilderness-cabin': '/the-cabin/',
-  '/cabin-near-pinhoti-trail': '/field-notes/riding-from-camp/',
-  '/cabin-near-lake-conasauga': '/field-notes/lake-conasauga/',
-  '/cabin-near-fort-mountain-state-park': '/the-country/#hiking',
+  // /cabin-near-pinhoti-trail, /cabin-near-lake-conasauga and
+  // /cabin-near-fort-mountain-state-park are real pages again (src/pages/[stay].astro).
   '/creek-cabin-north-georgia': '/the-cabin/',
-  '/cabins-near-chatsworth-ga': '/the-country/#towns',
+  '/cabins-near-chatsworth-ga': '/cabin-near-fort-mountain-state-park/',
   '/the-shelf': '/the-cabin/#r06',
 };
 
